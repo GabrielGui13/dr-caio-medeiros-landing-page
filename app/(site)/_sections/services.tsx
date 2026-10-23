@@ -30,7 +30,7 @@ export function Services() {
             >
               {c.title}
             </h2>
-            <p className="text-body-lg text-on-surface-variant">{c.text}</p>
+            <p className="text-body-md text-on-surface-variant lg:text-body-lg">{c.text}</p>
           </div>
           <Button asChild variant="secondary" className="hidden border-2 lg:inline-flex">
             <Link href={site.servicesHref}>
@@ -61,7 +61,7 @@ export function Services() {
                       {item.title}
                     </h3>
                   </div>
-                  <p className="text-body-lg text-on-surface-variant">{item.text}</p>
+                  <p className="text-body-md text-on-surface-variant lg:text-body-lg">{item.text}</p>
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                     <p className="text-label-lg text-on-surface">{item.price}</p>
                     <p className="flex items-center gap-1.5 text-label-lg text-secondary">
@@ -74,7 +74,10 @@ export function Services() {
                     variant="secondary"
                     className="w-full border-2 sm:w-auto"
                   >
-                    <Link href={item.href}>{item.cta}</Link>
+                    <Link href={item.href}>
+                      <IconArrowRight aria-hidden="true" />
+                      {item.cta}
+                    </Link>
                   </Button>
                 </div>
               </article>

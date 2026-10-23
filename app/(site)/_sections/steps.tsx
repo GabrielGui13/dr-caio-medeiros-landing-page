@@ -32,7 +32,7 @@ export function Steps() {
               {i + 1}
             </span>
             <div className="flex flex-col gap-2 lg:gap-3">
-              <h3 className="text-headline-md-mobile text-primary lg:text-headline-md">
+              <h3 className="text-label-lg text-primary lg:text-headline-md">
                 {item.title}
               </h3>
               <p className="text-body-md text-on-surface-variant">{item.text}</p>

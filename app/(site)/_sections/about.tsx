@@ -26,7 +26,7 @@ export function About() {
           description={c.photo}
           className="h-[260px] w-full rounded md:h-[360px] lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-[520px]"
         />
-        <p className="text-body-lg text-on-surface-variant lg:col-start-2 lg:row-start-2">
+        <p className="text-body-md text-on-surface-variant lg:text-body-lg lg:col-start-2 lg:row-start-2">
           {c.text}
         </p>
         <Button

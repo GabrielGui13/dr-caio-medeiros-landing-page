@@ -17,7 +17,7 @@ export function Hero() {
         <h1 className="text-display-mobile text-primary xl:text-display">
           {c.title}
         </h1>
-        <p className="text-body-lg text-on-surface-variant">{c.subtitle}</p>
+        <p className="text-body-md text-on-surface-variant lg:text-body-lg">{c.subtitle}</p>
         <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
           <Button asChild>
             <Link href={site.bookingHref}>
