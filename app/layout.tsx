@@ -10,7 +10,7 @@ const publicSans = Public_Sans({
 export const metadata: Metadata = {
   title: "Dr. Caio Medeiros — Médico",
   description:
-    "Consultas com o Dr. Caio Medeiros no consultório, por vídeo ou em casa.",
+    "Clínica geral com o Dr. Caio Medeiros: consultas por vídeo ou na sua casa, com atendimento humanizado.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
