@@ -17,9 +17,9 @@ export function ContactBand() {
           >
             {c.title}
           </h2>
-          <p className="text-body-lg text-primary-fixed">{c.text}</p>
+          <p className="text-body-md text-primary-fixed lg:text-body-lg">{c.text}</p>
         </div>
-        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:shrink-0">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:shrink-0 [&_:focus-visible]:outline-primary-fixed">
           <Button asChild variant="whatsapp">
             <a href={site.whatsappHref}>
               <WhatsAppIcon aria-hidden="true" />

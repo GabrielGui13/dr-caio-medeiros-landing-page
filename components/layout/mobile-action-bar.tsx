@@ -22,7 +22,8 @@ export function MobileActionBar({
   if (hidden ?? (!isStatic && isBookingPath(pathname))) return null;
 
   return (
-    <div
+    <nav
+      aria-label="Ações rápidas"
       className={cn(
         "bg-surface-container-lowest p-4 shadow-ambient pb-[calc(1rem+env(safe-area-inset-bottom))]",
         isStatic ? "relative" : "fixed inset-x-0 bottom-0 z-40 lg:hidden",
@@ -42,6 +43,6 @@ export function MobileActionBar({
           </a>
         </Button>
       </div>
-    </div>
+    </nav>
   );
 }
