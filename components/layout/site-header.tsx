@@ -58,7 +58,7 @@ export function SiteHeader({
       aria-current={booking ? "page" : undefined}
       className={cn(
         booking &&
-          "after:absolute after:inset-x-0 after:-bottom-3 after:h-[3px] after:bg-secondary",
+          "after:absolute after:inset-x-0 after:-bottom-3 after:h-1 after:bg-secondary",
       )}
     >
       <Link href={site.bookingHref}>
@@ -101,7 +101,7 @@ export function SiteHeader({
                     {active && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 bottom-2 h-[3px] bg-secondary"
+                        className="absolute inset-x-0 bottom-2 h-1 bg-secondary"
                       />
                     )}
                   </Link>
