@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { Button } from "@/components/ui/button";
-import { homeContent } from "@/lib/content/home";
-import { site } from "@/lib/site";
+import { homeContent } from "@/content/home";
+import { site } from "@/config/site";
 
 const c = homeContent.about;
 

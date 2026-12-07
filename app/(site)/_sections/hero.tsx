@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { Button } from "@/components/ui/button";
-import { homeContent } from "@/lib/content/home";
-import { site } from "@/lib/site";
+import { homeContent } from "@/content/home";
+import { site } from "@/config/site";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const c = homeContent.hero;
 
@@ -25,7 +26,7 @@ export function Hero() {
             </Link>
           </Button>
           <Button asChild variant="whatsapp">
-            <a href={site.whatsappHref}>
+            <a href={whatsappLink()}>
               <Icon name="whatsapp" />
               {c.whatsapp}
             </a>

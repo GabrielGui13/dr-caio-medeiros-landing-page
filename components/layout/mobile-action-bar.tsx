@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 
 import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
-import { isBookingPath, site } from "@/lib/site";
+import { isBookingPath } from "@/config/navigation";
+import { site } from "@/config/site";
+import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 /* Barra fixa no rodapé do celular (< lg). Não aparece em /agendar. */
@@ -36,7 +38,7 @@ export function MobileActionBar({
           </Link>
         </Button>
         <Button asChild variant="whatsapp">
-          <a href={site.whatsappHref}>
+          <a href={whatsappLink()}>
             <Icon name="whatsapp" />
             WhatsApp
           </a>

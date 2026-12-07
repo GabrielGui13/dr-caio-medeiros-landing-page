@@ -1,7 +1,9 @@
 import Link from "next/link";
 
 import { Icon } from "@/components/ui/icon";
-import { site } from "@/lib/site";
+import { features } from "@/config/features";
+import { site } from "@/config/site";
+import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 const linkCls =
@@ -38,7 +40,7 @@ export function SiteFooter({ className }: { className?: string }) {
         <div
           className={cn(
             "grid gap-12 lg:gap-8",
-            site.showClinicAddress ? "lg:grid-cols-4" : "lg:grid-cols-3",
+            features.clinic ? "lg:grid-cols-4" : "lg:grid-cols-3",
           )}
         >
           <div className="flex flex-col gap-3">
@@ -52,7 +54,7 @@ export function SiteFooter({ className }: { className?: string }) {
           <Col title="Contato">
             <ul className="flex flex-col">
               <li>
-                <a href={site.whatsappHref} className={linkCls}>
+                <a href={whatsappLink()} className={linkCls}>
                   <Icon name="whatsapp" className="size-5 shrink-0" />
                   WhatsApp {site.whatsapp}
                 </a>
@@ -85,7 +87,7 @@ export function SiteFooter({ className }: { className?: string }) {
                   </li>
                 );
               })}
-              {site.showClinicAddress &&
+              {features.clinic &&
                 site.clinicHours.map((h) => (
                   <li key={h.text} className="flex gap-2.5">
                     <Icon name="clock" className="shrink-0" />
@@ -95,7 +97,7 @@ export function SiteFooter({ className }: { className?: string }) {
             </ul>
           </Col>
 
-          {site.showClinicAddress && (
+          {features.clinic && (
             <Col title="Endereço">
               <div className="flex gap-2.5">
                 <Icon name="map-pin" className="shrink-0" />

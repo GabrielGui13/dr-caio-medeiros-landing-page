@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { site } from "@/config/site";
 
 /* Textos da página inicial (Figma "Desktop / 01 Início"); valores de contato vêm de `site` */
 export const homeContent = {

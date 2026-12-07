@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/icon";
-import { homeContent } from "@/lib/content/home";
+import { homeContent } from "@/content/home";
 
 export function Credentials() {
   return (

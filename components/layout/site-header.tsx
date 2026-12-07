@@ -13,7 +13,8 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
-import { isBookingPath, navLinks, site } from "@/lib/site";
+import { isBookingPath, navLinks } from "@/config/navigation";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 type SiteHeaderProps = {

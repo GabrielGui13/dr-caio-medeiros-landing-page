@@ -13,6 +13,7 @@ import {
 } from "@/components/booking/service-option";
 import { Step, Stepper } from "@/components/booking/step";
 import { TimeSlot, TimeSlotGroup } from "@/components/booking/time-slot";
+import { features } from "@/config/features";
 import { Icon } from "@/components/ui/icon";
 import { RadioGroup } from "radix-ui";
 
@@ -76,13 +77,15 @@ export function BookingSection() {
             description="Consulta online, de onde você estiver."
             price="R$ 000 · consulta"
           />
-          <ServiceOption
-            value="clinica"
-            icon={<Icon name="clinic" />}
-            title="No consultório"
-            description="Atendimento presencial na clínica."
-            price="R$ 000 · consulta"
-          />
+          {features.clinic && (
+            <ServiceOption
+              value="clinica"
+              icon={<Icon name="clinic" />}
+              title="No consultório"
+              description="Atendimento presencial na clínica."
+              price="R$ 000 · consulta"
+            />
+          )}
         </ServiceOptionGroup>
         <Caption>
           Normal, Selecionada (borda de 2px, selo azul) e Foco (use a tecla Tab
