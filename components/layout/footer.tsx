@@ -8,7 +8,7 @@ import { layoutContent } from "@/content/layout";
 import { cn } from "@/lib/utils";
 
 const linkCls =
-  "inline-flex min-h-11 items-center gap-2.5 rounded hover:underline";
+  "inline-flex min-h-14 items-center gap-2.5 rounded hover:underline";
 
 function Col({
   title,
@@ -119,7 +119,7 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
                     href={site.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex min-h-11 items-center font-semibold text-on-primary underline"
+                    className="mt-2 inline-flex min-h-14 items-center font-semibold text-on-primary underline"
                   >
                     {c.directions}
                     <span className="sr-only">{c.newTab}</span>
@@ -136,7 +136,7 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           </p>
           <Link
             href={site.privacyHref}
-            className="inline-flex min-h-11 items-center rounded underline"
+            className="inline-flex min-h-14 items-center rounded underline"
           >
             {c.privacy}
           </Link>
