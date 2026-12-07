@@ -135,7 +135,7 @@ export function TypeStep() {
       </div>
 
       <WhatsAppHelp
-        className="lg:hidden"
+        className="xl:hidden"
         question={c.aside.help.question}
         link={c.aside.help.link}
         message={c.aside.help.message}

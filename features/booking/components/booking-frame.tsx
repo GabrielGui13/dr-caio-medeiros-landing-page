@@ -45,7 +45,7 @@ function BookingAside({ step, confirmation }: Pick<BookingFrameProps, "step" | "
   return (
     <aside
       aria-label={c.aside.title}
-      className="hidden w-[400px] shrink-0 flex-col gap-6 self-start rounded bg-surface-container-low p-8 lg:flex"
+      className="hidden w-[400px] shrink-0 flex-col gap-6 self-start rounded bg-surface-container-low p-8 xl:flex"
     >
       <p className="text-headline-lg text-primary">{c.aside.title}</p>
       <p className="text-body-md text-on-surface-variant">{c.aside.intro}</p>
@@ -76,7 +76,7 @@ function BookingAside({ step, confirmation }: Pick<BookingFrameProps, "step" | "
 /* Moldura das telas do fluxo: lateral + cartão da etapa (no celular, só o conteúdo) */
 export function BookingFrame({ step, confirmation, children }: BookingFrameProps) {
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-6 pt-6 pb-12 md:px-8 lg:flex-row lg:items-start lg:pt-16 lg:pb-24 xl:px-24">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-6 pt-6 pb-12 md:px-8 xl:flex-row xl:items-start xl:pt-16 xl:pb-24 xl:px-24 lg:pt-12 lg:pb-16">
       <BookingAside step={step} confirmation={confirmation} />
       <div className="flex min-w-0 flex-1 flex-col gap-8 md:rounded md:border md:border-border md:bg-surface-container-lowest md:p-8 lg:p-12">
         {children}
