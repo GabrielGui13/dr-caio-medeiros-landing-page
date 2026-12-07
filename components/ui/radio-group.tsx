@@ -58,7 +58,7 @@ function Radio({
             className="pointer-events-none absolute inset-2 hidden rounded-full bg-primary peer-checked:block peer-disabled:bg-on-disabled"
           />
         </span>
-        <span>{label}</span>
+        <span className="min-w-0">{label}</span>
       </label>
       {hint ? (
         <FieldMessage id={hintId} className="pl-11">

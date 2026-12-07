@@ -63,7 +63,7 @@ function Checkbox({
             className="pointer-events-none absolute inset-1 hidden size-5 text-on-primary peer-checked:block peer-disabled:text-on-disabled"
           />
         </span>
-        <span>{label}</span>
+        <span className="min-w-0">{label}</span>
       </label>
       {hint ? (
         <FieldMessage id={hintId} className="pl-11">

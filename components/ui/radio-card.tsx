@@ -98,7 +98,7 @@ function RadioCard({
       htmlFor={id}
       data-slot="radio-card"
       className={cn(
-        "group relative flex min-h-19 w-full cursor-pointer items-center gap-4 rounded border border-outline bg-surface-container-lowest px-4 py-4 transition-colors md:gap-5 md:px-6 md:py-5",
+        "group relative flex min-h-19 flex-wrap md:flex-nowrap w-full cursor-pointer items-center gap-4 rounded border border-outline bg-surface-container-lowest px-4 py-4 transition-colors md:gap-5 md:px-6 md:py-5",
         "hover:bg-surface-container-low",
         "has-checked:border-2 has-checked:border-primary has-checked:bg-surface-container-low has-checked:px-[15px] has-checked:py-[15px] md:has-checked:px-[23px] md:has-checked:py-[19px]",
         "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring",
@@ -139,7 +139,7 @@ function RadioCard({
         ) : null}
       </span>
       {price ? (
-        <span className="shrink-0 text-label-lg whitespace-nowrap text-on-surface group-has-disabled:text-on-disabled">
+        <span className="order-last w-full pl-18 text-label-lg text-on-surface md:order-none md:w-auto md:shrink-0 md:pl-0 md:whitespace-nowrap group-has-disabled:text-on-disabled">
           {price}
         </span>
       ) : null}

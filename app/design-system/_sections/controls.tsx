@@ -121,11 +121,13 @@ export function ControlsSection() {
               <div
                 key={v.variant}
                 className={
-                  dark ? "rounded bg-footer p-6 text-on-footer-muted" : "p-6"
+                  dark
+                    ? "rounded bg-footer p-6 text-on-footer-muted [&_p]:text-on-footer-muted"
+                    : "p-6"
                 }
               >
                 <p className="mb-4 text-label-lg">{v.name}</p>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-6">
+                <div className="flex flex-wrap gap-6">
                   {states.map((st) => (
                     <div key={st.name} className="flex flex-col items-start">
                       <Caption>{st.name}</Caption>
@@ -340,7 +342,7 @@ export function ControlsSection() {
       </Block>
 
       <Block title="Opção de atendimento (RadioCard)">
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid max-w-3xl gap-8">
           <div>
             <Caption>Normal</Caption>
             <RadioCardGroup legend="Normal" legendHidden>
