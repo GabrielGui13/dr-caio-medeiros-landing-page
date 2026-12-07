@@ -10,7 +10,12 @@ import { mockCoverage } from "./mock/coverage";
  * Implementação Google: agenda e Meet pelas stubs de lib/google (ainda lançam erro claro).
  * A cobertura de endereço continua simulada até existir uma fonte real (CEP/bairros do médico).
  */
+/* Hoje em Brasília, calculado no servidor */
+const todayInBrazil = () =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo" }).format(new Date());
+
 export const googleAvailability: AvailabilityProvider = {
+  getToday: async () => todayInBrazil(),
   getAvailableDays: getFreeBusyDays,
   getSlots: getFreeBusySlots,
 };

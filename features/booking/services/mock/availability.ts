@@ -20,6 +20,10 @@ function isFull(date: string) {
 }
 
 export const mockAvailability: AvailabilityProvider = {
+  async getToday() {
+    return MOCK_TODAY;
+  },
+
   async getAvailableDays(month) {
     await wait(MOCK_LATENCY.availability);
     const total = daysInMonth(month);
