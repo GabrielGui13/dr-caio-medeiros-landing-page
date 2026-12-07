@@ -1,9 +1,21 @@
 import { Icon, iconNames } from "@/components/ui/icon";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
+import { CallToAction } from "@/components/sections/call-to-action";
+import { ChannelList, ContactChannel } from "@/components/sections/contact-channel";
+import { HoursTable } from "@/components/sections/hours-table";
+import { NumberedSteps } from "@/components/sections/numbered-steps";
+import { PriceTable } from "@/components/sections/price-table";
+import { Quote } from "@/components/sections/quote";
+import { Rule } from "@/components/sections/rule";
+import { SectionGrid } from "@/components/sections/section-grid";
+import { ServiceList, ServiceRow } from "@/components/sections/service-row";
+import { TermList } from "@/components/sections/term-list";
+import { Timeline } from "@/components/sections/timeline";
+import { Button } from "@/components/ui/button";
 import { ImageSlot } from "@/components/ui/image-slot";
-import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { features } from "@/config/features";
 import { imageSlots } from "@/content/images";
 import { cn } from "@/lib/utils";
@@ -283,7 +295,7 @@ export function LayoutSection() {
             <p className="text-body-sm text-on-surface-variant">Página = {label}</p>
             <div className="overflow-x-auto rounded border border-border">
               <div className="min-w-[1100px]">
-                <SiteHeader layout="desktop" currentPath={path} static />
+                <Header layout="desktop" currentPath={path} variant={path === "/agendar" ? "booking" : "site"} static />
               </div>
             </div>
           </div>
@@ -293,27 +305,158 @@ export function LayoutSection() {
       <div className="flex flex-col gap-4">
         <H3>Header / Mobile</H3>
         <div className="w-full max-w-[390px] overflow-hidden rounded border border-border">
-          <SiteHeader layout="mobile" currentPath="/" static />
+          <Header layout="mobile" currentPath="/" static />
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <H3>Barra de ações / Mobile</H3>
         <div className="w-full max-w-[390px] overflow-hidden rounded border border-border bg-surface">
-          <MobileActionBar static hidden={false} />
+          <MobileActionBar static />
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <H3>WhatsApp flutuante</H3>
         <div className="w-fit rounded border border-border bg-surface p-8">
-          <WhatsAppFloat static hidden={false} />
+          <WhatsAppFab static />
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <H3>Footer</H3>
-        <SiteFooter className="rounded" />
+        <Footer className="rounded" withActionBar={false} />
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Blocos compostos ---------------- */
+export function SectionBlocksSection() {
+  return (
+    <section aria-labelledby="ds-blocos" className="flex flex-col gap-10">
+      <H2 id="ds-blocos">Blocos compostos (components/sections)</H2>
+
+      <div className="flex flex-col gap-4">
+        <H3>SectionGrid + Rule + TermList</H3>
+        <div className="overflow-hidden rounded border border-border">
+          <SectionGrid
+            as="div"
+            headingLevel={3}
+            title="Como é a consulta"
+            intro="O que você pode esperar em qualquer formato de atendimento."
+          >
+            <TermList
+              items={[
+                { term: "Tempo para ouvir", description: "Consulta sem pressa, focada na sua história de vida e na sua rotina." },
+                { term: "Explicação clara", description: "Sem termos difíceis. Você sai sabendo o que fazer e por quê." },
+              ]}
+            />
+          </SectionGrid>
+        </div>
+        <p className="text-body-sm text-on-surface-variant">Rule: tone primary / border, weight 1 / 2</p>
+        <div className="flex flex-col gap-4">
+          <Rule weight={2} />
+          <Rule tone="border" />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <H3>Timeline</H3>
+        <div className="max-w-[792px]">
+          <Timeline
+            items={[
+              { period: "[ano]", title: "Graduação em Medicina", place: "[Instituição]", text: "Formação médica completa." },
+              { period: "[ano]", title: "Medicina militar", place: "[Organização militar]", text: "Atuação em hospitais militares, com rotina de disciplina, protocolo e trabalho em equipe." },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <H3>NumberedSteps</H3>
+        <NumberedSteps
+          items={[
+            { title: "Escolha o tipo", text: "Em casa ou por vídeo — com o preço à vista." },
+            { title: "Escolha dia e horário", text: "Os horários livres aparecem em botões grandes." },
+            { title: "Receba a confirmação", text: "Pelo WhatsApp e por e-mail." },
+          ]}
+        />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <H3>ServiceRow (detail) em ServiceList</H3>
+        <ServiceList variant="detail">
+          <ServiceRow
+            variant="detail"
+            image="servicos-em-casa"
+            icon="home"
+            title="Atendimento em casa"
+            headingLevel={3}
+            text="O médico vai até você. Ideal para idosos e para quem tem dificuldade de locomoção."
+            features={[
+              { title: "Comodidade", text: "Sem deslocamento cansativo e sem sala de espera." },
+              { title: "Segurança", text: "Menos exposição a ambientes com outras doenças." },
+            ]}
+            price="R$ 000 por consulta · deslocamento incluso"
+            note="Atendemos: [bairros/região]."
+            actions={
+              <Button asChild>
+                <a href="#ds-blocos">Agendar visita em casa</a>
+              </Button>
+            }
+          />
+        </ServiceList>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <H3>PriceTable</H3>
+        <PriceTable
+          caption="Valores e formas de pagamento por tipo de atendimento"
+          columns={["Em casa", "Por vídeo"]}
+          rows={[
+            { label: "Valor", cells: ["R$ 000", "R$ 000"] },
+            { label: "Duração", cells: ["Cerca de 60 min", "Cerca de 40 min"] },
+            { label: "Pagamento", cells: ["Pix, cartão ou dinheiro no dia", "Pix ou cartão antes da consulta"] },
+          ]}
+        />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <H3>ContactChannel e HoursTable</H3>
+        <ChannelList>
+          <ContactChannel
+            icon="whatsapp"
+            tone="whatsapp"
+            title="WhatsApp · (00) 00000-0000"
+            text="A forma mais rápida. Mande mensagem ou áudio."
+            action={<Button asChild variant="whatsapp"><a href="#ds-blocos"><Icon name="whatsapp" />Abrir conversa</a></Button>}
+          />
+          <ContactChannel
+            icon="phone"
+            title="Telefone · (00) 0000-0000"
+            text="Ligue em horário de atendimento."
+            action={<Button asChild variant="secondary"><a href="#ds-blocos"><Icon name="phone" />Ligar agora</a></Button>}
+          />
+        </ChannelList>
+        <HoursTable
+          caption="Horário de atendimento"
+          rows={[
+            { label: "Atendimento em casa", hours: "Segunda a sexta, [faixa de horário] — combinado no agendamento" },
+            { label: "Domingos e feriados", hours: "Fechado" },
+          ]}
+        />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <H3>Quote e CallToAction</H3>
+        <Quote cite="— Dr. Caio Medeiros">
+          A medicina militar me ensinou a cuidar do corpo; a geriatria me ensinou a cuidar da alma.
+        </Quote>
+        <CallToAction id="ds-cta" title="Um cuidado sob medida para você e sua família.">
+          <Button asChild variant="secondary" className="border-2"><a href="#ds-blocos">Ver serviços</a></Button>
+          <Button asChild><a href="#ds-blocos">Agendar consulta</a></Button>
+        </CallToAction>
       </div>
     </section>
   );

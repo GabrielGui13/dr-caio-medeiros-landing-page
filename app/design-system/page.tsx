@@ -8,6 +8,7 @@ import {
   IconsSection,
   LayoutSection,
   PhotosSection,
+  SectionBlocksSection,
   TypographySection,
 } from "./_sections/foundations";
 
@@ -35,6 +36,7 @@ export default function DesignSystemPage() {
       <ControlsSection />
       <BookingSection />
       <LayoutSection />
+      <SectionBlocksSection />
     </main>
   );
 }
