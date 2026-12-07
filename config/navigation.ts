@@ -7,12 +7,12 @@ export const routes = {
   services: "/servicos",
   contact: "/contato",
   privacy: "/privacidade",
-  /** Fluxo de agendamento (etapas 1 a 3 acontecem nesta mesma rota) */
+  /** Fluxo de agendamento: uma rota por etapa */
   booking: "/agendar",
-  /** Fim do fluxo: Em casa (o médico confirma pelo WhatsApp) */
-  bookingReceived: "/agendar/pedido-recebido",
-  /** Fim do fluxo: Por vídeo (e No consultório, se ligado) — confirmado na hora */
-  bookingConfirmed: "/agendar/consulta-agendada",
+  bookingSchedule: "/agendar/horario",
+  bookingDetails: "/agendar/dados",
+  /** Fim do fluxo: "Pedido recebido" (em casa) ou "Consulta agendada" (vídeo), conforme o tipo */
+  bookingConfirmation: "/agendar/confirmacao",
 } as const;
 
 export type Route = (typeof routes)[keyof typeof routes];
