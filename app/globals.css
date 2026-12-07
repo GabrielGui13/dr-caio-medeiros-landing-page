@@ -1,9 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-/* Sem modo escuro: variante "dark" inerte (só vale sob .dark, que nunca é aplicada) */
-@custom-variant dark (&:is(.dark *));
+/* Estado dos primitivos do Radix (Dialog/Sheet): data-open:animate-in, data-closed:animate-out */
+@custom-variant data-open (&:where([data-state="open"]));
+@custom-variant data-closed (&:where([data-state="closed"]));
 
 /*
  * Design System v2 — Dr. Caio Medeiros. Fonte da verdade dos tokens.
@@ -47,26 +47,14 @@
   --color-footer: #001b3c;
   --color-on-footer-muted: #c9d6ef;
 
-  /* ---------- Aliases do shadcn → tokens do DS ---------- */
-  --color-background: var(--color-surface);
-  --color-foreground: var(--color-on-surface);
-  --color-card: var(--color-surface-container-lowest);
-  --color-card-foreground: var(--color-on-surface);
-  --color-popover: var(--color-surface-container-lowest);
-  --color-popover-foreground: var(--color-on-surface);
-  --color-primary-foreground: var(--color-on-primary);
-  --color-secondary-foreground: var(--color-on-secondary);
-  --color-muted: var(--color-surface-container-low);
-  --color-muted-foreground: var(--color-on-surface-variant);
-  --color-accent: var(--color-surface-container-low);
-  --color-accent-foreground: var(--color-primary);
-  --color-destructive: var(--color-error);
-  --color-input: var(--color-outline);
-  --color-ring: var(--color-focus-ring);
-
   /* ---------- Tipografia ---------- */
+  /*
+   * Public Sans (next/font em app/layout.tsx, display: swap).
+   * Desktop e celular são tokens separados: use text-display-mobile lg:text-display,
+   * text-headline-lg-mobile lg:text-headline-lg, text-headline-md-mobile lg:text-headline-md.
+   * Corpo e rótulos têm um tamanho só (mínimo 16px). Valores iguais aos do Figma.
+   */
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
 
   --text-display: 3.75rem;
   --text-display--line-height: 1.1;
@@ -117,22 +105,44 @@
   --text-label-md--font-weight: 600;
 
   /* ---------- Raios ---------- */
-  /* Padrão 4px; rounded-sm/md/lg/xl (usados pelo shadcn) também resolvem para 4px */
+  /*
+   * Só dois raios, como no Figma (radius/*):
+   *   rounded      = 4px (padrão: botões, campos, cartões, painéis)
+   *   rounded-sm   = 2px (detalhes pequenos)
+   *   rounded-full = só para círculos (rádio, WhatsApp flutuante)
+   * Os demais (xs, md, lg, xl, 2xl...) foram removidos de propósito:
+   * "rounded-md" etc. deixam de gerar CSS, então ninguém usa por engano.
+   */
+  --radius-*: initial;
   --radius: 0.25rem;
-  --radius-xs: 0.125rem; /* radius-sm do DS (2px) */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.25rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.25rem;
-  --radius-2xl: 0.25rem;
-  --radius-3xl: 0.25rem;
-  --radius-4xl: 0.25rem;
+  --radius-sm: 0.125rem;
 
   /* ---------- Espaçamento ---------- */
-  --spacing-gutter: 24px;
-  --spacing-margin: 32px;
+  /*
+   * Escala de 8px do Figma (space/*). --spacing (4px) continua a base do Tailwind,
+   * então p-4 = 16px, p-8 = 32px, p-16 = 64px, p-24 = 96px (= space/16, 32, 64, 96).
+   * Os degraus com nome viram utilitários: p-md, gap-lg, mt-xl...
+   */
+  --spacing-xs: 0.25rem; /* 4 */
+  --spacing-base: 0.5rem; /* 8 */
+  --spacing-sm: 0.75rem; /* 12 */
+  --spacing-md: 1.5rem; /* 24 */
+  --spacing-lg: 3rem; /* 48 */
+  --spacing-xl: 5rem; /* 80 */
+  --spacing-gutter: 1.5rem; /* 24: calha entre colunas */
+  --spacing-margin: 2rem; /* 32: margem lateral em tablet */
 
-  /* ---------- Sombra (só para elementos flutuantes) ---------- */
+  /*
+   * max-w-* procura --spacing antes de --container; sem estes aliases,
+   * max-w-xl viraria 80px por causa de --spacing-xl. Mantém os tamanhos do Tailwind.
+   */
+  --max-width-xs: var(--container-xs);
+  --max-width-sm: var(--container-sm);
+  --max-width-md: var(--container-md);
+  --max-width-lg: var(--container-lg);
+  --max-width-xl: var(--container-xl);
+
+  /* ---------- Sombra ambient (Figma: Ambient Shadow), só para elementos flutuantes ---------- */
   --shadow-ambient: 0px 4px 20px rgba(0, 0, 0, 0.08);
 }
 
@@ -156,7 +166,7 @@
     border-color: var(--color-border);
   }
 
-  /* Foco bem visível, para acessibilidade */
+  /* Foco (Figma: Focus Ring): anel de 3px focus-ring + 2px de respiro. Em fundo escuro use a variante clara dos componentes */
   :focus-visible {
     outline: 3px solid var(--color-focus-ring);
     outline-offset: 2px;
