@@ -4,6 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { features } from "@/config/features";
 import { site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
+import { layoutContent } from "@/content/layout";
 import { cn } from "@/lib/utils";
 
 const linkCls =
@@ -24,7 +25,15 @@ function Col({
   );
 }
 
-export function SiteFooter({ className }: { className?: string }) {
+type FooterProps = {
+  className?: string;
+  /** Reserva espaço para a barra de ações fixa do celular (padrão: sim) */
+  withActionBar?: boolean;
+};
+
+/* Rodapé (Figma "Footer / Desktop" e "Footer / Mobile"). Endereço e horário do consultório só com features.clinic. */
+export function Footer({ className, withActionBar = true }: FooterProps) {
+  const c = layoutContent.footer;
   return (
     <footer
       className={cn(
@@ -32,7 +41,7 @@ export function SiteFooter({ className }: { className?: string }) {
         // anel de foco claro: o azul-marinho some no fundo escuro
         "[&_:focus-visible]:outline-primary-fixed",
         // espaço extra no celular para a barra de ações fixa (89px)
-        "pb-[calc(89px+env(safe-area-inset-bottom))] lg:pb-0",
+        withActionBar && "pb-[calc(89px+env(safe-area-inset-bottom))] lg:pb-0",
         className,
       )}
     >
@@ -48,21 +57,21 @@ export function SiteFooter({ className }: { className?: string }) {
             <p className="text-body-sm">
               {site.role} · {site.crm}
             </p>
-            <p className="max-w-64">{site.description}</p>
+            <p className="max-w-64">{layoutContent.footerDescription}</p>
           </div>
 
-          <Col title="Contato">
+          <Col title={c.contact}>
             <ul className="flex flex-col">
               <li>
                 <a href={whatsappLink()} className={linkCls}>
                   <Icon name="whatsapp" className="size-5 shrink-0" />
-                  WhatsApp {site.whatsapp}
+                  {c.whatsapp} {site.whatsapp}
                 </a>
               </li>
               <li>
                 <a href={site.phoneHref} className={linkCls}>
                   <Icon name="phone" className="shrink-0" />
-                  Telefone {site.phone}
+                  {c.phone} {site.phone}
                 </a>
               </li>
               <li>
@@ -74,7 +83,7 @@ export function SiteFooter({ className }: { className?: string }) {
             </ul>
           </Col>
 
-          <Col title="Horário de atendimento">
+          <Col title={c.hours}>
             <ul className="flex flex-col gap-3">
               {site.hours.map((h) => {
                 return (
@@ -98,7 +107,7 @@ export function SiteFooter({ className }: { className?: string }) {
           </Col>
 
           {features.clinic && (
-            <Col title="Endereço">
+            <Col title={c.address}>
               <div className="flex gap-2.5">
                 <Icon name="map-pin" className="shrink-0" />
                 <address className="flex flex-col gap-3 not-italic">
@@ -112,8 +121,8 @@ export function SiteFooter({ className }: { className?: string }) {
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex min-h-11 items-center font-semibold text-on-primary underline"
                   >
-                    Como chegar
-                    <span className="sr-only"> (abre em nova aba)</span>
+                    {c.directions}
+                    <span className="sr-only">{c.newTab}</span>
                   </a>
                 </address>
               </div>
@@ -129,7 +138,7 @@ export function SiteFooter({ className }: { className?: string }) {
             href={site.privacyHref}
             className="inline-flex min-h-11 items-center rounded underline"
           >
-            Política de privacidade
+            {c.privacy}
           </Link>
         </div>
       </div>

@@ -1,0 +1,46 @@
+import { site } from "@/config/site";
+import { byClinic } from "@/lib/features";
+import { routes } from "@/config/navigation";
+
+/* Textos do cabeçalho, rodapé, barra de ações, 404 e erro */
+export const layoutContent = {
+  skipLink: "Pular para o conteúdo",
+  header: {
+    book: "Agendar consulta",
+    menu: "Menu",
+    menuTitle: "Menu",
+    menuDescription: "Navegação do site",
+    navLabel: "Principal",
+    mobileNavLabel: "Principal (celular)",
+  },
+  footer: {
+    contact: "Contato",
+    hours: "Horário de atendimento",
+    address: "Endereço",
+    directions: "Como chegar",
+    newTab: " (abre em nova aba)",
+    privacy: "Política de privacidade",
+    whatsapp: "WhatsApp",
+    phone: "Telefone",
+  },
+  actionBar: { label: "Ações rápidas", book: "Agendar", whatsapp: "WhatsApp" },
+  fab: { label: "Contato rápido", text: "WhatsApp" },
+  notFound: {
+    title: "Página não encontrada",
+    text: "O endereço que você abriu não existe ou foi trocado. Volte ao início ou fale com a gente.",
+    home: "Voltar ao início",
+    whatsapp: "Falar no WhatsApp",
+  },
+  error: {
+    title: "Algo deu errado",
+    text: "Não foi possível mostrar esta página agora. Tente de novo ou fale com a gente pelo WhatsApp.",
+    retry: "Tentar de novo",
+    home: "Voltar ao início",
+    whatsapp: "Falar no WhatsApp",
+  },
+  footerDescription: byClinic(
+    "Clínica geral com atendimento humanizado — no consultório, por vídeo ou na sua casa.",
+    site.description,
+  ),
+  homeHref: routes.home,
+} as const;

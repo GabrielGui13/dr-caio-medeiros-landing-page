@@ -29,3 +29,10 @@ export const navLinks = [
 export const isBookingPath = (pathname: string | null) =>
   !!pathname &&
   (pathname === routes.booking || pathname.startsWith(`${routes.booking}/`));
+
+/** O item do menu `href` é o da página atual? (Início só na raiz; os demais incluem subrotas) */
+export const isActivePath = (href: string, pathname: string | null) =>
+  !!pathname &&
+  (href === routes.home
+    ? pathname === routes.home
+    : pathname === href || pathname.startsWith(`${href}/`));

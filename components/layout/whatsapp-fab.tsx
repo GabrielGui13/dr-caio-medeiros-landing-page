@@ -1,26 +1,15 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-
 import { Icon } from "@/components/ui/icon";
-import { isBookingPath } from "@/config/navigation";
+import { layoutContent } from "@/content/layout";
 import { whatsappLink } from "@/lib/whatsapp";
 
-/* Botão flutuante do WhatsApp (≥ lg), dentro da margem lateral de 96px (91px de largura, right-1 como no Figma). Não aparece em /agendar. */
-export function WhatsAppFloat({
-  static: isStatic,
-  hidden,
-}: {
-  /** Sem position fixed (showcase) */
-  static?: boolean;
-  hidden?: boolean;
-}) {
-  const pathname = usePathname();
-  if (hidden ?? (!isStatic && isBookingPath(pathname))) return null;
-
+/*
+ * Botão flutuante do WhatsApp (Figma "WhatsApp flutuante"): só ≥ lg, dentro da margem lateral
+ * de 96px. Server Component; quem não deve mostrá-lo (BookingShell) simplesmente não o inclui.
+ */
+export function WhatsAppFab({ static: isStatic }: { /** Sem position fixed (showcase) */ static?: boolean }) {
   return (
     <aside
-      aria-label="Contato rápido"
+      aria-label={layoutContent.fab.label}
       className={isStatic ? "relative w-fit" : "fixed right-0.5 bottom-8 z-40 hidden lg:block"}
     >
       <a
@@ -31,7 +20,7 @@ export function WhatsAppFloat({
           <Icon name="whatsapp" className="size-8" aria-hidden="true" />
         </span>
         <span className="rounded border border-white bg-on-secondary-container px-1.5 py-1 text-label-md text-on-secondary shadow-ambient">
-          WhatsApp
+          {layoutContent.fab.text}
         </span>
       </a>
     </aside>
