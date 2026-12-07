@@ -24,7 +24,7 @@ export function Timeline({ items, className }: TimelineProps) {
           key={item.title}
           className="grid grid-cols-[16px_minmax(0,1fr)] gap-x-4 lg:grid-cols-[96px_16px_minmax(0,1fr)] lg:gap-x-8"
         >
-          <p className="col-start-2 row-start-1 text-label-md text-secondary lg:col-start-1 lg:pt-0.5">
+          <p className="col-start-2 row-start-1 text-label-md text-secondary lg:col-start-1 lg:pt-0.5 lg:text-label-lg">
             {item.period}
           </p>
           <span
@@ -44,11 +44,11 @@ export function Timeline({ items, className }: TimelineProps) {
               )}
             />
           </span>
-          <div className="col-start-2 row-start-2 flex flex-col gap-0.5 pb-7 md:gap-2 md:pb-10 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+          <div className="col-start-2 row-start-2 flex flex-col gap-0.5 pb-7 md:gap-1.5 md:pb-10 lg:col-start-3 lg:row-span-2 lg:row-start-1">
             <h3 className="text-label-lg text-primary md:text-headline-md-mobile lg:text-headline-md">
               {item.title}
             </h3>
-            <p className="text-body-md text-on-surface-variant md:text-label-md md:text-on-surface">
+            <p className="text-body-md text-on-surface-variant md:text-label-lg md:text-on-surface">
               {item.place}
             </p>
             <p className="hidden text-body-md text-on-surface-variant md:block">{item.text}</p>

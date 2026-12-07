@@ -54,6 +54,11 @@ export function formatShortNumeric(iso: string) {
   return `${weekday}, ${pad(day)}/${pad(month)}`;
 }
 
+/** "Qua., 21/10/2026" */
+export function formatShortNumericWithYear(iso: string) {
+  return `${formatShortNumeric(iso)}/${parseISODate(iso).year}`;
+}
+
 /** "Outubro de 2026" a partir de "2026-10" */
 export const formatMonthTitle = (month: string) => capitalize(monthFmt.format(toUTC(`${month}-01`)));
 

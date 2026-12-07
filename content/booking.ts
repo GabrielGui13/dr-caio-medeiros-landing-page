@@ -23,6 +23,8 @@ export const bookingContent = {
     help: {
       question: "Prefere agendar por mensagem?",
       questionAfter: "Precisa remarcar ou tem dúvidas?",
+      /** Consulta já confirmada (Figma mobile) */
+      questionConfirmed: "Precisa remarcar?",
       link: "Falar pelo WhatsApp",
       /** Mensagem pronta do WhatsApp */
       message: "Olá! Gostaria de agendar uma consulta.",
@@ -179,7 +181,10 @@ export const bookingContent = {
     pending: {
       title: "Pedido recebido!",
       /** O prazo entre colchetes está assim no Figma: o médico define o valor real */
-      description: "O Dr. Caio confirma a visita pelo WhatsApp em até [2 horas úteis]. O horário fica reservado para você até lá.",
+      description: {
+        desktop: "O Dr. Caio confirma a visita pelo WhatsApp em até [2 horas úteis]. O horário fica reservado para você até lá.",
+        mobile: "O Dr. Caio confirma a visita pelo WhatsApp em até [2 horas úteis]. O horário fica reservado até lá.",
+      },
       timeline: {
         label: "Andamento do pedido",
         sent: { title: "Pedido enviado", note: (clock: string) => `Hoje, ${clock}` },
@@ -196,6 +201,10 @@ export const bookingContent = {
     },
     rows: {
       type: "Atendimento",
+      /** Só no celular: data e horário numa linha */
+      dateTime: "Data e horário",
+      /** Só no celular: valor e pagamento numa linha */
+      pricePayment: "Valor e pagamento",
       date: "Data",
       time: "Horário",
       address: "Endereço",
@@ -217,6 +226,12 @@ export const bookingContent = {
         video: site.services.video.price,
         clinic: site.services.clinic.price,
       } satisfies Record<BookingType, string>,
+      /** Versão do celular: valor e pagamento juntos */
+      pricePayment: {
+        home: `${site.services.home.price} · Pix, cartão ou dinheiro no dia`,
+        video: `${site.services.video.price} · Pix ou cartão pelo link enviado`,
+        clinic: `${site.services.clinic.price} · Pix, cartão ou dinheiro`,
+      } satisfies Record<BookingType, string>,
       payment: {
         home: "No dia: Pix, cartão ou dinheiro",
         video: "Pix ou cartão, pelo link enviado no WhatsApp",
@@ -228,13 +243,13 @@ export const bookingContent = {
       title: "O que separar para a consulta",
       home: [
         { icon: "file", text: "Exames dos últimos 12 meses" },
-        { icon: "pill", text: "Os remédios em uso (as caixas ou uma lista)" },
-        { icon: "user", text: "Documento com foto e cartão do plano, se tiver" },
-        { icon: "users", text: "Se possível, um familiar ou cuidador por perto" },
+        { icon: "pill", text: { desktop: "Os remédios em uso (as caixas ou uma lista)", mobile: "Os remédios em uso (caixas ou lista)" } },
+        { icon: "user", text: { desktop: "Documento com foto e cartão do plano, se tiver", mobile: "Documento e cartão do plano, se tiver" } },
+        { icon: "users", text: { desktop: "Se possível, um familiar ou cuidador por perto", mobile: "Um familiar por perto, se possível" } },
       ],
       video: [
-        { icon: "phone", text: "Celular ou computador carregado, com som ligado" },
-        { icon: "heart", text: "Um lugar calmo e bem iluminado" },
+        { icon: "phone", text: { desktop: "Celular ou computador carregado, com som ligado", mobile: "Celular carregado, com som ligado" } },
+        { icon: "heart", text: { desktop: "Um lugar calmo e bem iluminado", mobile: "Um lugar calmo e iluminado" } },
         { icon: "file", text: "Exames recentes à mão" },
         { icon: "pill", text: "Os remédios em uso (as caixas ou uma lista)" },
       ],

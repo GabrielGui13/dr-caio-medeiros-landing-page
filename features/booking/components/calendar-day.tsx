@@ -14,7 +14,7 @@ type CalendarDayProps = {
 };
 
 const base =
-  "flex h-11 w-full flex-col items-center justify-center rounded border text-label-lg md:h-16";
+  "flex h-14 w-full flex-col items-center justify-center rounded border text-label-lg md:h-16";
 
 /*
  * Dia do calendário (Figma "Dia" 17:71). Disponível = botão (aria-pressed); sem horário e passado
@@ -70,5 +70,5 @@ export function CalendarDay({ date, status, isToday, selected, todayLabel, onSel
 
 /* Célula vazia da grade (dias de fora do mês) */
 export function CalendarDayEmpty() {
-  return <div aria-hidden className="h-11 md:h-16" />;
+  return <div aria-hidden className="h-14 md:h-16" />;
 }

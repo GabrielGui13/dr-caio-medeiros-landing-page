@@ -15,12 +15,12 @@ export function WhatsAppHelp({ question, link, message, className }: WhatsAppHel
   return (
     <div
       className={cn(
-        "relative flex items-start gap-4 rounded bg-secondary-container p-5 text-body-md text-on-secondary-container",
+        "relative flex items-center gap-3 rounded bg-secondary-container p-4 text-body-sm text-on-secondary-container md:items-start md:gap-4 md:p-5 md:text-body-md",
         className,
       )}
     >
       <Icon name="chat" className="size-7 shrink-0" />
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-0.5 md:gap-1">
         <p>{question}</p>
         <a
           href={whatsappLink(message)}

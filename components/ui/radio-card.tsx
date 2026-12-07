@@ -118,18 +118,18 @@ function RadioCard({
       />
       <span
         aria-hidden
-        className="flex size-14 shrink-0 items-center justify-center rounded bg-surface-container text-primary group-has-checked:bg-primary group-has-checked:text-on-primary [&_svg]:size-7"
+        className="flex size-12 shrink-0 items-center justify-center rounded bg-surface-container text-primary group-has-checked:bg-primary group-has-checked:text-on-primary md:size-14 [&_svg]:size-6 md:[&_svg]:size-7"
       >
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span
           id={titleId}
-          className="text-headline-md-mobile text-primary md:text-headline-md"
+          className="text-label-lg text-primary md:text-headline-md"
         >
           {title}
         </span>
-        <span id={descId} className="text-body-md text-on-surface-variant group-has-disabled:text-on-disabled">
+        <span id={descId} className="text-body-sm text-on-surface-variant md:text-body-md group-has-disabled:text-on-disabled">
           {description}
         </span>
         {badge ? (
@@ -139,7 +139,7 @@ function RadioCard({
         ) : null}
       </span>
       {price ? (
-        <span className="order-last w-full pl-18 text-label-lg text-on-surface md:order-none md:w-auto md:shrink-0 md:pl-0 md:whitespace-nowrap group-has-disabled:text-on-disabled">
+        <span className="order-last w-full pl-16 text-label-lg text-on-surface md:order-none md:w-auto md:shrink-0 md:pl-0 md:whitespace-nowrap group-has-disabled:text-on-disabled">
           {price}
         </span>
       ) : null}

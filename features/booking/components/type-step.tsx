@@ -106,8 +106,8 @@ export function TypeStep() {
       ) : null}
 
       {home ? (
-        <p className="flex items-start gap-3 rounded bg-surface-container p-5 text-body-md text-on-surface">
-          <Icon name="card" className="mt-0.5 shrink-0" />
+        <p className="flex items-start gap-3 text-body-md text-on-surface md:rounded md:bg-surface-container md:p-5">
+          <Icon name="card" className="mt-0.5 hidden shrink-0 md:block" />
           <span>
             <ResponsiveText {...c.type.payment.home} />
           </span>

@@ -5,9 +5,16 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { CopyText, ResponsiveText, type Copy } from "@/components/ui/responsive-text";
 import { bookingContent as c, bookingTypeIcons } from "@/content/booking";
 import { routes } from "@/config/navigation";
-import { addMinutes, formatClock, formatFullDateWithYear, formatShortNumeric } from "@/lib/date";
+import {
+  addMinutes,
+  formatClock,
+  formatFullDateWithYear,
+  formatShortNumeric,
+  formatShortNumericWithYear,
+} from "@/lib/date";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { buildIcs } from "../ics";
@@ -15,8 +22,10 @@ import { useBooking } from "../hooks/useBooking";
 import { useBookingStep } from "../hooks/useBookingStep";
 import type { BookingResult } from "../types";
 import { BookingFrame } from "./booking-frame";
+import { WhatsAppHelp } from "./whatsapp-help";
 
-type Row = { icon: IconName; term: string; value: string };
+/* `only`: linhas que o Figma mostra só no desktop (separadas) ou só no celular (agrupadas) */
+type Row = { icon: IconName; term: string; value: Copy; only?: "desktop" | "mobile" };
 
 function rowsFor(result: BookingResult): Row[] {
   const { summary: s } = result;
@@ -24,11 +33,18 @@ function rowsFor(result: BookingResult): Row[] {
   const v = c.confirmation.values;
   const rows: Row[] = [
     { icon: bookingTypeIcons[s.type], term: r.type, value: v.type[s.type] },
-    { icon: "calendar", term: r.date, value: formatFullDateWithYear(s.date) },
+    { icon: "calendar", term: r.date, value: formatFullDateWithYear(s.date), only: "desktop" },
     {
       icon: "clock",
       term: r.time,
       value: s.type === "home" ? v.homeTime(s.time, addMinutes(s.time, 15)) : s.time,
+      only: "desktop",
+    },
+    {
+      icon: "calendar",
+      term: r.dateTime,
+      value: `${formatShortNumericWithYear(s.date)} · ${s.time}`,
+      only: "mobile",
     },
   ];
   if (s.type === "home") {
@@ -45,11 +61,15 @@ function rowsFor(result: BookingResult): Row[] {
     term: r.patient,
     value:
       s.requesterName && s.relationship
-        ? v.patientBy(s.patientName, s.requesterName, s.relationship)
+        ? {
+            desktop: v.patientBy(s.patientName, s.requesterName, s.relationship),
+            mobile: s.patientName,
+          }
         : s.patientName,
   });
-  rows.push({ icon: "card", term: r.price, value: v.price[s.type] });
-  rows.push({ icon: "card", term: r.payment, value: v.payment[s.type] });
+  rows.push({ icon: "card", term: r.price, value: v.price[s.type], only: "desktop" });
+  rows.push({ icon: "card", term: r.payment, value: v.payment[s.type], only: "desktop" });
+  rows.push({ icon: "card", term: r.pricePayment, value: v.pricePayment[s.type], only: "mobile" });
   return rows;
 }
 
@@ -98,50 +118,84 @@ export function ConfirmationStep() {
 
   return (
     <BookingFrame step={4} confirmation={pending ? "pending" : "confirmed"}>
-      <div className="flex items-center gap-4 md:gap-6">
+      <div className="flex flex-col items-start gap-6 md:flex-row md:items-center">
         <span
           aria-hidden
           className={cn(
-            "flex size-14 shrink-0 items-center justify-center rounded md:size-22 [&_svg]:size-8 md:[&_svg]:size-11",
+            "flex size-18 shrink-0 items-center justify-center rounded md:size-22 [&_svg]:size-9 md:[&_svg]:size-11",
             pending ? "bg-surface-container text-primary" : "bg-secondary text-on-secondary",
           )}
         >
           <Icon name={pending ? "hourglass" : "check"} />
         </span>
-        <h1 ref={titleRef} tabIndex={-1} className="text-headline-lg-mobile text-primary outline-none md:text-display">
+        <h1 ref={titleRef} tabIndex={-1} className="text-display-mobile text-primary outline-none md:text-display">
           {copy.title}
         </h1>
       </div>
 
-      <p className="text-body-lg text-on-surface">{description}</p>
+      <p className="text-body-md text-on-surface md:text-body-lg">
+        {typeof description === "string" ? description : <ResponsiveText {...description} />}
+      </p>
 
       {pending ? (
-        <ol aria-label={tl.label} className="grid gap-4 md:grid-cols-3">
-          <li className="flex flex-col gap-1 border-t-8 border-secondary pt-3">
-            <span className="flex items-center gap-2 text-label-lg text-primary">
-              <Icon name="check-circle" className="shrink-0 text-secondary" />
-              {tl.sent.title}
-            </span>
-            <span className="text-body-sm text-on-surface-variant">
-              {tl.sent.note(formatClock(result.createdAt))}
-            </span>
-          </li>
-          <li aria-current="step" className="flex flex-col gap-1 border-t-8 border-primary pt-3">
-            <span className="flex items-center gap-2 text-label-lg text-primary">
-              <Icon name="hourglass" className="shrink-0" />
-              {tl.review.title}
-            </span>
-            <span className="text-body-sm text-on-surface-variant">{tl.review.note}</span>
-          </li>
-          <li className="flex flex-col gap-1 border-t-8 border-surface-container-high pt-3">
-            <span className="flex items-center gap-2 text-label-lg text-on-surface-variant">
-              <Icon name="home" className="shrink-0" />
-              {tl.visit.title}
-            </span>
-            <span className="text-body-sm text-on-surface-variant">
-              {tl.visit.note(formatShortNumeric(summary.date), summary.time)}
-            </span>
-          </li>
+        <ol aria-label={tl.label} className="flex flex-col gap-3 md:grid md:grid-cols-3 md:gap-4">
+          {[
+            {
+              icon: "check" as const,
+              inlineIcon: "check-circle" as const,
+              badge: "bg-secondary text-on-secondary",
+              bar: "md:border-secondary",
+              title: tl.sent.title,
+              note: tl.sent.note(formatClock(result.createdAt)),
+              current: false,
+            },
+            {
+              icon: "hourglass" as const,
+              inlineIcon: "hourglass" as const,
+              badge: "bg-primary text-on-primary",
+              bar: "md:border-primary",
+              title: tl.review.title,
+              note: tl.review.note,
+              current: true,
+            },
+            {
+              icon: "home" as const,
+              inlineIcon: "home" as const,
+              badge: "bg-surface-container-high text-on-surface-variant",
+              bar: "md:border-surface-container-high",
+              title: tl.visit.title,
+              note: tl.visit.note(formatShortNumeric(summary.date), summary.time),
+              current: false,
+            },
+          ].map((step) => (
+            <li
+              key={step.title}
+              aria-current={step.current ? "step" : undefined}
+              className={cn("flex items-center gap-3 md:flex-col md:items-start md:gap-1 md:border-t-8 md:pt-3", step.bar)}
+            >
+              <span
+                aria-hidden
+                className={cn("flex size-10 shrink-0 items-center justify-center rounded md:hidden [&_svg]:size-5", step.badge)}
+              >
+                <Icon name={step.icon} />
+              </span>
+              <span className="flex min-w-0 flex-col gap-0.5 md:gap-1">
+                <span
+                  className={cn(
+                    "flex items-center gap-2 text-label-lg",
+                    step.badge.includes("surface-container-high") ? "text-on-surface-variant" : "text-on-surface md:text-primary",
+                  )}
+                >
+                  <Icon
+                    name={step.inlineIcon}
+                    className={cn("hidden shrink-0 md:block", step.icon === "check" && "text-secondary")}
+                  />
+                  {step.title}
+                </span>
+                <span className="text-body-sm text-on-surface-variant">{step.note}</span>
+              </span>
+            </li>
+          ))}
         </ol>
       ) : null}
 
@@ -149,36 +203,46 @@ export function ConfirmationStep() {
         {rowsFor(result).map((row) => (
           <div
             key={row.term}
-            className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1 border-b border-border py-4 md:grid-cols-[auto_160px_1fr] md:gap-x-6"
+            className={cn(
+              "grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-0.5 border-b border-border py-3 md:grid-cols-[auto_160px_1fr] md:gap-x-6 md:gap-y-1 md:py-4",
+              row.only === "desktop" && "hidden md:grid",
+              row.only === "mobile" && "md:hidden",
+            )}
           >
-            <Icon name={row.icon} aria-hidden className="size-6 shrink-0 self-center text-secondary" />
-            <dt className="text-body-md text-on-surface-variant">{row.term}</dt>
-            <dd className="col-span-2 text-label-lg text-on-surface md:col-span-1">{row.value}</dd>
+            <Icon
+              name={row.icon}
+              aria-hidden
+              className="size-6 shrink-0 self-start text-secondary max-md:row-span-2 md:self-center"
+            />
+            <dt className="text-body-sm text-on-surface-variant md:text-body-md">{row.term}</dt>
+            <dd className="text-label-lg text-on-surface">
+              <CopyText>{row.value}</CopyText>
+            </dd>
           </div>
         ))}
       </dl>
 
       <section aria-labelledby="prepare-title" className="flex flex-col gap-4">
-        <h2 id="prepare-title" className="border-b border-border pb-2 text-headline-md-mobile text-primary md:text-headline-md">
+        <h2 id="prepare-title" className="text-headline-md-mobile text-primary md:border-b md:border-border md:pb-2 md:text-headline-md">
           {c.confirmation.prepare.title}
         </h2>
         <ul className="flex flex-col gap-4">
           {c.confirmation.prepare[summary.type].map((item) => (
-            <li key={item.text} className="flex items-center gap-4 text-body-md text-on-surface">
+            <li key={typeof item.text === "string" ? item.text : item.text.desktop} className="flex items-center gap-3 text-body-md text-on-surface md:gap-4">
               <span
                 aria-hidden
-                className="flex size-12 shrink-0 items-center justify-center rounded bg-surface-container text-primary"
+                className="flex size-11 shrink-0 items-center justify-center rounded bg-surface-container text-primary md:size-12"
               >
                 <Icon name={item.icon} />
               </span>
-              {item.text}
+              <CopyText>{item.text}</CopyText>
             </li>
           ))}
         </ul>
       </section>
 
       {pending ? (
-        <p className="flex items-start gap-3 rounded bg-surface-container p-5 text-body-md text-on-surface">
+        <p className="hidden items-start gap-3 rounded bg-surface-container p-5 text-body-md text-on-surface md:flex">
           <Icon name="info" className="mt-0.5 shrink-0" />
           {c.confirmation.pending.notice}
         </p>
@@ -197,7 +261,7 @@ export function ConfirmationStep() {
           </Link>
         </Button>
         {pending ? (
-          <Button asChild variant="whatsapp">
+          <Button asChild variant="whatsapp" className="max-md:hidden">
             <a href={whatsappLink(c.confirmation.whatsappMessage)} target="_blank" rel="noopener noreferrer">
               <Icon name="whatsapp" />
               {c.confirmation.actions.whatsapp}
@@ -206,6 +270,14 @@ export function ConfirmationStep() {
           </Button>
         ) : null}
       </div>
+
+      {/* No celular o Figma troca o botão do WhatsApp pela caixa verde de ajuda */}
+      <WhatsAppHelp
+        className="md:hidden"
+        question={pending ? c.aside.help.questionAfter : c.aside.help.questionConfirmed}
+        link={c.aside.help.link}
+        message={c.aside.help.messageAfter}
+      />
     </BookingFrame>
   );
 }
