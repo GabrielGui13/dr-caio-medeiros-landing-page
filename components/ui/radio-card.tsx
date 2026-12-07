@@ -59,7 +59,7 @@ type RadioCardProps = Omit<
   /** Ícone do selo (ex.: <Icon name="home" />) */
   icon: React.ReactNode
   title: string
-  description: string
+  description: React.ReactNode
   /** Preço já pronto, ex.: "R$ 000 · consulta" (vem do conteúdo, não é calculado aqui) */
   price?: React.ReactNode
   /** Selo opcional (ex.: "Mais procurado") */
