@@ -44,17 +44,17 @@ export function BookingCalendar({
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
-      <div role="group" aria-label={labels.navLabel} className="flex flex-wrap items-center justify-between gap-3 md:flex-nowrap">
+      <div role="group" aria-label={labels.navLabel} className="grid grid-cols-2 items-center gap-3 md:flex md:justify-between">
         <h3
           aria-live="polite"
-          className="order-first w-full text-label-lg text-on-surface md:order-none md:w-auto md:flex-1 md:text-center md:text-headline-md md:font-medium md:order-2"
+          className="order-first col-span-2 text-label-lg text-on-surface md:order-2 md:flex-1 md:text-center md:text-headline-md md:font-medium"
         >
           {title}
         </h3>
         <Button
           type="button"
           variant="secondary"
-          className="order-2 flex-1 md:order-1 md:flex-none"
+          className="order-2 md:order-1"
           icon={<Icon name="chevron-left" />}
           disabled={!hasPrevious || loading}
           onClick={onPrevious}
@@ -64,7 +64,7 @@ export function BookingCalendar({
         <Button
           type="button"
           variant="secondary"
-          className="order-3 flex-1 md:flex-none"
+          className="order-3"
           icon={<Icon name="chevron-right" />}
           disabled={!hasNext || loading}
           onClick={onNext}
@@ -75,7 +75,7 @@ export function BookingCalendar({
 
       <div aria-hidden className="grid grid-cols-7 gap-1 md:gap-2">
         {WEEKDAY_SHORT.map((w) => (
-          <span key={w} className="text-center text-label-md text-on-surface-variant md:text-label-lg md:font-medium">
+          <span key={w} className="text-center text-label-md text-on-surface-variant">
             {w}
           </span>
         ))}

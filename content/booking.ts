@@ -211,7 +211,7 @@ export const bookingContent = {
       homeTime: (start: string, end: string) => `${start} (chegada entre ${start} e ${end})`,
       link: "Enviado por WhatsApp e e-mail",
       patientBy: (patient: string, requester: string, relationship: string) =>
-        `${patient} (agendado por ${requester}, ${relationship})`,
+        `${patient} (agendado por ${requester}, ${relationship.toLowerCase()})`,
       price: {
         home: `${site.services.home.price} — deslocamento incluso`,
         video: site.services.video.price,
