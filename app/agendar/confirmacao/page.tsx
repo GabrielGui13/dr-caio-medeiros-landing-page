@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: c.seo.confirmation.title,
   description: c.seo.confirmation.description,
   alternates: { canonical: routes.bookingConfirmation },
+  openGraph: { title: c.seo.confirmation.title, description: c.seo.confirmation.description, url: routes.bookingConfirmation },
   robots: { index: false },
 };
 

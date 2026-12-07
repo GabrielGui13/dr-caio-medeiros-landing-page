@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: c.seo.schedule.title,
   description: c.seo.schedule.description,
   alternates: { canonical: routes.bookingSchedule },
+  openGraph: { title: c.seo.schedule.title, description: c.seo.schedule.description, url: routes.bookingSchedule },
   robots: { index: false },
 };
 
