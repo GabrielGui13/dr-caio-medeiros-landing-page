@@ -75,6 +75,8 @@ export function bookingReducer(state: BookingState, action: BookingAction): Book
     case "setTime":
       return { ...state, time: action.value };
     case "saveDetails":
+      // Depois do envio nenhum dado pessoal volta a ser guardado
+      if (state.result) return state;
       return { ...state, details: action.value };
     case "submitStart":
       return { ...state, submit: { status: "submitting" } };

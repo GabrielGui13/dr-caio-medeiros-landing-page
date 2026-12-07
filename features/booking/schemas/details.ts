@@ -8,14 +8,15 @@ const REQUIRED_ADDRESS = "Informe o endereço com rua, número e complemento.";
  * Etapa 3. Um só schema para o formulário (navegador) e para a Server Action.
  * Os consentimentos começam desmarcados (LGPD).
  */
-export const detailsSchema = z
+export const createDetailsSchema = (requireAddress: boolean) =>
+  z
   .object({
     who: z.enum(["self", "other"]),
     patientName: z.string(),
     birthDate: z.string(),
     patientPhone: z.string(),
     email: emailField,
-    address: z.string().trim().min(1, REQUIRED_ADDRESS),
+    address: z.string(),
     reason: z.string().max(1000, "Escreva até 1000 caracteres."),
     requesterName: z.string(),
     relationship: z.string(),
@@ -40,6 +41,8 @@ export const detailsSchema = z
       data.patientName,
     );
     check("birthDate", birthDateField, data.birthDate);
+    // O endereço só é pedido na visita em casa
+    if (requireAddress) check("address", z.string().trim().min(1, REQUIRED_ADDRESS), data.address);
 
     if (other) {
       check("requesterName", nameField("Informe o seu nome."), data.requesterName);
@@ -66,6 +69,9 @@ export const detailsSchema = z
       });
     }
   });
+
+/** Etapa 3 completa (visita em casa) */
+export const detailsSchema = createDetailsSchema(true);
 
 export type DetailsFormValues = z.infer<typeof detailsSchema>;
 
