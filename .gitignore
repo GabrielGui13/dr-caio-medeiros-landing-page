@@ -43,3 +43,5 @@ next-env.d.ts
 CLAUDE.md
 AGENTS.md
 .claude
+# Exemplo de variáveis de ambiente (sem segredos) pode ser versionado
+!.env.example
