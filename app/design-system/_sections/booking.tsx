@@ -7,13 +7,8 @@ import {
   CalendarDay,
   CalendarDayEmpty,
 } from "@/components/booking/calendar-day";
-import {
-  ServiceOption,
-  ServiceOptionGroup,
-} from "@/components/booking/service-option";
 import { Step, Stepper } from "@/components/booking/step";
 import { TimeSlot, TimeSlotGroup } from "@/components/booking/time-slot";
-import { features } from "@/config/features";
 import { Icon } from "@/components/ui/icon";
 import { RadioGroup } from "radix-ui";
 
@@ -41,7 +36,6 @@ const Block = ({
 );
 
 export function BookingSection() {
-  const [service, setService] = React.useState("video");
   const [date, setDate] = React.useState<Date | undefined>(
     new Date(2026, 9, 20),
   );
@@ -52,46 +46,6 @@ export function BookingSection() {
       <h2 id="ds-booking" className="text-headline-lg text-primary">
         Agendamento
       </h2>
-
-      <Block title="Opção de atendimento">
-        <p id="ds-service-label" className="text-body-md">
-          Escolha como prefere ser atendido
-        </p>
-        <ServiceOptionGroup
-          aria-labelledby="ds-service-label"
-          value={service}
-          onValueChange={setService}
-          className="max-w-2xl"
-        >
-          <ServiceOption
-            value="casa"
-            icon={<Icon name="home" />}
-            title="Na sua casa"
-            description="O médico vai até você."
-            price="R$ 000 · consulta"
-          />
-          <ServiceOption
-            value="video"
-            icon={<Icon name="video" />}
-            title="Por vídeo (telemedicina)"
-            description="Consulta online, de onde você estiver."
-            price="R$ 000 · consulta"
-          />
-          {features.clinic && (
-            <ServiceOption
-              value="clinica"
-              icon={<Icon name="clinic" />}
-              title="No consultório"
-              description="Atendimento presencial na clínica."
-              price="R$ 000 · consulta"
-            />
-          )}
-        </ServiceOptionGroup>
-        <Caption>
-          Normal, Selecionada (borda de 2px, selo azul) e Foco (use a tecla Tab
-          e as setas).
-        </Caption>
-      </Block>
 
       <Block title="Dia do calendário">
         <div className="grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">

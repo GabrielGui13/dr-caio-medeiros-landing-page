@@ -1,6 +1,3 @@
-"use client";
-
-import { FormField } from "@/components/form-field";
 import { Icon } from "@/components/ui/icon";
 import {
   Accordion,
@@ -9,37 +6,68 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { CheckboxField } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { RadioField, RadioGroup } from "@/components/ui/radio-group";
-import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Radio, RadioGroup } from "@/components/ui/radio-group";
+import { RadioCard, RadioCardGroup } from "@/components/ui/radio-card";
+import { TextArea, TextField } from "@/components/ui/text-field";
+import { features } from "@/config/features";
 
-const variants = [
+/*
+ * Estados que o navegador só mostra por interação (hover, pressionado, foco) são
+ * forçados aqui por classes de demonstração, para a vitrine mostrar todos de uma vez.
+ */
+const FOCUS_RING = "outline-3 outline-offset-2 outline-focus-ring";
+const FOCUS_RING_LIGHT = "outline-3 outline-offset-2 outline-primary-fixed";
+const FIELD_FOCUS = `border-primary inset-ring-1 inset-ring-primary ${FOCUS_RING}`;
+
+const WHATSAPP_HOVER =
+  "bg-[color-mix(in_srgb,var(--color-secondary),black_14%)]";
+const LIGHT_PRESSED =
+  "bg-[color-mix(in_srgb,var(--color-primary-fixed),var(--color-primary)_16%)]";
+
+type ButtonVariant = "default" | "secondary" | "whatsapp" | "light";
+
+const variants: {
+  variant: ButtonVariant;
+  name: string;
+  icon: React.ReactNode;
+  hover: string;
+  pressed: string;
+  focus: string;
+}[] = [
   {
     variant: "default",
     name: "Primário",
     icon: <Icon name="calendar" />,
-    label: "Agendar consulta",
+    hover: "bg-primary-container",
+    pressed: "bg-footer",
+    focus: FOCUS_RING,
   },
   {
     variant: "secondary",
     name: "Secundário",
     icon: <Icon name="calendar" />,
-    label: "Ver horários",
+    hover: "bg-surface-container-low",
+    pressed: "bg-surface-container",
+    focus: FOCUS_RING,
   },
   {
     variant: "whatsapp",
     name: "WhatsApp",
     icon: <Icon name="whatsapp" />,
-    label: "Chamar no WhatsApp",
+    hover: WHATSAPP_HOVER,
+    pressed: "bg-on-secondary-container",
+    focus: FOCUS_RING,
   },
   {
     variant: "light",
-    name: "Claro sobre fundo escuro",
+    name: "Claro (fundo escuro)",
     icon: <Icon name="calendar" />,
-    label: "Agendar consulta",
+    hover: "bg-surface-container-lowest",
+    pressed: LIGHT_PRESSED,
+    focus: FOCUS_RING_LIGHT,
   },
-] as const;
+];
 
 function Caption({ children }: { children: React.ReactNode }) {
   return (
@@ -62,7 +90,10 @@ function Block({
   );
 }
 
-/* Vitrine dos controles: cada variante × cada estado. Foco e hover: use o teclado e o mouse. */
+const PHONE_HINT = "Enviaremos a confirmação para este número.";
+const PHONE_ERROR = "Confira o número: faltam dígitos.";
+
+/* Vitrine dos controles: cada componente × cada estado do Figma */
 export function ControlsSection() {
   return (
     <section className="flex flex-col gap-12" aria-labelledby="controles">
@@ -70,14 +101,22 @@ export function ControlsSection() {
         Controles
       </h2>
 
-      <Block title="Botões">
+      <Block title="Botão">
         <p className="text-body-md text-on-surface-variant">
-          Passe o mouse, clique e use Tab para ver hover, pressionado e foco
-          reais.
+          Padrão, hover, pressionado e foco são forçados para a vitrine; na
+          página real eles respondem ao mouse, ao clique e ao teclado.
         </p>
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="flex flex-col gap-4">
           {variants.map((v) => {
             const dark = v.variant === "light";
+            const states = [
+              { name: "Padrão", props: {} },
+              { name: "Hover", props: { className: v.hover } },
+              { name: "Pressionado", props: { className: v.pressed } },
+              { name: "Foco", props: { className: v.focus } },
+              { name: "Desativado", props: { disabled: true } },
+              { name: "Carregando", props: { loading: true } },
+            ];
             return (
               <div
                 key={v.variant}
@@ -86,31 +125,15 @@ export function ControlsSection() {
                 }
               >
                 <p className="mb-4 text-label-lg">{v.name}</p>
-                <div className="flex flex-wrap items-end gap-4">
-                  <div>
-                    <Caption>Padrão</Caption>
-                    <Button variant={v.variant} icon={v.icon}>
-                      {v.label}
-                    </Button>
-                  </div>
-                  <div>
-                    <Caption>Desativado</Caption>
-                    <Button variant={v.variant} icon={v.icon} disabled>
-                      {v.label}
-                    </Button>
-                  </div>
-                  <div>
-                    <Caption>Carregando</Caption>
-                    <Button variant={v.variant} icon={v.icon} loading>
-                      {v.label}
-                    </Button>
-                  </div>
-                  <div>
-                    <Caption>Carregando (sem ícone)</Caption>
-                    <Button variant={v.variant} loading>
-                      {v.label}
-                    </Button>
-                  </div>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-6">
+                  {states.map((st) => (
+                    <div key={st.name} className="flex flex-col items-start">
+                      <Caption>{st.name}</Caption>
+                      <Button variant={v.variant} icon={v.icon} {...st.props}>
+                        Agendar consulta
+                      </Button>
+                    </div>
+                  ))}
                 </div>
               </div>
             );
@@ -129,140 +152,331 @@ export function ControlsSection() {
         </div>
       </Block>
 
-      <Block title="Campos de texto">
-        <div className="grid gap-8 md:grid-cols-2">
+      <Block title="Campo de texto e texto longo">
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           <div>
-            <Caption>Vazio, com ajuda</Caption>
-            <FormField
-              label="Nome completo"
-              id="ds-nome"
-              hint="Como está no seu documento."
-            >
-              {(p) => (
-                <Input
-                  placeholder="Digite seu nome"
-                  autoComplete="off"
-                  {...p}
-                />
-              )}
-            </FormField>
+            <Caption>Linha: vazio</Caption>
+            <TextField
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              placeholder="(00) 00000-0000"
+              inputMode="tel"
+              autoComplete="tel"
+            />
           </div>
           <div>
-            <Caption>Preenchido, opcional</Caption>
-            <FormField label="Telefone" id="ds-tel" optional>
-              {(p) => <Input defaultValue="(11) 91234-5678" {...p} />}
-            </FormField>
+            <Caption>Linha: preenchido</Caption>
+            <TextField
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              defaultValue="(00) 00000-0000"
+              inputMode="tel"
+              autoComplete="tel"
+            />
           </div>
           <div>
-            <Caption>Erro</Caption>
-            <FormField
-              label="E-mail"
-              id="ds-email"
-              error="Confira o e-mail: faltou o @."
-            >
-              {(p) => <Input defaultValue="maria.gmail.com" {...p} />}
-            </FormField>
+            <Caption>Linha: foco</Caption>
+            <TextField
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              defaultValue="(00) 00000-0000"
+              className={FIELD_FOCUS}
+            />
           </div>
           <div>
-            <Caption>Desativado</Caption>
-            <FormField label="Convênio" id="ds-conv">
-              {(p) => <Input defaultValue="Particular" disabled {...p} />}
-            </FormField>
+            <Caption>Linha: erro</Caption>
+            <TextField
+              label="Celular com WhatsApp"
+              error={PHONE_ERROR}
+              defaultValue="(00) 0000"
+              inputMode="tel"
+            />
           </div>
           <div>
-            <Caption>Texto longo, vazio</Caption>
-            <FormField
-              label="Mensagem"
-              id="ds-msg"
-              hint="Conte o motivo da consulta."
-            >
-              {(p) => <Textarea placeholder="Escreva aqui" {...p} />}
-            </FormField>
+            <Caption>Linha: desativado</Caption>
+            <TextField
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              defaultValue="(00) 00000-0000"
+              disabled
+            />
           </div>
           <div>
-            <Caption>Texto longo, erro</Caption>
-            <FormField
-              label="Observações"
-              id="ds-obs"
-              error="Escreva pelo menos uma frase."
-            >
-              {(p) => <Textarea {...p} />}
-            </FormField>
+            <Caption>Linha: opcional</Caption>
+            <TextField
+              label="Convênio"
+              optional
+              hint="Deixe em branco se for particular."
+            />
           </div>
           <div>
-            <Caption>Texto longo, desativado</Caption>
-            <FormField label="Histórico" id="ds-hist">
-              {(p) => (
-                <Textarea
-                  defaultValue="Campo bloqueado para edição."
-                  disabled
-                  {...p}
-                />
-              )}
-            </FormField>
+            <Caption>Texto longo: vazio</Caption>
+            <TextArea
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              placeholder="(00) 00000-0000"
+            />
+          </div>
+          <div>
+            <Caption>Texto longo: preenchido</Caption>
+            <TextArea
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              defaultValue="(00) 00000-0000"
+            />
+          </div>
+          <div>
+            <Caption>Texto longo: foco</Caption>
+            <TextArea
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              defaultValue="(00) 00000-0000"
+              className={FIELD_FOCUS}
+            />
+          </div>
+          <div>
+            <Caption>Texto longo: erro</Caption>
+            <TextArea
+              label="Celular com WhatsApp"
+              error={PHONE_ERROR}
+              defaultValue="(00) 0000"
+            />
+          </div>
+          <div>
+            <Caption>Texto longo: desativado</Caption>
+            <TextArea
+              label="Celular com WhatsApp"
+              hint={PHONE_HINT}
+              defaultValue="(00) 00000-0000"
+              disabled
+            />
           </div>
         </div>
       </Block>
 
-      <Block title="Caixa de seleção e opções">
-        <div className="grid gap-8 md:grid-cols-2">
+      <Block title="Caixa de seleção">
+        <div className="grid gap-x-8 md:grid-cols-2">
           <div>
-            <Caption>Caixa de seleção: desmarcada, marcada, desativada</Caption>
-            <CheckboxField
-              id="ds-c1"
-              label="Aceito o uso dos meus dados para o agendamento"
+            <Caption>Desmarcado</Caption>
+            <Checkbox
+              label={
+                <>
+                  Li e concordo com a <a href="#controles">Política de Privacidade</a>
+                </>
+              }
             />
-            <CheckboxField
-              id="ds-c2"
-              label="Quero receber lembretes por WhatsApp"
+          </div>
+          <div>
+            <Caption>Marcado</Caption>
+            <Checkbox
+              label="Li e concordo com a Política de Privacidade"
               defaultChecked
             />
-            <CheckboxField id="ds-c3" label="Opção indisponível" disabled />
-            <CheckboxField
-              id="ds-c4"
-              label="Opção indisponível marcada"
+          </div>
+          <div>
+            <Caption>Foco</Caption>
+            <Checkbox
+              label="Li e concordo com a Política de Privacidade"
+              className={FOCUS_RING}
+            />
+          </div>
+          <div>
+            <Caption>Desativado</Caption>
+            <Checkbox
+              label="Li e concordo com a Política de Privacidade"
               disabled
-              defaultChecked
             />
           </div>
           <div>
-            <Caption>
-              Opções (rádio): nenhuma marcada, marcada, desativada
-            </Caption>
-            <RadioGroup aria-label="Exemplo sem seleção">
-              <RadioField id="ds-r1" value="a" label="Presencial" />
-              <RadioField id="ds-r2" value="b" label="Por vídeo" />
-            </RadioGroup>
-            <RadioGroup
-              defaultValue="x"
-              aria-label="Exemplo com seleção"
-              className="mt-4"
-            >
-              <RadioField id="ds-r3" value="x" label="Marcada" />
-              <RadioField id="ds-r4" value="y" label="Desativada" disabled />
+            <Caption>Com ajuda</Caption>
+            <Checkbox
+              label="Quero receber lembretes por WhatsApp"
+              hint="Você pode mudar de ideia quando quiser."
+            />
+          </div>
+          <div>
+            <Caption>Erro</Caption>
+            <Checkbox
+              label="Li e concordo com a Política de Privacidade"
+              error="Marque esta opção para continuar."
+            />
+          </div>
+        </div>
+      </Block>
+
+      <Block title="Rádio">
+        <div className="grid gap-x-8 md:grid-cols-2">
+          <div>
+            <Caption>Desmarcado, marcado, foco e desativado</Caption>
+            <RadioGroup legend="Quem vai ser atendido?" id="ds-quem">
+              <Radio name="ds-quem" value="a" label="Eu mesmo(a)" />
+              <Radio
+                name="ds-quem"
+                value="b"
+                label="Eu mesmo(a)"
+                defaultChecked
+              />
+              <Radio
+                name="ds-quem"
+                value="c"
+                label="Eu mesmo(a)"
+                className={FOCUS_RING}
+              />
+              <Radio name="ds-quem" value="d" label="Eu mesmo(a)" disabled />
             </RadioGroup>
           </div>
+          <div>
+            <Caption>Grupo com erro e legenda escondida (sr-only)</Caption>
+            <RadioGroup
+              legend="Escolha o período"
+              error="Escolha uma opção para continuar."
+              id="ds-periodo"
+            >
+              <Radio name="ds-periodo" value="m" label="Manhã" />
+              <Radio name="ds-periodo" value="t" label="Tarde" />
+            </RadioGroup>
+          </div>
+        </div>
+      </Block>
+
+      <Block title="Opção de atendimento (RadioCard)">
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div>
+            <Caption>Normal</Caption>
+            <RadioCardGroup legend="Normal" legendHidden>
+              <RadioCard
+                name="ds-opc-1"
+                value="casa"
+                icon={<Icon name="home" />}
+                title="Na sua casa"
+                description="O médico vai até o seu endereço."
+                price="R$ 000 · consulta"
+              />
+            </RadioCardGroup>
+          </div>
+          <div>
+            <Caption>Selecionada</Caption>
+            <RadioCardGroup legend="Selecionada" legendHidden>
+              <RadioCard
+                name="ds-opc-2"
+                value="casa"
+                icon={<Icon name="home" />}
+                title="Na sua casa"
+                description="O médico vai até o seu endereço."
+                price="R$ 000 · consulta"
+                defaultChecked
+              />
+            </RadioCardGroup>
+          </div>
+          <div>
+            <Caption>Foco</Caption>
+            <RadioCardGroup legend="Foco" legendHidden>
+              <RadioCard
+                name="ds-opc-3"
+                value="casa"
+                icon={<Icon name="home" />}
+                title="Na sua casa"
+                description="O médico vai até o seu endereço."
+                price="R$ 000 · consulta"
+                className={FOCUS_RING}
+              />
+            </RadioCardGroup>
+          </div>
+        </div>
+        <div className="max-w-3xl">
+          <Caption>
+            Grupo (setas do teclado), com selo opcional e erro do grupo
+          </Caption>
+          <RadioCardGroup
+            legend="Escolha como prefere ser atendido"
+            error="Escolha uma opção para continuar."
+          >
+            <RadioCard
+              name="ds-opc-g"
+              value="casa"
+              icon={<Icon name="home" />}
+              title="Na sua casa"
+              description="O médico vai até o seu endereço."
+              price="R$ 000 · consulta"
+            />
+            <RadioCard
+              name="ds-opc-g"
+              value="video"
+              icon={<Icon name="video" />}
+              title="Por vídeo"
+              description="Consulta online, de onde você estiver."
+              price="R$ 000 · consulta"
+              badge="Mais procurado"
+            />
+            {features.clinic && (
+              <RadioCard
+                name="ds-opc-g"
+                value="clinica"
+                icon={<Icon name="clinic" />}
+                title="No consultório"
+                description="Atendimento presencial na clínica."
+                price="R$ 000 · consulta"
+              />
+            )}
+            <RadioCard
+              name="ds-opc-g"
+              value="indisponivel"
+              icon={<Icon name="video" />}
+              title="Indisponível"
+              description="Sem vagas no momento."
+              disabled
+            />
+          </RadioCardGroup>
         </div>
       </Block>
 
       <Block title="Acordeão">
-        <Caption>
-          Um item aberto e outros fechados. Use Tab e Enter/Espaço.
-        </Caption>
-        <Accordion type="single" collapsible defaultValue="a">
-          <AccordionItem value="a">
-            <AccordionTrigger>Preciso levar algum documento?</AccordionTrigger>
-            <AccordionContent>
-              Leve um documento com foto e a carteirinha do convênio, se tiver.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="b">
-            <AccordionTrigger>Como remarco minha consulta?</AccordionTrigger>
-            <AccordionContent>
-              Fale conosco pelo WhatsApp ou por telefone.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div>
+            <Caption>Fechado</Caption>
+            <Accordion
+              items={[
+                {
+                  id: "a",
+                  title: "Preciso saber usar computador para a consulta por vídeo?",
+                  content:
+                    "Não. Você recebe um link no WhatsApp; é só tocar nele na hora marcada.",
+                },
+              ]}
+            />
+          </div>
+          <div>
+            <Caption>Aberto</Caption>
+            <Accordion
+              defaultValue="a"
+              items={[
+                {
+                  id: "a",
+                  title: "Preciso saber usar computador para a consulta por vídeo?",
+                  content:
+                    "Não. Você recebe um link no WhatsApp; é só tocar nele na hora marcada.",
+                },
+              ]}
+            />
+          </div>
+          <div>
+            <Caption>Foco</Caption>
+            <Accordion>
+              <AccordionItem
+                value="a"
+                className="border-primary inset-ring-1 inset-ring-primary"
+              >
+                <AccordionTrigger className={FOCUS_RING}>
+                  Preciso saber usar computador para a consulta por vídeo?
+                </AccordionTrigger>
+                <AccordionContent>
+                  Não. Você recebe um link no WhatsApp; é só tocar nele na hora
+                  marcada.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </div>
       </Block>
     </section>
   );
