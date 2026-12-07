@@ -4,7 +4,7 @@ import * as React from "react";
 import { RadioGroup } from "radix-ui";
 
 import { cn } from "@/lib/utils";
-import { IconCheck, IconSun, IconSunset } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 
 type TimeSlotProps = Omit<
   React.ComponentProps<typeof RadioGroup.Item>,
@@ -32,7 +32,7 @@ export function TimeSlot({ value, busy, className, ...props }: TimeSlotProps) {
       {...props}
     >
       <RadioGroup.Indicator asChild>
-        <IconCheck aria-hidden className="size-5" />
+        <Icon name="check" className="size-5" />
       </RadioGroup.Indicator>
       <span className={cn(busy && "text-body-md font-normal")}>{value}</span>
       {busy ? <span className="text-body-sm font-normal">ocupado</span> : null}
@@ -58,14 +58,16 @@ export function TimeSlotGroup({
   className,
 }: TimeSlotGroupProps) {
   const id = React.useId();
-  const Icon = period === "Manhã" ? IconSun : IconSunset;
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       <h4
         id={id}
         className="flex items-center gap-2 text-label-lg text-primary"
       >
-        <Icon aria-hidden className="size-6" />
+        <Icon
+          name={period === "Manhã" ? "sun" : "sunset"}
+          className="size-6"
+        />
         {period}
       </h4>
       <RadioGroup.Root

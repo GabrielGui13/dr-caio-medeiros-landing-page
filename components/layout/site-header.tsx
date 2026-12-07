@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { IconCalendar, IconMenu } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -62,7 +62,7 @@ export function SiteHeader({
       )}
     >
       <Link href={site.bookingHref}>
-        <IconCalendar aria-hidden="true" />
+        <Icon name="calendar" />
         Agendar consulta
       </Link>
     </Button>
@@ -123,7 +123,7 @@ export function SiteHeader({
         <Wordmark />
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="secondary" icon={<IconMenu aria-hidden="true" />}>
+            <Button variant="secondary" icon={<Icon name="menu" />}>
               Menu
             </Button>
           </SheetTrigger>
@@ -161,7 +161,7 @@ export function SiteHeader({
                   aria-current={booking ? "page" : undefined}
                 >
                   <Link href={site.bookingHref}>
-                    <IconCalendar aria-hidden="true" />
+                    <Icon name="calendar" />
                     Agendar consulta
                   </Link>
                 </Button>

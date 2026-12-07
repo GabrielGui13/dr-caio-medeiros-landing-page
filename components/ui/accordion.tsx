@@ -4,7 +4,7 @@ import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { IconMinus, IconPlus } from "@/components/icons"
+import { Icon } from "@/components/ui/icon";
 
 function Accordion({
   className,
@@ -53,13 +53,9 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <IconPlus
-          aria-hidden="true"
-          className="size-6 shrink-0 group-data-[state=open]/accordion-trigger:hidden"
+        <Icon name="plus" className="size-6 shrink-0 group-data-[state=open]/accordion-trigger:hidden"
         />
-        <IconMinus
-          aria-hidden="true"
-          className="hidden size-6 shrink-0 group-data-[state=open]/accordion-trigger:block"
+        <Icon name="minus" className="hidden size-6 shrink-0 group-data-[state=open]/accordion-trigger:block"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

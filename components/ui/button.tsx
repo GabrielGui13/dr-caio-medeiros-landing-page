@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { IconLoader } from "@/components/icons"
+import { Icon } from "@/components/ui/icon";
 
 /* Botão do DS: 4 estilos do Figma, 56px de altura, foco 3px + offset 2px (global em globals.css) */
 const buttonVariants = cva(
@@ -17,7 +17,7 @@ const buttonVariants = cva(
         // Secundário (contorno azul-marinho)
         secondary:
           "border-primary bg-surface-container-lowest text-primary hover:bg-surface-container-low active:bg-primary-fixed disabled:border-outline/40",
-        // WhatsApp (o ícone vem de quem usa: <WhatsAppIcon />)
+        // WhatsApp (o ícone vem de quem usa: <Icon name="whatsapp" />)
         whatsapp:
           "border-transparent bg-secondary text-on-secondary hover:bg-[#25573F] active:bg-on-secondary-container",
         // Claro, para fundos escuros (anel de foco claro para ficar visível)
@@ -39,7 +39,7 @@ const buttonVariants = cva(
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
-    /** Ícone à esquerda (ex.: <WhatsAppIcon />) */
+    /** Ícone à esquerda (ex.: <Icon name="whatsapp" />) */
     icon?: React.ReactNode
     /** Mostra o spinner, desativa o botão e mantém a largura */
     loading?: boolean
@@ -75,7 +75,7 @@ function Button({
   }
 
   const spinner = (
-    <IconLoader aria-hidden="true" className="motion-safe:animate-spin" />
+    <Icon name="loader" className="motion-safe:animate-spin" />
   )
 
   return (

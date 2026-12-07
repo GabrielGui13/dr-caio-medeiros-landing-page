@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { IconCalendar } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { isBookingPath, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -32,13 +31,13 @@ export function MobileActionBar({
       <div className="mx-auto grid max-w-xl grid-cols-2 gap-3">
         <Button asChild>
           <Link href={site.bookingHref}>
-            <IconCalendar aria-hidden="true" />
+            <Icon name="calendar" />
             Agendar
           </Link>
         </Button>
         <Button asChild variant="whatsapp">
           <a href={site.whatsappHref}>
-            <WhatsAppIcon />
+            <Icon name="whatsapp" />
             WhatsApp
           </a>
         </Button>

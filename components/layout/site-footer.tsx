@@ -1,13 +1,6 @@
 import Link from "next/link";
 
-import {
-  IconClock,
-  IconHome,
-  IconMail,
-  IconMapPin,
-  IconPhone,
-} from "@/components/icons";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { Icon } from "@/components/ui/icon";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -60,19 +53,19 @@ export function SiteFooter({ className }: { className?: string }) {
             <ul className="flex flex-col">
               <li>
                 <a href={site.whatsappHref} className={linkCls}>
-                  <WhatsAppIcon className="size-5 shrink-0" />
+                  <Icon name="whatsapp" className="size-5 shrink-0" />
                   WhatsApp {site.whatsapp}
                 </a>
               </li>
               <li>
                 <a href={site.phoneHref} className={linkCls}>
-                  <IconPhone aria-hidden="true" className="shrink-0" />
+                  <Icon name="phone" className="shrink-0" />
                   Telefone {site.phone}
                 </a>
               </li>
               <li>
                 <a href={`mailto:${site.email}`} className={linkCls}>
-                  <IconMail aria-hidden="true" className="shrink-0" />
+                  <Icon name="mail" className="shrink-0" />
                   {site.email}
                 </a>
               </li>
@@ -82,10 +75,12 @@ export function SiteFooter({ className }: { className?: string }) {
           <Col title="Horário de atendimento">
             <ul className="flex flex-col gap-3">
               {site.hours.map((h) => {
-                const Icon = h.kind === "home" ? IconHome : IconClock;
                 return (
                   <li key={h.text} className="flex gap-2.5">
-                    <Icon aria-hidden="true" className="shrink-0" />
+                    <Icon
+                      name={h.kind === "home" ? "home" : "clock"}
+                      className="shrink-0"
+                    />
                     {h.text}
                   </li>
                 );
@@ -93,7 +88,7 @@ export function SiteFooter({ className }: { className?: string }) {
               {site.showClinicAddress &&
                 site.clinicHours.map((h) => (
                   <li key={h.text} className="flex gap-2.5">
-                    <IconClock aria-hidden="true" className="shrink-0" />
+                    <Icon name="clock" className="shrink-0" />
                     {h.text}
                   </li>
                 ))}
@@ -103,7 +98,7 @@ export function SiteFooter({ className }: { className?: string }) {
           {site.showClinicAddress && (
             <Col title="Endereço">
               <div className="flex gap-2.5">
-                <IconMapPin aria-hidden="true" className="shrink-0" />
+                <Icon name="map-pin" className="shrink-0" />
                 <address className="flex flex-col gap-3 not-italic">
                   <span>{site.address.street}</span>
                   <span>

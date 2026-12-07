@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { IconAlert } from "@/components/icons"
+import { Icon } from "@/components/ui/icon";
 import { Label } from "@/components/ui/label"
 
 type FormFieldProps = {
@@ -61,7 +61,7 @@ function FormField({
           role="alert"
           className="flex items-start gap-2 text-body-sm font-semibold text-error"
         >
-          <IconAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+          <Icon name="alert" className="mt-0.5 size-5 shrink-0" />
           {error}
         </p>
       ) : hint ? (

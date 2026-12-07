@@ -1,50 +1,9 @@
-import {
-  IconAccessibility,
-  IconActivity,
-  IconAlert,
-  IconArrowLeft,
-  IconArrowRight,
-  IconAward,
-  IconCalendar,
-  IconCar,
-  IconCard,
-  IconCheck,
-  IconCheckCircle,
-  IconChat,
-  IconChevronLeft,
-  IconChevronRight,
-  IconClinic,
-  IconClock,
-  IconFile,
-  IconHeart,
-  IconHome,
-  IconHourglass,
-  IconImage,
-  IconInfo,
-  IconLoader,
-  IconLock,
-  IconMail,
-  IconMapPin,
-  IconMenu,
-  IconMinus,
-  IconParking,
-  IconPhone,
-  IconPill,
-  IconPlus,
-  IconSearch,
-  IconShield,
-  IconStethoscope,
-  IconSun,
-  IconSunset,
-  IconUser,
-  IconUsers,
-  IconVideo,
-} from "@/components/icons";
+import { Icon, iconNames } from "@/components/ui/icon";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { cn } from "@/lib/utils";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} className="text-headline-lg text-primary">
@@ -151,9 +110,9 @@ export function ColorsSection() {
 
 /* ---------------- Tipografia ---------------- */
 const type = [
-  ["text-display", "60/1.1 bold, -0,02em (H1 desktop)", "Cuidado com a sua saúde"],
-  ["text-display-mobile", "40/1.1 bold (H1 celular)", "Cuidado com a sua saúde"],
-  ["text-headline-lg", "32/1.3 bold, -0,01em", "Como funciona a consulta"],
+  ["text-display", "60/1.1 bold, -2px (H1 desktop)", "Cuidado com a sua saúde"],
+  ["text-display-mobile", "40/1.15 bold, -1,5px (H1 celular)", "Cuidado com a sua saúde"],
+  ["text-headline-lg", "32/1.3 bold, -1px", "Como funciona a consulta"],
   ["text-headline-lg-mobile", "28/1.3 bold", "Como funciona a consulta"],
   ["text-headline-md", "24/1.4 semibold", "Atendimento em casa ou por vídeo"],
   ["text-headline-md-mobile", "22/1.4 semibold", "Atendimento em casa ou por vídeo"],
@@ -198,7 +157,7 @@ export function EffectsSection() {
         <ul className="flex flex-wrap gap-8">
           {[
             ["radius (4px)", "rounded"],
-            ["radius-sm (2px)", "rounded-xs"],
+            ["radius-sm (2px)", "rounded-sm"],
             ["radius-full", "rounded-full"],
           ].map(([label, cls]) => (
             <li key={label} className="flex flex-col items-start gap-2">
@@ -215,7 +174,7 @@ export function EffectsSection() {
           {spaces.map((s) => (
             <li key={s} className="flex items-center gap-4">
               <span className="w-16 text-body-sm text-on-surface-variant">{s}px</span>
-              <div className="h-6 rounded-xs bg-primary" style={{ width: s }} />
+              <div className="h-6 rounded-sm bg-primary" style={{ width: s }} />
             </li>
           ))}
         </ul>
@@ -247,49 +206,29 @@ export function EffectsSection() {
 }
 
 /* ---------------- Ícones ---------------- */
-const icons = [
-  ["IconCalendar", IconCalendar], ["IconChat", IconChat], ["IconHome", IconHome],
-  ["IconVideo", IconVideo], ["IconClinic", IconClinic], ["IconCheckCircle", IconCheckCircle],
-  ["IconShield", IconShield], ["IconHeart", IconHeart], ["IconClock", IconClock],
-  ["IconUser", IconUser], ["IconUsers", IconUsers], ["IconPhone", IconPhone],
-  ["IconMail", IconMail], ["IconMapPin", IconMapPin], ["IconArrowRight", IconArrowRight],
-  ["IconArrowLeft", IconArrowLeft], ["IconChevronLeft", IconChevronLeft],
-  ["IconChevronRight", IconChevronRight], ["IconCheck", IconCheck],
-  ["IconAccessibility", IconAccessibility], ["IconParking", IconParking],
-  ["IconImage", IconImage], ["IconStethoscope", IconStethoscope], ["IconActivity", IconActivity],
-  ["IconAward", IconAward], ["IconMenu", IconMenu], ["IconLock", IconLock],
-  ["IconSun", IconSun], ["IconSunset", IconSunset], ["IconInfo", IconInfo],
-  ["IconCar", IconCar], ["IconLoader", IconLoader], ["IconAlert", IconAlert],
-  ["IconCard", IconCard], ["IconFile", IconFile], ["IconPill", IconPill],
-  ["IconHourglass", IconHourglass], ["IconSearch", IconSearch], ["IconPlus", IconPlus],
-  ["IconMinus", IconMinus],
-] as const;
 
 export function IconsSection() {
   return (
     <section aria-labelledby="ds-icones" className="flex flex-col gap-8">
       <H2 id="ds-icones">Ícones</H2>
       <p className="text-body-md text-on-surface-variant">
-        Lucide, traço 2, 24px. Ícones decorativos recebem aria-hidden.
+        Traço de 2px, grade de 24px, cor herdada. Ícones decorativos ficam aria-hidden; com a prop label viram role=&quot;img&quot;.
       </p>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {icons.map(([name, Cmp]) => (
+        {iconNames.map((name) => (
           <li
             key={name}
             className="flex flex-col items-center gap-3 rounded border border-border bg-surface-container-lowest p-4"
           >
-            <Cmp aria-hidden="true" className="size-6 text-primary" />
+            <Icon
+              name={name}
+              className={cn("size-6", name === "whatsapp" ? "text-secondary" : "text-primary")}
+            />
             <span className="text-center text-body-sm break-all text-on-surface-variant">
               {name}
             </span>
           </li>
         ))}
-        <li className="flex flex-col items-center gap-3 rounded border border-border bg-surface-container-lowest p-4">
-          <WhatsAppIcon className="size-6 text-secondary" />
-          <span className="text-center text-body-sm text-on-surface-variant">
-            WhatsAppIcon
-          </span>
-        </li>
       </ul>
     </section>
   );

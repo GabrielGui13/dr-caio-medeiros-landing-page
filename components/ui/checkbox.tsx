@@ -4,7 +4,7 @@ import * as React from "react"
 import { Checkbox as CheckboxPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { IconCheck } from "@/components/icons"
+import { Icon } from "@/components/ui/icon";
 
 /* Caixa de 28px. Nunca vem marcada por padrão (consentimentos começam desmarcados). */
 function Checkbox({
@@ -21,7 +21,7 @@ function Checkbox({
       {...props}
     >
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator">
-        <IconCheck aria-hidden="true" className="size-5" strokeWidth={3} />
+        <Icon name="check" className="size-5" strokeWidth={3} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

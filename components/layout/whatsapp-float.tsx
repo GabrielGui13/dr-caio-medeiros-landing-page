@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { Icon } from "@/components/ui/icon";
 import { isBookingPath, site } from "@/lib/site";
 
 /* Botão flutuante do WhatsApp (≥ lg), dentro da margem lateral de 96px (91px de largura, right-1 como no Figma). Não aparece em /agendar. */
@@ -27,7 +27,7 @@ export function WhatsAppFloat({
         className="group flex flex-col items-center gap-1 rounded focus-visible:shadow-[0_0_0_2px_var(--color-surface-container-lowest)]"
       >
         <span className="flex size-16 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-ambient transition-colors group-hover:bg-on-secondary-container">
-          <WhatsAppIcon className="size-8" aria-hidden="true" />
+          <Icon name="whatsapp" className="size-8" aria-hidden="true" />
         </span>
         <span className="rounded border border-white bg-on-secondary-container px-1.5 py-1 text-label-md text-on-secondary shadow-ambient">
           WhatsApp

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { IconCalendar } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { homeContent } from "@/lib/content/home";
 import { site } from "@/lib/site";
@@ -42,7 +42,7 @@ export function Steps() {
       </ol>
       <Button asChild className="w-full sm:w-auto">
         <Link href={site.bookingHref}>
-          <IconCalendar aria-hidden="true" />
+          <Icon name="calendar" />
           {c.cta}
         </Link>
       </Button>

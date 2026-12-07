@@ -1,8 +1,7 @@
 "use client";
 
 import { FormField } from "@/components/form-field";
-import { IconCalendar } from "@/components/icons";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { Icon } from "@/components/ui/icon";
 import {
   Accordion,
   AccordionContent,
@@ -19,25 +18,25 @@ const variants = [
   {
     variant: "default",
     name: "Primário",
-    icon: <IconCalendar aria-hidden="true" />,
+    icon: <Icon name="calendar" />,
     label: "Agendar consulta",
   },
   {
     variant: "secondary",
     name: "Secundário",
-    icon: <IconCalendar aria-hidden="true" />,
+    icon: <Icon name="calendar" />,
     label: "Ver horários",
   },
   {
     variant: "whatsapp",
     name: "WhatsApp",
-    icon: <WhatsAppIcon />,
+    icon: <Icon name="whatsapp" />,
     label: "Chamar no WhatsApp",
   },
   {
     variant: "light",
     name: "Claro sobre fundo escuro",
-    icon: <IconCalendar aria-hidden="true" />,
+    icon: <Icon name="calendar" />,
     label: "Agendar consulta",
   },
 ] as const;
@@ -121,7 +120,7 @@ export function ControlsSection() {
           <Caption>Somente ícone (56 × 56) e como link (asChild)</Caption>
           <div className="flex flex-wrap gap-4">
             <Button size="icon" aria-label="Agendar">
-              <IconCalendar aria-hidden="true" />
+              <Icon name="calendar" />
             </Button>
             <Button asChild variant="secondary">
               <a href="#controles">Ir para o início da seção</a>

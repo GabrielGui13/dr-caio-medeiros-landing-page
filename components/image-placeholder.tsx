@@ -1,4 +1,4 @@
-import { IconImage } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
 type ImagePlaceholderProps = React.ComponentProps<"div"> & {
@@ -30,7 +30,7 @@ export function ImagePlaceholder({
         aria-hidden="true"
         className="flex flex-col items-center gap-2 text-center text-body-sm text-on-surface-variant"
       >
-        <IconImage className="size-8" />
+        <Icon name="image" className="size-8" />
         <span>Foto: {description}</span>
       </div>
     </div>

@@ -1,6 +1,5 @@
-import { IconPhone } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { homeContent } from "@/lib/content/home";
 import { site } from "@/lib/site";
 
@@ -22,13 +21,13 @@ export function ContactBand() {
         <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:shrink-0 [&_:focus-visible]:outline-primary-fixed">
           <Button asChild variant="whatsapp">
             <a href={site.whatsappHref}>
-              <WhatsAppIcon aria-hidden="true" />
+              <Icon name="whatsapp" />
               {c.whatsapp}
             </a>
           </Button>
           <Button asChild variant="light">
             <a href={site.phoneHref}>
-              <IconPhone aria-hidden="true" />
+              <Icon name="phone" />
               {c.call}
             </a>
           </Button>

@@ -1,11 +1,6 @@
 import Link from "next/link";
 
-import {
-  IconArrowRight,
-  IconCheckCircle,
-  IconHome,
-  IconVideo,
-} from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { Button } from "@/components/ui/button";
 import { homeContent } from "@/lib/content/home";
@@ -13,7 +8,6 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const c = homeContent.services;
-const icons = { home: IconHome, video: IconVideo };
 
 export function Services() {
   return (
@@ -34,14 +28,13 @@ export function Services() {
           </div>
           <Button asChild variant="secondary" className="hidden border-2 lg:inline-flex">
             <Link href={site.servicesHref}>
-              <IconArrowRight aria-hidden="true" />
+              <Icon name="arrow-right" />
               {c.all}
             </Link>
           </Button>
         </div>
         <div className="border-t border-primary">
           {c.items.map((item) => {
-            const Icon = icons[item.icon];
             return (
               <article
                 key={item.id}
@@ -56,7 +49,7 @@ export function Services() {
                 />
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
                   <div className="flex items-center gap-3">
-                    <Icon aria-hidden="true" className="size-8 shrink-0 text-primary" />
+                    <Icon name={item.icon} className="size-8 shrink-0 text-primary" />
                     <h3 className="text-headline-lg-mobile text-primary lg:text-headline-lg">
                       {item.title}
                     </h3>
@@ -65,7 +58,7 @@ export function Services() {
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                     <p className="text-label-lg text-on-surface">{item.price}</p>
                     <p className="flex items-center gap-1.5 text-label-lg text-secondary">
-                      <IconCheckCircle aria-hidden="true" className="size-5" />
+                      <Icon name="check-circle" className="size-5" />
                       {c.badge}
                     </p>
                   </div>
@@ -75,7 +68,7 @@ export function Services() {
                     className="w-full border-2 sm:w-auto"
                   >
                     <Link href={item.href}>
-                      <IconArrowRight aria-hidden="true" />
+                      <Icon name="arrow-right" />
                       {item.cta}
                     </Link>
                   </Button>

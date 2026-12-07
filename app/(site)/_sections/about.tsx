@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { IconUser } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 import { ImagePlaceholder } from "@/components/image-placeholder";
 import { Button } from "@/components/ui/button";
 import { homeContent } from "@/lib/content/home";
@@ -35,7 +35,7 @@ export function About() {
           className="w-full border-2 sm:w-fit lg:col-start-2 lg:row-start-3 lg:self-start"
         >
           <Link href={site.aboutHref}>
-            <IconUser aria-hidden="true" />
+            <Icon name="user" />
             {c.cta}
           </Link>
         </Button>

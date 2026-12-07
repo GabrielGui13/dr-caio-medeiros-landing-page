@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { IconCheck } from "@/components/icons";
+import { Icon } from "@/components/ui/icon";
 
 type StepProps = {
   status: "done" | "current" | "upcoming";
@@ -28,7 +28,7 @@ export function Step({ status, title, icon, className }: StepProps) {
             "bg-surface-container-high text-on-surface-variant",
         )}
       >
-        {status === "done" ? <IconCheck /> : icon}
+        {status === "done" ? <Icon name="check" /> : icon}
       </span>
       <span className="flex flex-col">
         <span
