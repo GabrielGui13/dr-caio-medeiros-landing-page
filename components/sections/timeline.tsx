@@ -36,7 +36,12 @@ export function Timeline({ items, className }: TimelineProps) {
                 i === 0 ? "bg-surface-container-lowest" : "bg-primary",
               )}
             />
-            <span className="w-0.5 flex-1 bg-primary" />
+            <span
+              className={cn(
+                "w-0.5 flex-1",
+                i === items.length - 1 ? "bg-transparent" : "bg-primary",
+              )}
+            />
           </span>
           <div className="col-start-2 row-start-2 flex flex-col gap-2 pb-10 lg:col-start-3 lg:row-span-2 lg:row-start-1">
             <h3 className="text-headline-md-mobile text-primary lg:text-headline-md">
