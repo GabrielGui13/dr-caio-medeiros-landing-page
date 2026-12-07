@@ -19,6 +19,8 @@ export type SubmitState =
 export type DetailsDraft = Omit<DetailsInput, "consentHealth" | "consentPrivacy" | "consentReminder">;
 
 export type BookingState = {
+  /** false até ler o sessionStorage */
+  hydrated: boolean;
   type?: BookingType;
   /** Texto digitado em "CEP ou bairro" */
   addressQuery: string;
@@ -33,13 +35,14 @@ export type BookingState = {
 };
 
 export const initialState: BookingState = {
+  hydrated: false,
   addressQuery: "",
   coverage: { status: "idle" },
   submit: { status: "idle" },
 };
 
 export type BookingAction =
-  | { type: "hydrate"; state: BookingState }
+  | { type: "hydrate"; state: BookingState | null }
   | { type: "setType"; value: BookingType }
   | { type: "setAddressQuery"; value: string }
   | { type: "setCoverage"; value: CoverageState }
@@ -55,7 +58,7 @@ export type BookingAction =
 export function bookingReducer(state: BookingState, action: BookingAction): BookingState {
   switch (action.type) {
     case "hydrate":
-      return action.state;
+      return { ...(action.state ?? initialState), hydrated: true, submit: { status: "idle" } };
     case "setType":
       if (state.type === action.value) return state;
       // Trocar o tipo muda a agenda: a data e o horário precisam ser escolhidos de novo

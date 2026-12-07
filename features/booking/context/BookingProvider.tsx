@@ -26,7 +26,7 @@ function readStorage(): BookingState | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as BookingState;
     // Nunca restaura um envio em andamento
-    return { ...initialState, ...parsed, submit: { status: "idle" } };
+    return { ...initialState, ...parsed };
   } catch {
     return null;
   }
@@ -35,12 +35,10 @@ function readStorage(): BookingState | null {
 /* Estado do fluxo de agendamento, guardado no sessionStorage (some ao fechar a aba) */
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = React.useReducer(bookingReducer, initialState);
-  const [hydrated, setHydrated] = React.useState(false);
+  const { hydrated } = state;
 
   React.useEffect(() => {
-    const saved = readStorage();
-    if (saved) dispatch({ type: "hydrate", state: saved });
-    setHydrated(true);
+    dispatch({ type: "hydrate", state: readStorage() });
   }, []);
 
   React.useEffect(() => {
