@@ -11,7 +11,7 @@ import { useAddressCoverage } from "../hooks/useAddressCoverage";
 import { useBooking } from "../hooks/useBooking";
 import { useBookingStep } from "../hooks/useBookingStep";
 import { BookingFrame, StepActions, StepProgress } from "./booking-frame";
-import { ResponsiveText } from "./responsive-text";
+import { ResponsiveText } from "@/components/ui/responsive-text";
 import { WhatsAppHelp } from "./whatsapp-help";
 
 /* Etapa 1: tipo de atendimento (e, em casa, verificação do endereço) */
