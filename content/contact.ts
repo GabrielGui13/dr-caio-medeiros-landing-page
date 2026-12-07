@@ -16,24 +16,39 @@ export const contactContent = {
   },
   intro: {
     title: "Contato",
-    text: "Escolha o jeito mais fácil para você. Respondemos em horário de atendimento.",
+    text: {
+      desktop: "Escolha o jeito mais fácil para você. Respondemos em horário de atendimento.",
+      mobile: "Escolha o jeito mais fácil para você.",
+    },
   },
   channels: {
     id: "canais",
     title: "Fale com a gente",
     whatsapp: {
-      title: `WhatsApp · ${site.whatsapp}`,
-      text: "A forma mais rápida. Mande mensagem ou áudio.",
+      label: "WhatsApp",
+      value: site.whatsapp,
+      text: {
+        desktop: "A forma mais rápida. Mande mensagem ou áudio.",
+        mobile: "A forma mais rápida.",
+      },
       action: "Abrir conversa",
     },
     phone: {
-      title: `Telefone · ${site.phone}`,
-      text: "Ligue em horário de atendimento.",
+      label: "Telefone",
+      value: site.phone,
+      text: {
+        desktop: "Ligue em horário de atendimento.",
+        mobile: "Em horário de atendimento.",
+      },
       action: "Ligar agora",
     },
     email: {
-      title: `E-mail · ${site.email}`,
-      text: "Para enviar exames e documentos.",
+      label: "E-mail",
+      value: site.email,
+      text: {
+        desktop: "Para enviar exames e documentos.",
+        mobile: "Para enviar exames.",
+      },
       action: "Enviar e-mail",
     },
   },
@@ -43,19 +58,31 @@ export const contactContent = {
     caption: "Horário de atendimento por forma de consulta",
     rows: [
       {
-        label: "Consultório",
-        hours: "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
+        label: { desktop: "Consultório", mobile: "Consultório" },
+        hours: {
+          desktop: "Segunda a sexta, 8h às 18h · Sábado, 8h às 12h",
+          mobile: "Seg. a sex., 8h às 18h · Sáb., 8h às 12h",
+        },
         clinicOnly: true,
       },
       {
-        label: "Atendimento em casa",
-        hours: "Segunda a sexta, [faixa de horário] — combinado no agendamento",
+        label: { desktop: "Atendimento em casa", mobile: "Em casa" },
+        hours: {
+          desktop: "Segunda a sexta, [faixa de horário] — combinado no agendamento",
+          mobile: "Seg. a sex., [faixa] — combinado",
+        },
       },
       {
-        label: "Consulta por vídeo",
-        hours: "Segunda a sexta, [faixa de horário]",
+        label: { desktop: "Consulta por vídeo", mobile: "Por vídeo" },
+        hours: {
+          desktop: "Segunda a sexta, [faixa de horário]",
+          mobile: "Seg. a sex., [faixa]",
+        },
       },
-      { label: "Domingos e feriados", hours: "Fechado" },
+      {
+        label: { desktop: "Domingos e feriados", mobile: "Domingos e feriados" },
+        hours: { desktop: "Fechado", mobile: "Fechado" },
+      },
     ],
   },
   /** Só renderizado com features.clinic */

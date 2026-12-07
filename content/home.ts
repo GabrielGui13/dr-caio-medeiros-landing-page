@@ -5,8 +5,12 @@ export const homeContent = {
   hero: {
     support: "Médico militar · Clínica geral",
     title: "Cuidado médico atencioso, no tempo que você precisa.",
-    subtitle:
-      "Consulta sem pressa, com explicações claras e a família por perto — por vídeo ou na sua casa.",
+    /* Textos com versão curta para o celular (Figma mobile) */
+    subtitle: {
+      desktop:
+        "Consulta sem pressa, com explicações claras e a família por perto — por vídeo ou na sua casa.",
+      mobile: "Consulta sem pressa, com a família por perto — por vídeo ou na sua casa.",
+    },
     book: "Agendar consulta",
     whatsapp: "Falar no WhatsApp",
     crm: site.crm,
@@ -26,7 +30,10 @@ export const homeContent = {
   ],
   services: {
     title: "Escolha como prefere ser atendido",
-    text: "Os dois formatos têm a mesma consulta, sem pressa. Muda só onde ela acontece.",
+    text: {
+      desktop: "Os dois formatos têm a mesma consulta, sem pressa. Muda só onde ela acontece.",
+      mobile: "A mesma consulta, sem pressa. Muda só onde ela acontece.",
+    },
     all: "Ver todos os serviços",
     badge: "Ideal para idosos",
     items: [
@@ -34,7 +41,11 @@ export const homeContent = {
         id: "em-casa",
         icon: "home",
         title: "Na sua casa",
-        text: "O médico vai até você. Ideal para idosos e para quem tem dificuldade de locomoção.",
+        text: {
+          desktop:
+            "O médico vai até você. Ideal para idosos e para quem tem dificuldade de locomoção.",
+          mobile: "O médico vai até você. Ideal para quem tem dificuldade de locomoção.",
+        },
         price: `${site.services.home.price} por consulta`,
         cta: "Ver atendimento em casa",
         href: site.services.home.href,
@@ -44,7 +55,11 @@ export const homeContent = {
         id: "video",
         icon: "video",
         title: "Por vídeo",
-        text: "Consulta pelo celular ou computador. Filhos em outra cidade podem participar da mesma chamada.",
+        text: {
+          desktop:
+            "Consulta pelo celular ou computador. Filhos em outra cidade podem participar da mesma chamada.",
+          mobile: "Pelo celular. Filhos em outra cidade podem participar.",
+        },
         price: `${site.services.video.price} por consulta`,
         cta: "Ver consulta por vídeo",
         href: site.services.video.href,
@@ -72,7 +87,10 @@ export const homeContent = {
   },
   contact: {
     title: "Prefere conversar antes de agendar?",
-    text: `Tire suas dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
+    text: {
+      desktop: `Tire suas dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
+      mobile: `Tire dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
+    },
     whatsapp: "Falar no WhatsApp",
     call: "Ligar agora",
   },

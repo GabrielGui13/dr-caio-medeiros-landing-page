@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ServiceList, ServiceRow } from "@/components/sections/service-row";
 import { Button } from "@/components/ui/button";
+import { ResponsiveText } from "@/components/ui/responsive-text";
 import { homeContent } from "@/content/home";
 import { site } from "@/config/site";
 
@@ -23,7 +24,9 @@ export function Services() {
             >
               {c.title}
             </h2>
-            <p className="text-body-md text-on-surface-variant lg:text-body-lg">{c.text}</p>
+            <p className="text-body-md text-on-surface-variant lg:text-body-lg">
+              <ResponsiveText {...c.text} />
+            </p>
           </div>
           <Button asChild variant="secondary" className="hidden border-2 lg:inline-flex">
             <Link href={site.servicesHref}>
@@ -41,7 +44,7 @@ export function Services() {
               image={item.image}
               icon={item.icon}
               title={item.title}
-              text={item.text}
+              text={<ResponsiveText {...item.text} />}
               price={item.price}
               note={c.badge}
               actions={

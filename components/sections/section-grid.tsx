@@ -10,6 +10,10 @@ type SectionGridProps = {
   headingLevel?: 2 | 3;
   /** Texto de apoio abaixo do título */
   intro?: React.ReactNode;
+  /** Classes do texto de apoio (ex.: "hidden md:block" para só aparecer a partir de md) */
+  introClassName?: string;
+  /** Classes do título (ex.: "max-lg:sr-only" para ocultá-lo só visualmente no celular) */
+  titleClassName?: string;
   /** Fundo da faixa */
   tone?: "default" | "low" | "lowest";
   className?: string;
@@ -33,6 +37,8 @@ export function SectionGrid({
   title,
   headingLevel = 2,
   intro,
+  introClassName,
+  titleClassName,
   tone = "default",
   className,
   children,
@@ -49,11 +55,16 @@ export function SectionGrid({
         <div className="flex flex-col gap-3 lg:self-start">
           <Heading
             id={titleId}
-            className="text-headline-lg-mobile text-primary lg:text-headline-lg"
+            className={cn(
+              "text-headline-lg-mobile text-primary lg:text-headline-lg",
+              titleClassName,
+            )}
           >
             {title}
           </Heading>
-          {intro && <p className="text-body-md text-on-surface-variant">{intro}</p>}
+          {intro && (
+            <p className={cn("text-body-md text-on-surface-variant", introClassName)}>{intro}</p>
+          )}
         </div>
         <div className="min-w-0">{children}</div>
       </div>

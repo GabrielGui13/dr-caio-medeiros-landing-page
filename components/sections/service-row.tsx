@@ -3,7 +3,8 @@ import { ImageSlot } from "@/components/ui/image-slot";
 import type { ImageId } from "@/content/images";
 import { cn } from "@/lib/utils";
 
-export type ServiceFeature = { title: string; text: string };
+/* `short`: no celular o Figma mostra só esta linha, sem título e descrição */
+export type ServiceFeature = { title: string; text: string; short?: string };
 
 type ServiceRowProps = {
   /** Âncora (ex.: "em-casa" para /servicos#em-casa) */
@@ -17,7 +18,7 @@ type ServiceRowProps = {
   title: string;
   /** Nível do título (padrão 3) */
   headingLevel?: 2 | 3;
-  text: string;
+  text: React.ReactNode;
   /** Lista de itens com ícone de check (variante detail) */
   features?: readonly ServiceFeature[];
   /** Valor, ex.: "R$ 000 por consulta" */
@@ -54,7 +55,7 @@ export function ServiceRow({
       className={cn(
         "flex scroll-mt-32 flex-col border-b border-border",
         detail
-          ? "gap-6 py-8 last:border-b-0 lg:items-start lg:gap-20 lg:py-14"
+          ? "gap-4 py-8 md:gap-6 last:border-b-0 lg:items-start lg:gap-20 lg:py-14"
           : "gap-6 py-8 lg:items-center lg:gap-16 lg:py-10",
         reverse ? "lg:flex-row-reverse" : "lg:flex-row",
       )}
@@ -69,13 +70,13 @@ export function ServiceRow({
       <div
         className={cn(
           "flex min-w-0 flex-1 flex-col items-start",
-          detail ? "gap-6" : "gap-4",
+          detail ? "gap-4 md:gap-6" : "gap-4",
         )}
       >
         <div className="flex items-center gap-3">
           {detail ? (
-            <span className="flex size-14 shrink-0 items-center justify-center rounded bg-primary text-on-primary">
-              <Icon name={icon} className="size-7" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded bg-primary text-on-primary md:size-14">
+              <Icon name={icon} className="size-6 md:size-7" />
             </span>
           ) : (
             <Icon name={icon} className="size-8 shrink-0 text-primary" />
@@ -91,10 +92,20 @@ export function ServiceRow({
             {features.map((f) => (
               <li key={f.title} className="flex gap-3">
                 <Icon name="check-circle" className="size-6 shrink-0 text-secondary" />
-                <div className="flex flex-col">
-                  <p className="text-label-md text-on-surface">{f.title}</p>
-                  <p className="text-body-md text-on-surface-variant">{f.text}</p>
-                </div>
+                {f.short ? (
+                  <>
+                    <p className="text-body-md text-on-surface md:hidden">{f.short}</p>
+                    <div className="hidden flex-col md:flex">
+                      <p className="text-label-md text-on-surface">{f.title}</p>
+                      <p className="text-body-md text-on-surface-variant">{f.text}</p>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex flex-col">
+                    <p className="text-label-md text-on-surface">{f.title}</p>
+                    <p className="text-body-md text-on-surface-variant">{f.text}</p>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -102,8 +113,8 @@ export function ServiceRow({
 
         {price &&
           (detail ? (
-            <div className="flex w-full flex-col gap-1 border-t border-border pt-4">
-              <p className="text-label-md text-on-surface">{price}</p>
+            <div className="flex w-full flex-col gap-1 md:border-t md:border-border md:pt-4">
+              <p className="text-label-lg text-on-surface md:text-label-md">{price}</p>
               {note && <p className="text-body-md text-on-surface-variant">{note}</p>}
             </div>
           ) : (

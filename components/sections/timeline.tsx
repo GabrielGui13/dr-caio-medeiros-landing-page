@@ -6,7 +6,8 @@ export type TimelineItem = {
   title: string;
   /** Instituição ou organização */
   place: string;
-  text: string;
+  /** Descrição (no celular o Figma mostra só período, título e instituição) */
+  text: React.ReactNode;
 };
 
 type TimelineProps = {
@@ -43,12 +44,14 @@ export function Timeline({ items, className }: TimelineProps) {
               )}
             />
           </span>
-          <div className="col-start-2 row-start-2 flex flex-col gap-2 pb-10 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-            <h3 className="text-headline-md-mobile text-primary lg:text-headline-md">
+          <div className="col-start-2 row-start-2 flex flex-col gap-0.5 pb-7 md:gap-2 md:pb-10 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+            <h3 className="text-label-lg text-primary md:text-headline-md-mobile lg:text-headline-md">
               {item.title}
             </h3>
-            <p className="text-label-md text-on-surface">{item.place}</p>
-            <p className="text-body-md text-on-surface-variant">{item.text}</p>
+            <p className="text-body-md text-on-surface-variant md:text-label-md md:text-on-surface">
+              {item.place}
+            </p>
+            <p className="hidden text-body-md text-on-surface-variant md:block">{item.text}</p>
           </div>
         </li>
       ))}

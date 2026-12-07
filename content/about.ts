@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 /*
  * Textos da página Sobre (Figma "Desktop / 02 Sobre").
  * Placeholders entre colchetes ([ano], [Instituição]) aguardam os dados reais do médico.
- * No celular o Figma usa versões abreviadas de alguns textos; o site usa a versão completa.
+ * No celular o Figma usa versões abreviadas de alguns textos: ficam como { desktop, mobile }.
  */
 export const aboutContent = {
   seo: {
@@ -15,7 +15,12 @@ export const aboutContent = {
     title: "Medicina que une rigor e humanidade.",
     paragraphs: [
       "Como médico militar, aprendi que cada detalhe importa: disciplina, precisão e compromisso com a vida.",
-      "Nos estágios de aprofundamento em Geriatria e em Urgência e Emergência, entendi que, além do diagnóstico, o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+      {
+        desktop:
+          "Nos estágios de aprofundamento em Geriatria e em Urgência e Emergência, entendi que, além do diagnóstico, o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+        mobile:
+          "Nos estágios em Geriatria e em Urgência e Emergência, entendi que o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+      },
     ],
     image: "sobre-retrato",
     crm: site.crm,
@@ -64,18 +69,25 @@ export const aboutContent = {
     items: [
       {
         term: "Tempo para ouvir",
-        description:
-          "Consulta sem pressa, focada na sua história de vida e na sua rotina.",
+        description: {
+          desktop: "Consulta sem pressa, focada na sua história de vida e na sua rotina.",
+          mobile: "Consulta sem pressa, focada na sua história.",
+        },
       },
       {
         term: "Explicação clara",
-        description:
-          "Sem termos difíceis. Você sai sabendo o que fazer e por quê, com as orientações por escrito.",
+        description: {
+          desktop:
+            "Sem termos difíceis. Você sai sabendo o que fazer e por quê, com as orientações por escrito.",
+          mobile: "Você sai sabendo o que fazer e por quê.",
+        },
       },
       {
         term: "Família junto",
-        description:
-          "Filhos e cuidadores podem participar, inclusive por vídeo de outra cidade.",
+        description: {
+          desktop: "Filhos e cuidadores podem participar, inclusive por vídeo de outra cidade.",
+          mobile: "Filhos e cuidadores podem participar.",
+        },
       },
     ],
   },

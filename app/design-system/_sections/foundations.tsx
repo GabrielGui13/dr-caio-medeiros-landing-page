@@ -428,13 +428,15 @@ export function SectionBlocksSection() {
           <ContactChannel
             icon="whatsapp"
             tone="whatsapp"
-            title="WhatsApp · (00) 00000-0000"
+            label="WhatsApp"
+            value="(00) 00000-0000"
             text="A forma mais rápida. Mande mensagem ou áudio."
             action={<Button asChild variant="whatsapp"><a href="#ds-blocos"><Icon name="whatsapp" />Abrir conversa</a></Button>}
           />
           <ContactChannel
             icon="phone"
-            title="Telefone · (00) 0000-0000"
+            label="Telefone"
+            value="(00) 0000-0000"
             text="Ligue em horário de atendimento."
             action={<Button asChild variant="secondary"><a href="#ds-blocos"><Icon name="phone" />Ligar agora</a></Button>}
           />

@@ -3,9 +3,11 @@ import { cn } from "@/lib/utils";
 type CallToActionProps = {
   id?: string;
   title: string;
-  text?: string;
+  text?: React.ReactNode;
   /** "soft": faixa clara (Sobre); "primary": faixa azul-marinho (Início) */
   tone?: "soft" | "primary";
+  /** Inverte a ordem dos botões no celular (o principal vem primeiro no Figma) */
+  reverseOnMobile?: boolean;
   /** Botões (Button asChild) */
   children: React.ReactNode;
 };
@@ -16,6 +18,7 @@ export function CallToAction({
   title,
   text,
   tone = "soft",
+  reverseOnMobile,
   children,
 }: CallToActionProps) {
   const dark = tone === "primary";
@@ -41,7 +44,8 @@ export function CallToAction({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4 sm:flex-row sm:flex-wrap lg:shrink-0",
+            "flex gap-4 sm:flex-row sm:flex-wrap lg:shrink-0",
+            reverseOnMobile ? "flex-col-reverse" : "flex-col",
             dark && "[&_:focus-visible]:outline-primary-fixed",
           )}
         >

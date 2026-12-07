@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { CopyText, ResponsiveText, type ResponsiveCopy } from "@/components/ui/responsive-text";
 import { PriceTable, SectionGrid, ServiceList, ServiceRow } from "@/components/sections";
 import { features } from "@/config/features";
 import { routes } from "@/config/navigation";
@@ -67,7 +68,9 @@ export default function ServicesPage() {
           {c.intro.title}
         </h1>
         <p className="text-body-md text-on-surface-variant lg:text-body-lg">
-          {byClinic(c.intro.text.withClinic, c.intro.text.withoutClinic)}
+          <ResponsiveText
+            {...byClinic<ResponsiveCopy>(c.intro.text.withClinic, c.intro.text.withoutClinic)}
+          />
         </p>
       </section>
 
@@ -86,10 +89,10 @@ export default function ServicesPage() {
               image={f.image}
               icon={f.icon}
               title={f.title}
-              text={f.text}
+              text={<CopyText>{f.text}</CopyText>}
               features={f.features}
-              price={f.price}
-              note={f.note}
+              price={<CopyText>{f.price}</CopyText>}
+              note={<CopyText>{f.note}</CopyText>}
               actions={
                 <Button asChild className="w-full sm:w-auto">
                   <Link href={routes.booking}>
@@ -132,7 +135,14 @@ export default function ServicesPage() {
           items={c.faq.items.map((i) => ({
             id: i.id,
             title: i.question,
-            content: <p className="text-body-md text-on-surface-variant">{i.answer}</p>,
+            content: (
+              <p className="text-body-md text-on-surface-variant">
+                <ResponsiveText
+                  desktop={i.answer}
+                  mobile={"answerMobile" in i ? i.answerMobile : i.answer}
+                />
+              </p>
+            ),
           }))}
         />
       </SectionGrid>

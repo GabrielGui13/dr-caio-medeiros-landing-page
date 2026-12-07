@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
+import { ResponsiveText } from "@/components/ui/responsive-text";
 import { homeContent } from "@/content/home";
 import { site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -17,7 +18,9 @@ export function Hero() {
         <h1 className="text-display-mobile text-primary xl:text-display">
           {c.title}
         </h1>
-        <p className="text-body-md text-on-surface-variant lg:text-body-lg">{c.subtitle}</p>
+        <p className="text-body-md text-on-surface-variant lg:text-body-lg">
+          <ResponsiveText {...c.subtitle} />
+        </p>
         <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
           <Button asChild>
             <Link href={site.bookingHref}>
@@ -35,9 +38,9 @@ export function Hero() {
       </div>
       <div className="relative">
         <ImageSlot id="inicio-retrato" className="w-full md:aspect-[2/1]" />
-        <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 bg-primary px-5 py-3.5">
-          <p className="text-label-lg text-on-primary">{c.crm}</p>
-          <p className="text-body-sm text-primary-fixed">{c.crmNote}</p>
+        <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 bg-primary px-4 py-3 md:px-5 md:py-3.5">
+          <p className="text-label-md text-on-primary md:text-label-lg">{c.crm}</p>
+          <p className="hidden text-body-sm text-primary-fixed md:block">{c.crmNote}</p>
         </div>
       </div>
     </section>

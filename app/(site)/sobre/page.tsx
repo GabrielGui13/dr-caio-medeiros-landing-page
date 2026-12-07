@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { ImageSlot } from "@/components/ui/image-slot";
+import { CopyText } from "@/components/ui/responsive-text";
 import { routes } from "@/config/navigation";
 import { site } from "@/config/site";
 import { aboutContent as c } from "@/content/about";
@@ -45,13 +46,13 @@ export default function SobrePage() {
         </p>
         <div className="relative lg:col-start-1 lg:row-span-6 lg:row-start-1">
           <ImageSlot id={c.intro.image} className="w-full md:aspect-[2/1] lg:aspect-(--slot-ratio)" />
-          <div className="absolute right-0 bottom-0 flex flex-col gap-0.5 bg-primary px-5 py-3.5">
+          <div className="absolute right-0 bottom-0 hidden flex-col md:flex gap-0.5 bg-primary px-5 py-3.5">
             <p className="text-label-lg text-on-primary">{c.intro.crm}</p>
             <p className="text-body-sm text-primary-fixed">{c.intro.role}</p>
           </div>
         </div>
         <p className="text-body-md text-on-surface-variant lg:col-start-2 lg:row-start-4 lg:text-body-lg">
-          {c.intro.paragraphs[1]}
+          <CopyText>{c.intro.paragraphs[1]}</CopyText>
         </p>
         <Button asChild className="w-full sm:w-fit lg:col-start-2 lg:row-start-5 lg:self-start">
           <Link href={site.bookingHref}>
@@ -65,6 +66,7 @@ export default function SobrePage() {
         id={c.training.id}
         title={c.training.title}
         intro={c.training.intro}
+        introClassName="hidden md:block"
         tone="lowest"
       >
         <Timeline items={c.training.items} />
@@ -72,11 +74,21 @@ export default function SobrePage() {
 
       <Quote cite={c.quote.cite}>{c.quote.text}</Quote>
 
-      <SectionGrid id={c.consultation.id} title={c.consultation.title} intro={c.consultation.intro}>
-        <TermList items={c.consultation.items} />
+      <SectionGrid
+        id={c.consultation.id}
+        title={c.consultation.title}
+        intro={c.consultation.intro}
+        introClassName="hidden md:block"
+      >
+        <TermList
+          items={c.consultation.items.map((i) => ({
+            term: i.term,
+            description: <CopyText>{i.description}</CopyText>,
+          }))}
+        />
       </SectionGrid>
 
-      <CallToAction id="chamada" title={c.cta.title}>
+      <CallToAction id="chamada" title={c.cta.title} reverseOnMobile>
         <Button asChild variant="secondary">
           <Link href={site.servicesHref}>
             <Icon name="arrow-right" />

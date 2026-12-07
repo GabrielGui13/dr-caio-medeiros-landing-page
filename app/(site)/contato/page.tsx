@@ -8,6 +8,7 @@ import {
 } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { ResponsiveText } from "@/components/ui/responsive-text";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { features } from "@/config/features";
 import { routes } from "@/config/navigation";
@@ -27,9 +28,12 @@ export const metadata: Metadata = {
   },
 };
 
-const hoursRows = c.hours.rows.filter(
-  (row) => !("clinicOnly" in row) || features.clinic,
-);
+const hoursRows = c.hours.rows
+  .filter((row) => !("clinicOnly" in row) || features.clinic)
+  .map((row) => ({
+    label: <ResponsiveText {...row.label} />,
+    hours: <ResponsiveText {...row.hours} />,
+  }));
 
 export default function ContatoPage() {
   return (
@@ -41,16 +45,22 @@ export default function ContatoPage() {
         <h1 id="contato-titulo" className="text-display-mobile text-primary lg:text-display">
           {c.intro.title}
         </h1>
-        <p className="text-body-md text-on-surface-variant lg:text-body-lg">{c.intro.text}</p>
+        <p className="text-body-md text-on-surface-variant lg:text-body-lg">
+          <ResponsiveText {...c.intro.text} />
+        </p>
       </section>
 
-      <SectionGrid id={c.channels.id} title={c.channels.title} className="[&>div]:pt-8 lg:[&>div]:pt-0">
+      <SectionGrid id={c.channels.id} title={c.channels.title}
+        titleClassName="max-lg:sr-only"
+        className="[&>div]:pt-8 max-lg:[&>div]:gap-0 lg:[&>div]:pt-0"
+      >
         <ChannelList>
           <ContactChannel
             tone="whatsapp"
             icon="chat"
-            title={c.channels.whatsapp.title}
-            text={c.channels.whatsapp.text}
+            label={c.channels.whatsapp.label}
+            value={c.channels.whatsapp.value}
+            text={<ResponsiveText {...c.channels.whatsapp.text} />}
             action={
               <Button asChild variant="whatsapp">
                 <a href={whatsappLink()}>
@@ -62,8 +72,9 @@ export default function ContatoPage() {
           />
           <ContactChannel
             icon="phone"
-            title={c.channels.phone.title}
-            text={c.channels.phone.text}
+            label={c.channels.phone.label}
+            value={c.channels.phone.value}
+            text={<ResponsiveText {...c.channels.phone.text} />}
             action={
               <Button asChild variant="secondary">
                 <a href={site.phoneHref}>
@@ -75,8 +86,9 @@ export default function ContatoPage() {
           />
           <ContactChannel
             icon="mail"
-            title={c.channels.email.title}
-            text={c.channels.email.text}
+            label={c.channels.email.label}
+            value={c.channels.email.value}
+            text={<ResponsiveText {...c.channels.email.text} />}
             action={
               <Button asChild variant="secondary">
                 <a href={`mailto:${site.email}`}>

@@ -7,10 +7,16 @@ export const servicesContent = {
     title: "Serviços",
     /* Sem o consultório, o texto fala em duas formas de atendimento */
     text: {
-      withClinic:
-        "Três formas de atendimento. Em todas, a consulta é sem pressa, com explicações claras e a família por perto.",
-      withoutClinic:
-        "Duas formas de atendimento. Em ambas, a consulta é sem pressa, com explicações claras e a família por perto.",
+      withClinic: {
+        desktop:
+          "Três formas de atendimento. Em todas, a consulta é sem pressa, com explicações claras e a família por perto.",
+        mobile: "Três formas de atendimento. Em todas, a consulta é sem pressa.",
+      },
+      withoutClinic: {
+        desktop:
+          "Duas formas de atendimento. Em ambas, a consulta é sem pressa, com explicações claras e a família por perto.",
+        mobile: "Duas formas de atendimento. Em ambas, a consulta é sem pressa.",
+      },
     },
   },
   formsLabel: "Formas de atendimento",
@@ -20,23 +26,38 @@ export const servicesContent = {
       icon: "home",
       image: "servicos-em-casa",
       title: "Atendimento em casa",
-      text: "O médico vai até você. Ideal para idosos e para quem tem dificuldade de locomoção, com privacidade e conforto no seu próprio lar.",
+      text: {
+        desktop:
+          "O médico vai até você. Ideal para idosos e para quem tem dificuldade de locomoção, com privacidade e conforto no seu próprio lar.",
+        mobile: "O médico vai até você, com privacidade e conforto.",
+      },
+      /* `short`: única linha do Figma mobile (sem título e descrição) */
       features: [
         {
           title: "Comodidade",
           text: "Sem deslocamento cansativo e sem sala de espera.",
+          short: "Sem deslocamento nem sala de espera",
         },
         {
           title: "Segurança",
           text: "Menos exposição a ambientes com outras doenças.",
+          short: "Menos exposição a outras doenças",
         },
         {
           title: "Atendimento humanizado",
           text: "No seu ritmo, com a família por perto.",
+          short: "A família por perto",
         },
       ],
-      price: `${site.services.home.price} por consulta · deslocamento incluso`,
-      note: "Atendemos: [bairros/região]. Confira o seu endereço na primeira etapa do agendamento.",
+      price: {
+        desktop: `${site.services.home.price} por consulta · deslocamento incluso`,
+        mobile: `${site.services.home.price} · deslocamento incluso`,
+      },
+      note: {
+        desktop:
+          "Atendemos: [bairros/região]. Confira o seu endereço na primeira etapa do agendamento.",
+        mobile: "Atendemos: [bairros/região].",
+      },
       cta: "Agendar visita em casa",
     },
     video: {
@@ -44,23 +65,33 @@ export const servicesContent = {
       icon: "video",
       image: "servicos-video",
       title: "Consulta por vídeo",
-      text: "Consulta pelo celular ou computador. Você recebe o link do Google Meet por WhatsApp e e-mail — é só tocar na hora marcada.",
+      text: {
+        desktop:
+          "Consulta pelo celular ou computador. Você recebe o link do Google Meet por WhatsApp e e-mail — é só tocar na hora marcada.",
+        mobile: "O link do Google Meet chega no seu WhatsApp e e-mail.",
+      },
       features: [
         {
           title: "Sem aplicativo",
           text: "Um toque no link e pronto. Um familiar pode ajudar.",
+          short: "Sem aplicativo: um toque no link",
         },
         {
           title: "Privacidade",
           text: "Chamada segura, só entre você, sua família e o médico.",
+          short: "Chamada segura e reservada",
         },
         {
           title: "A família participa",
           text: "Filhos em outra cidade podem entrar na mesma chamada.",
+          short: "Filhos em outra cidade participam",
         },
       ],
       price: `${site.services.video.price} por consulta`,
-      note: "Receitas e atestados são enviados por mensagem, com assinatura digital.",
+      note: {
+        desktop: "Receitas e atestados são enviados por mensagem, com assinatura digital.",
+        mobile: "Receita enviada com assinatura digital.",
+      },
       cta: "Agendar consulta por vídeo",
     },
     /* Só renderizada com features.clinic */
@@ -69,13 +100,17 @@ export const servicesContent = {
       icon: "clinic",
       image: "servicos-consultorio",
       title: "Consulta no consultório",
-      text: "Consultório pensado para acessibilidade, em local de fácil acesso.",
+      text: {
+        desktop: "Consultório pensado para acessibilidade, em local de fácil acesso.",
+        mobile: "Consultório pensado para acessibilidade.",
+      },
       features: [
         { title: "Estacionamento no local", text: "Vaga próxima à entrada." },
         { title: "Acesso sem degraus", text: "Rampa e banheiro adaptado." },
         {
           title: "Sem pressa",
           text: "Horários com intervalo para não haver espera longa.",
+          short: "Sem espera longa",
         },
       ],
       price: `${site.services.clinic.price} por consulta`,
@@ -131,6 +166,8 @@ export const servicesContent = {
         question: "Preciso saber usar computador para a consulta por vídeo?",
         answer:
           "Não. Você recebe um link no WhatsApp; é só tocar nele na hora marcada. Um familiar pode ajudar e participar.",
+        /* Versão do Figma mobile */
+        answerMobile: "Não. Você recebe um link no WhatsApp; é só tocar nele na hora marcada.",
       },
       {
         id: "bairros",
