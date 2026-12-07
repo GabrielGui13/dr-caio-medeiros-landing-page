@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Icon } from "@/components/ui/icon";
-import { ImagePlaceholder } from "@/components/image-placeholder";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
 import { homeContent } from "@/content/home";
 import { site } from "@/config/site";
@@ -22,9 +22,9 @@ export function About() {
         >
           {c.title}
         </h2>
-        <ImagePlaceholder
-          description={c.photo}
-          className="h-[260px] w-full rounded md:h-[360px] lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-[520px]"
+        <ImageSlot
+          id={c.image}
+          className="w-full md:aspect-[2/1] lg:col-start-1 lg:row-span-3 lg:row-start-1"
         />
         <p className="text-body-md text-on-surface-variant lg:text-body-lg lg:col-start-2 lg:row-start-2">
           {c.text}

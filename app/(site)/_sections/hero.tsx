@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Icon } from "@/components/ui/icon";
-import { ImagePlaceholder } from "@/components/image-placeholder";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
 import { homeContent } from "@/content/home";
 import { site } from "@/config/site";
@@ -34,10 +34,7 @@ export function Hero() {
         </div>
       </div>
       <div className="relative">
-        <ImagePlaceholder
-          description={c.photo}
-          className="h-[260px] w-full rounded md:h-[360px] lg:h-[600px]"
-        />
+        <ImageSlot id="inicio-retrato" className="w-full md:aspect-[2/1]" />
         <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 bg-primary px-5 py-3.5">
           <p className="text-label-lg text-on-primary">{c.crm}</p>
           <p className="text-body-sm text-primary-fixed">{c.crmNote}</p>

@@ -2,7 +2,10 @@ import { Icon, iconNames } from "@/components/ui/icon";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
+import { features } from "@/config/features";
+import { imageSlots } from "@/content/images";
 import { cn } from "@/lib/utils";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
@@ -226,6 +229,31 @@ export function IconsSection() {
             />
             <span className="text-center text-body-sm break-all text-on-surface-variant">
               {name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------------- Fotos ---------------- */
+export function PhotosSection() {
+  const slots = imageSlots.filter((s) => features.clinic || !s.requires);
+  return (
+    <section aria-labelledby="ds-fotos" className="flex flex-col gap-8">
+      <H2 id="ds-fotos">Fotos (ImageSlot)</H2>
+      <p className="text-body-md text-on-surface-variant">
+        Vagas registradas em content/images.ts. Sem src mostram o placeholder; veja
+        public/images/README.md para preencher.
+      </p>
+      <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {slots.map((s) => (
+          <li key={s.id} className="flex flex-col gap-2">
+            <ImageSlot id={s.id} />
+            <span className="text-body-sm text-on-surface-variant">
+              {s.id} · {s.aspectRatio}
+              {s.aspectRatioMobile ? ` (celular ${s.aspectRatioMobile})` : ""}
             </span>
           </li>
         ))}

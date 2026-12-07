@@ -1,0 +1,141 @@
+/*
+ * Registro de TODAS as vagas de foto do site (levantadas no Figma, só camadas visíveis).
+ * Para colocar uma foto: salve o arquivo em public/images/<pagina>/<id>.jpg e
+ * preencha `src` da vaga ("/images/<pagina>/<id>.jpg"). Veja public/images/README.md.
+ * <ImageSlot id="..." /> lê daqui: sem `src` mostra o placeholder do Figma.
+ */
+
+export type ImagePage = "inicio" | "sobre" | "servicos" | "contato" | "agendar";
+
+export type ImageSlotData = {
+  id: string;
+  page: ImagePage;
+  /** Caminho em /public (ex.: "/images/inicio/inicio-retrato.jpg"). Vazio = placeholder */
+  src?: string;
+  /** Texto alternativo da foto real; também é o aria-label do placeholder */
+  alt: string;
+  /** Proporção no desktop (lg e acima), medida no Figma: "largura / altura" */
+  aspectRatio: string;
+  /** Proporção no celular, quando difere do desktop (padrão: a mesma do desktop) */
+  aspectRatioMobile?: string;
+  /** Atributo `sizes` do next/image, conforme o layout */
+  sizes: string;
+  /** true só para a imagem acima da dobra (retrato do hero da Início): carrega antes */
+  priority: boolean;
+  /** Texto exato do placeholder no Figma */
+  description: string;
+  /** Vaga que só existe quando features.clinic está ligado (quem renderiza decide) */
+  requires?: "clinic";
+};
+
+/*
+ * `sizes` para blocos que ocupam a largura toda no celular/tablet (menos as margens
+ * de 24px e 32px) e têm largura fixa no desktop. `desktopPx` vem do Figma.
+ */
+const sizesFull = (desktopPx: number) =>
+  `(min-width: 1024px) ${desktopPx}px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 48px)`;
+
+const slots = [
+  {
+    id: "inicio-retrato",
+    page: "inicio",
+    alt: "Retrato profissional do Dr. Caio, de jaleco, em fundo neutro",
+    aspectRatio: "512 / 600",
+    aspectRatioMobile: "342 / 260",
+    sizes: sizesFull(512),
+    priority: true,
+    description: "Foto: retrato profissional do Dr. Caio (jaleco, fundo neutro)",
+  },
+  {
+    id: "inicio-em-casa",
+    page: "inicio",
+    alt: "Dr. Caio chegando para uma visita domiciliar, com a maleta",
+    aspectRatio: "420 / 260",
+    aspectRatioMobile: "342 / 200",
+    sizes: sizesFull(420),
+    priority: false,
+    description: "Foto: Dr. Caio chegando para visita domiciliar, com maleta",
+  },
+  {
+    id: "inicio-video",
+    page: "inicio",
+    alt: "Consulta por vídeo em um tablet",
+    aspectRatio: "420 / 260",
+    aspectRatioMobile: "342 / 200",
+    sizes: sizesFull(420),
+    priority: false,
+    description: "Foto: consulta por vídeo em um tablet",
+  },
+  {
+    id: "inicio-conheca",
+    page: "inicio",
+    alt: "Dr. Caio conversando com um paciente e um familiar",
+    aspectRatio: "460 / 520",
+    aspectRatioMobile: "342 / 240",
+    sizes: sizesFull(460),
+    priority: false,
+    description: "Foto: Dr. Caio conversando com paciente e familiar",
+  },
+  {
+    id: "sobre-retrato",
+    page: "sobre",
+    alt: "Dr. Caio em pé, meio corpo, em ambiente hospitalar",
+    aspectRatio: "460 / 560",
+    aspectRatioMobile: "342 / 300",
+    sizes: sizesFull(460),
+    priority: false,
+    description: "Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar",
+  },
+  {
+    id: "servicos-em-casa",
+    page: "servicos",
+    alt: "Dr. Caio com a maleta, chegando a uma casa",
+    aspectRatio: "480 / 400",
+    aspectRatioMobile: "342 / 220",
+    sizes: sizesFull(480),
+    priority: false,
+    description: "Foto: Dr. Caio com maleta, chegando a uma casa",
+  },
+  {
+    id: "servicos-video",
+    page: "servicos",
+    alt: "Paciente idosa em consulta por vídeo, em um tablet",
+    aspectRatio: "480 / 400",
+    aspectRatioMobile: "342 / 220",
+    sizes: sizesFull(480),
+    priority: false,
+    description: "Foto: paciente idosa em consulta por vídeo no tablet",
+  },
+  {
+    id: "servicos-consultorio",
+    page: "servicos",
+    alt: "Recepção do consultório",
+    aspectRatio: "480 / 400",
+    aspectRatioMobile: "342 / 220",
+    sizes: sizesFull(480),
+    priority: false,
+    description: "Foto: recepção do consultório",
+    requires: "clinic",
+  },
+  {
+    id: "contato-mapa",
+    page: "contato",
+    alt: "Mapa com a localização do consultório",
+    aspectRatio: "792 / 280",
+    aspectRatioMobile: "342 / 180",
+    sizes: "(min-width: 1024px) 792px, calc(100vw - 48px)",
+    priority: false,
+    description: "Imagem estática do mapa (sem incorporar o Google Maps)",
+    requires: "clinic",
+  },
+] as const satisfies readonly ImageSlotData[];
+
+export type ImageId = (typeof slots)[number]["id"];
+
+/** Vagas por id. Preencha `src` aqui para trocar o placeholder pela foto real. */
+export const images: Record<ImageId, ImageSlotData> = Object.fromEntries(
+  slots.map((slot) => [slot.id, slot]),
+) as Record<ImageId, ImageSlotData>;
+
+/** Lista de todas as vagas (útil para o showcase e para conferência) */
+export const imageSlots: readonly (ImageSlotData & { id: ImageId })[] = slots;

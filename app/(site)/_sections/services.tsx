@@ -1,11 +1,10 @@
 import Link from "next/link";
 
 import { Icon } from "@/components/ui/icon";
-import { ImagePlaceholder } from "@/components/image-placeholder";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
 import { homeContent } from "@/content/home";
 import { site } from "@/config/site";
-import { cn } from "@/lib/utils";
 
 const c = homeContent.services;
 
@@ -41,11 +40,9 @@ export function Services() {
                 id={item.id}
                 className="flex scroll-mt-32 flex-col gap-6 border-b border-border py-8 lg:items-center lg:gap-16 lg:py-10 lg:odd:flex-row lg:even:flex-row-reverse"
               >
-                <ImagePlaceholder
-                  description={item.photo}
-                  className={cn(
-                    "h-[220px] w-full shrink-0 rounded md:h-[260px] lg:w-[380px] xl:w-[420px]",
-                  )}
+                <ImageSlot
+                  id={item.image}
+                  className="w-full shrink-0 md:aspect-[36/13] lg:w-[380px] xl:w-[420px]"
                 />
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
                   <div className="flex items-center gap-3">
