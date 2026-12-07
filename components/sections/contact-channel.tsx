@@ -21,15 +21,15 @@ export function ContactChannel({
   action,
 }: ContactChannelProps) {
   return (
-    <li className="flex flex-col gap-4 border-b border-border py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <li className="flex flex-col gap-4 border-b border-border py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:py-7">
       <div className="flex items-center gap-4">
         <span
           className={cn(
-            "flex size-12 shrink-0 items-center justify-center rounded text-on-primary",
+            "flex size-12 shrink-0 lg:size-14 items-center justify-center rounded text-on-primary",
             tone === "whatsapp" ? "bg-secondary" : "bg-primary",
           )}
         >
-          <Icon name={icon} className="size-6" />
+          <Icon name={icon} className="size-6 lg:size-7" />
         </span>
         <div className="flex min-w-0 flex-col">
           <p className="text-headline-md-mobile text-primary lg:text-headline-md">{title}</p>
@@ -45,5 +45,5 @@ export function ContactChannel({
 
 /* Lista de canais com filete azul-marinho no topo */
 export function ChannelList({ children }: { children: React.ReactNode }) {
-  return <ul className="border-t border-primary">{children}</ul>;
+  return <ul className="border-t-2 border-primary">{children}</ul>;
 }

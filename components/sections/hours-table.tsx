@@ -9,15 +9,15 @@ type HoursTableProps = {
 /* Horário de atendimento: <table> de duas colunas (dia/forma × horário); empilha no celular */
 export function HoursTable({ caption, rows }: HoursTableProps) {
   return (
-    <table className="w-full border-collapse border-t border-primary text-left">
+    <table className="w-full border-collapse border-t-2 border-primary text-left">
       <caption className="sr-only">{caption}</caption>
       <tbody>
         {rows.map((r) => (
           <tr
             key={r.label}
-            className="grid gap-1 border-b border-border py-4 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12"
+            className="grid gap-1 border-b border-border py-4 md:grid-cols-[240px_minmax(0,1fr)] lg:py-5 md:gap-12"
           >
-            <th scope="row" className="text-label-md text-primary md:pt-1">
+            <th scope="row" className="text-label-lg text-on-surface">
               {r.label}
             </th>
             <td className="text-body-md text-on-surface-variant lg:text-body-lg">
