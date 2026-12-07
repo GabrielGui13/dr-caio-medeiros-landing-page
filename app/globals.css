@@ -35,6 +35,7 @@
   --color-on-surface-variant: #43474e;
   --color-placeholder: #6b6f77;
   --color-outline: #74777f; /* borda de campos */
+  --color-outline-variant: #c4c6cf; /* borda de controles desativados */
   --color-border: #e2e8f0; /* filetes e bordas de painéis */
 
   --color-focus-ring: #002045;
