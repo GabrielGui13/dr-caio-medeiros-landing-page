@@ -52,10 +52,10 @@ export function ServiceRow({
     <article
       id={id}
       className={cn(
-        "flex scroll-mt-32 flex-col border-b border-border lg:items-center",
+        "flex scroll-mt-32 flex-col border-b border-border",
         detail
-          ? "gap-6 py-8 last:border-b-0 lg:gap-20 lg:py-14"
-          : "gap-6 py-8 lg:gap-16 lg:py-10",
+          ? "gap-6 py-8 last:border-b-0 lg:items-start lg:gap-20 lg:py-14"
+          : "gap-6 py-8 lg:items-center lg:gap-16 lg:py-10",
         reverse ? "lg:flex-row-reverse" : "lg:flex-row",
       )}
     >

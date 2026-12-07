@@ -50,6 +50,8 @@ export const site = {
   services: {
     home: { price: "R$ 000", href: "/servicos#em-casa" },
     video: { price: "R$ 000", href: "/servicos#video" },
+    /** Só aparece com features.clinic ligado */
+    clinic: { price: "R$ 000", href: "/servicos#consultorio" },
   },
   year: 2026,
   privacyHref: routes.privacy,

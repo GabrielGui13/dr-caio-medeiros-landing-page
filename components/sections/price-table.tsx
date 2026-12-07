@@ -25,13 +25,13 @@ export function PriceTable({ caption, columns, rows, className }: PriceTableProp
       <table className="hidden w-full table-fixed border-collapse text-left lg:table">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-primary">
+          <tr className="border-b-2 border-primary">
             <td className="w-[180px] py-4 pr-6" />
             {columns.map((c) => (
               <th
                 key={c}
                 scope="col"
-                className="py-4 pr-6 text-label-md text-primary"
+                className="py-4 pr-6 text-label-lg text-primary"
               >
                 {c}
               </th>
@@ -41,7 +41,7 @@ export function PriceTable({ caption, columns, rows, className }: PriceTableProp
         <tbody>
           {rows.map((r) => (
             <tr key={r.label} className="border-b border-border align-top">
-              <th scope="row" className="w-[180px] py-5 pr-6 text-label-md text-primary">
+              <th scope="row" className="w-[180px] py-5 pr-6 text-label-lg text-on-surface">
                 {r.label}
               </th>
               {r.cells.map((cell, i) => (
