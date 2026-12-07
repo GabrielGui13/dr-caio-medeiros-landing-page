@@ -45,12 +45,12 @@ export function BookingCalendar({
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <div role="group" aria-label={labels.navLabel} className="grid grid-cols-2 items-center gap-3 md:flex md:justify-between">
-        <h3
+        <h2
           aria-live="polite"
           className="order-first col-span-2 text-label-lg text-on-surface md:order-2 md:flex-1 md:text-center md:text-headline-md md:font-medium"
         >
           {title}
-        </h3>
+        </h2>
         <Button
           type="button"
           variant="secondary"

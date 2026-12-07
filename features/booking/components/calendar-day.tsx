@@ -47,7 +47,8 @@ export function CalendarDay({ date, status, isToday, selected, todayLabel, onSel
   return (
     <button
       type="button"
-      aria-label={`${label}${isToday ? `, ${todayLabel}` : ""}, disponível`}
+      /* Hoje: o nome acessível começa com o texto visível ("18 hoje"), como pede a WCAG 2.5.3 */
+      aria-label={isToday ? `${day} ${todayLabel}, ${label}, disponível` : `${label}, disponível`}
       aria-pressed={!!selected}
       aria-current={isToday ? "date" : undefined}
       onClick={() => onSelect?.(date)}
@@ -59,6 +60,7 @@ export function CalendarDay({ date, status, isToday, selected, todayLabel, onSel
       )}
     >
       <span aria-hidden>{day}</span>
+      {isToday ? " " : null}
       {isToday ? (
         <span aria-hidden className="text-label-md leading-none">
           {todayLabel}

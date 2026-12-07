@@ -65,7 +65,7 @@ const colorGroups: { title: string; items: Sw[] }[] = [
       { token: "on-surface", hex: "#161C27", pair: { name: "surface", hex: "#F9F9FF", ratio: "16,2:1 AAA" } },
       { token: "on-surface-variant", hex: "#43474E", pair: { name: "surface", hex: "#F9F9FF", ratio: "9,0:1 AAA" } },
       { token: "placeholder", hex: "#6B6F77", pair: { name: "branco", hex: "#FFFFFF", ratio: "5,0:1 AA" } },
-      { token: "outline", hex: "#74777F", pair: { name: "branco", hex: "#FFFFFF", ratio: "4,6:1 (borda, ≥ 3:1)" } },
+      { token: "outline", hex: "#74777F", pair: { name: "preto", hex: "#000000", ratio: "4,7:1; como borda sobre branco 4,5:1 (≥ 3:1)" } },
       { token: "border", hex: "#E2E8F0" },
     ],
   },
@@ -293,9 +293,17 @@ export function LayoutSection() {
         ).map(([label, path]) => (
           <div key={label} className="flex flex-col gap-2">
             <p className="text-body-sm text-on-surface-variant">Página = {label}</p>
-            <div className="overflow-x-auto rounded border border-border">
+            <div
+              role="region"
+              aria-label={`Amostra do cabeçalho, página ${label}`}
+              tabIndex={0}
+              className="overflow-x-auto rounded border border-border"
+            >
               <div className="min-w-[1100px]">
-                <Header layout="desktop" currentPath={path} variant={path === "/agendar" ? "booking" : "site"} static />
+                {/* inert: é só uma amostra; sem isso o leitor de tela veria vários menus repetidos */}
+                <div inert>
+                  <Header layout="desktop" currentPath={path} variant={path === "/agendar" ? "booking" : "site"} static />
+                </div>
               </div>
             </div>
           </div>
@@ -305,7 +313,9 @@ export function LayoutSection() {
       <div className="flex flex-col gap-4">
         <H3>Header / Mobile</H3>
         <div className="w-full max-w-[390px] overflow-hidden rounded border border-border">
-          <Header layout="mobile" currentPath="/" static />
+          <div inert>
+            <Header layout="mobile" currentPath="/" static />
+          </div>
         </div>
       </div>
 

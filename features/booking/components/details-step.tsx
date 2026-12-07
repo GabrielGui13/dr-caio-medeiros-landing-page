@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { describedBy } from "@/components/ui/field-message";
 import { Icon } from "@/components/ui/icon";
+import { CopyText } from "@/components/ui/responsive-text";
 import { TextArea, TextField } from "@/components/ui/text-field";
 import { FieldMessage } from "@/components/ui/field-message";
 import { bookingContent as c, bookingTypeIcons } from "@/content/booking";
@@ -285,7 +286,7 @@ function DetailsForm({
 
       {other ? (
         <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-          <legend className={cn(sectionTitle, "mb-3 w-full")}>{c.details.sections.notify}</legend>
+          <legend className={cn(sectionTitle, "mb-3 w-full")}><CopyText>{c.details.sections.notify}</CopyText></legend>
           <ChoiceOption
             value="requester"
             label={requesterFirstName ? c.details.notify.requester(requesterFirstName) : c.details.notify.requesterFallback}
@@ -352,7 +353,7 @@ function DetailsForm({
           </Button>
         </StepActions>
         <p id={footnoteId} className="text-body-sm text-on-surface-variant">
-          {other ? c.details.footnoteOther : c.details.footnote}
+          {other ? c.details.footnoteOther : <CopyText>{c.details.footnote}</CopyText>}
         </p>
       </div>
     </form>

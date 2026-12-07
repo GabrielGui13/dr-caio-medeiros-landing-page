@@ -134,7 +134,7 @@ export const bookingContent = {
     sections: {
       requester: "Quem está agendando",
       patient: "Quem será atendido",
-      notify: "Quem recebe as mensagens no WhatsApp?",
+      notify: { desktop: "Quem recebe as mensagens no WhatsApp?", mobile: "Quem recebe as mensagens?" },
     },
     fields: {
       name: { label: "Nome completo", placeholder: "Como está no seu documento" },
@@ -171,7 +171,10 @@ export const bookingContent = {
       reminder: "Quero receber um lembrete no WhatsApp 1 dia antes (opcional).",
     },
     submit: { home: "Enviar pedido de visita", confirm: "Confirmar agendamento", pending: "Enviando" },
-    footnote: "Para continuar, preencha nome, data de nascimento, celular e endereço, e aceite a Política de Privacidade.",
+    footnote: {
+      desktop: "Para continuar, preencha nome, data de nascimento, celular e endereço, e aceite a Política de Privacidade.",
+      mobile: "Para continuar, preencha os campos obrigatórios e aceite a Política de Privacidade.",
+    },
     footnoteOther: "Para continuar, preencha os dados de quem agenda e do paciente, o endereço, e aceite a Política de Privacidade.",
     submitError: "Não foi possível enviar agora.",
   },
