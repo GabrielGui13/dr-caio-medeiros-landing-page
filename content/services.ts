@@ -121,7 +121,7 @@ export const servicesContent = {
   },
   pricing: {
     title: "Valores e pagamento",
-    text: "Tudo à vista antes de agendar, para você e sua família decidirem com calma. Pelo site, a agenda mostra as tardes de segunda a sexta e, para a visita em casa, também as de sábado, domingo e feriados, já com o valor de cada dia. Visitas à noite são combinadas pelo WhatsApp.",
+    text: "Tudo à vista antes de agendar, para você e sua família decidirem com calma. Pela agenda do site, a visita em casa pode ser marcada todos os dias, à tarde, à noite ou de madrugada, já com o valor de cada horário. A consulta por vídeo fica nas tardes de segunda a sexta.",
     /** Tabela da visita em casa por horário (valores em config/site.ts) */
     homeRates: {
       title: "Visita em casa, por horário",
