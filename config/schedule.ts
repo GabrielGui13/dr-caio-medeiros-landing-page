@@ -31,21 +31,21 @@ export const schedule = {
   rules: {
     home: {
       weekdays: [1, 2, 3, 4, 5],
-      morning: ["08:00", "09:00", "10:00", "11:00"],
+      morning: [],
       afternoon: ["14:00", "15:00", "16:00", "17:00"],
       durationMinutes: 60,
       bufferMinutes: 30,
     },
     video: {
       weekdays: [1, 2, 3, 4, 5],
-      morning: ["08:00", "09:00", "10:00", "11:00"],
+      morning: [],
       afternoon: ["14:00", "15:00", "16:00", "17:00"],
       durationMinutes: 40,
       bufferMinutes: 10,
     },
     clinic: {
       weekdays: [1, 2, 3, 4, 5],
-      morning: ["08:00", "09:00", "10:00", "11:00"],
+      morning: [],
       afternoon: ["14:00", "15:00", "16:00", "17:00"],
       durationMinutes: 50,
       bufferMinutes: 10,

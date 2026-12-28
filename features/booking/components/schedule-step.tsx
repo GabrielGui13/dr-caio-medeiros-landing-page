@@ -147,16 +147,19 @@ export function ScheduleStep() {
           <p className="text-body-md text-on-surface-variant">{c.schedule.noSlots}</p>
         ) : state.date ? (
           <div className="flex flex-col gap-6">
-            <TimeSlotGroup
-              period="morning"
-              title={c.schedule.morning}
-              name="time-morning"
-              value={state.time}
-              onValueChange={setTime}
-              slots={morning}
-              busyLabel={c.schedule.busy}
-              firstFreeRef={morning.some((s) => s.available) ? firstFree : undefined}
-            />
+            {/* Hoje a grade só tem tarde (config/schedule.ts); a manhã some quando não há horários */}
+            {morning.length > 0 && (
+              <TimeSlotGroup
+                period="morning"
+                title={c.schedule.morning}
+                name="time-morning"
+                value={state.time}
+                onValueChange={setTime}
+                slots={morning}
+                busyLabel={c.schedule.busy}
+                firstFreeRef={morning.some((s) => s.available) ? firstFree : undefined}
+              />
+            )}
             <TimeSlotGroup
               period="afternoon"
               title={c.schedule.afternoon}
