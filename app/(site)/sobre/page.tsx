@@ -76,10 +76,11 @@ export default function SobrePage() {
       </SectionGrid>
 
       <SectionGrid id={c.gallery.id} title={c.gallery.title} intro={c.gallery.intro}>
-        <ul role="list" className="grid gap-6 sm:grid-cols-2">
+        {/* Legenda colada na foto e fotos mais afastadas entre si: cada legenda fica com a sua */}
+        <ul role="list" className="grid gap-10 sm:grid-cols-2 sm:gap-x-6">
           {c.gallery.items.map((item) => (
             <li key={item.image}>
-              <figure className="flex flex-col gap-3">
+              <figure className="flex flex-col gap-2">
                 <ImageSlot id={item.image} className="w-full" />
                 <figcaption className="text-body-md text-on-surface-variant">{item.caption}</figcaption>
               </figure>
