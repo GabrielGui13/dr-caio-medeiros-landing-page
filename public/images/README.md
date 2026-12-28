@@ -37,7 +37,9 @@ A foto é cortada (`object-cover`) para caber em cada proporção, então deixe 
 }
 ```
 
-3. Revise o `alt` da vaga: descreva o que a foto mostra, em uma frase curta (vira o texto para leitores de tela).
+3. Se o rosto for cortado no celular (lá a proporção muda), ajuste `position` na vaga
+   (ex.: `"50% 0%"` mostra o topo da foto; padrão: centro).
+4. Revise o `alt` da vaga: descreva o que a foto mostra, em uma frase curta (vira o texto para leitores de tela).
 
 Não é preciso mexer em nenhuma página: a proporção, o `sizes` e o carregamento prioritário
 (só o retrato do hero da Início) já vêm do registro.

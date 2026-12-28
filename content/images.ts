@@ -22,6 +22,11 @@ export type ImageSlotData = {
   sizes: string;
   /** true só para a imagem acima da dobra (retrato do hero da Início): carrega antes */
   priority: boolean;
+  /**
+   * Ponto da foto que fica visível quando ela é cortada (CSS object-position).
+   * Útil no celular, onde a proporção muda: "50% 20%" mantém o rosto. Padrão: centro.
+   */
+  position?: string;
   /** Texto exato do placeholder no Figma */
   description: string;
   /** Vaga que só existe quando features.clinic está ligado (quem renderiza decide) */
@@ -39,7 +44,9 @@ const slots = [
   {
     id: "inicio-retrato",
     page: "inicio",
-    alt: "Retrato profissional do Dr. Caio, de jaleco, em fundo neutro",
+    src: "/images/inicio/inicio-retrato.jpg",
+    position: "50% 0%",
+    alt: "Retrato do Dr. Caio Medeiros, de jaleco branco e estetoscópio",
     aspectRatio: "512 / 600",
     aspectRatioMobile: "342 / 260",
     sizes: sizesFull(512),
@@ -69,7 +76,9 @@ const slots = [
   {
     id: "inicio-conheca",
     page: "inicio",
-    alt: "Dr. Caio conversando com um paciente e um familiar",
+    src: "/images/inicio/inicio-conheca.jpg",
+    position: "50% 20%",
+    alt: "Dr. Caio, de jaleco, lendo um livro de medicina",
     aspectRatio: "460 / 520",
     aspectRatioMobile: "342 / 240",
     sizes: sizesFull(460),
@@ -79,7 +88,9 @@ const slots = [
   {
     id: "sobre-retrato",
     page: "sobre",
-    alt: "Dr. Caio em pé, meio corpo, em ambiente hospitalar",
+    src: "/images/sobre/sobre-retrato.jpg",
+    position: "50% 20%",
+    alt: "Dr. Caio de jaleco e braços cruzados, em um corredor de hospital",
     aspectRatio: "460 / 560",
     aspectRatioMobile: "342 / 300",
     sizes: sizesFull(460),

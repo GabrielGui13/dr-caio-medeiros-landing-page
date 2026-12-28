@@ -40,6 +40,7 @@ export function ImageSlot({ id, className }: ImageSlotProps) {
           sizes={slot.sizes}
           preload={slot.priority}
           className="object-cover"
+          style={slot.position ? { objectPosition: slot.position } : undefined}
         />
       </div>
     );
