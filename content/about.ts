@@ -42,12 +42,6 @@ export const aboutContent = {
         text: "O começo da formação médica.",
       },
       {
-        period: "[ano]",
-        title: "Estágio de aprofundamento em Geriatria",
-        place: "[Instituição]",
-        text: "Prevenção, memória, quedas e uso seguro de medicamentos na pessoa idosa.",
-      },
-      {
         period: "2024–2025",
         title: "Estágio em Urgência e Emergência",
         place: "Hospital Maternidade Presidente Café Filho",
