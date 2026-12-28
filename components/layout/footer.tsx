@@ -130,7 +130,15 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           )}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/15 pt-8 text-body-sm lg:flex-row lg:items-center lg:justify-between">
+        {/* Fecho com o nome em tamanho grande (Proposta v2); repetido, por isso fora da leitura de tela */}
+        <p
+          aria-hidden
+          className="text-[clamp(2.25rem,10vw,9.5rem)] leading-none font-bold tracking-tight whitespace-nowrap text-on-primary"
+        >
+          {site.name}
+        </p>
+
+        <div className="flex flex-col gap-2 text-body-sm lg:flex-row lg:items-center lg:justify-between">
           <p>
             © {site.year} {site.name} · {site.role} · {site.crm}
           </p>

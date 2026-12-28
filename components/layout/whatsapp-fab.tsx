@@ -10,7 +10,7 @@ export function WhatsAppFab({ static: isStatic }: { /** Sem position fixed (show
   return (
     <aside
       aria-label={layoutContent.fab.label}
-      className={isStatic ? "relative w-fit" : "fixed right-0.5 bottom-8 z-40 hidden lg:block"}
+      className={isStatic ? "relative w-fit" : "fixed right-6 bottom-8 z-40 hidden lg:block"}
     >
       <a
         href={whatsappLink()}
