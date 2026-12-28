@@ -9,7 +9,7 @@ Next.js 16 (App Router), React 19, Tailwind v4, TypeScript. Design no Figma
 ```bash
 yarn install
 yarn dev          # http://localhost:3000
-yarn lint && yarn typecheck && yarn build   # antes de subir qualquer mudança
+yarn lint && yarn typecheck && yarn test && yarn build   # antes de subir qualquer mudança
 ```
 
 Copie `.env.example` para `.env.local` se precisar mudar alguma variável (hoje nenhuma é obrigatória).
@@ -49,6 +49,7 @@ Os preços daqui já alimentam Início, Serviços e o agendamento.
 | `content/services.ts` | Serviços | `[bairros/região]`; duração ("Cerca de 60/40/50 min"); formas de pagamento; plano de saúde e reembolso (`[Definir…]`); resposta "Quais bairros…" nas dúvidas |
 | `content/contact.ts` | Contato | `[faixa de horário]` / `[faixa]` dos horários de atendimento |
 | `content/booking.ts` | Agendamento | Prazo de confirmação `[2 horas úteis]`; formas de pagamento (`payment` e `values.payment`) |
+| `content/privacy.ts` | Política de Privacidade | Texto-modelo da LGPD: revisar com o Dr. Caio; `[data]`, `[prazo]`, `[Serviço de hospedagem do site]` |
 | `content/layout.ts` | Cabeçalho, rodapé, 404 e erro | — |
 | `content/seo.ts` | Título e descrição padrão para Google e redes sociais | — |
 
@@ -79,7 +80,7 @@ prévias de redes sociais. Hoje o padrão é `https://www.exemplo.com.br` (em `c
 | Chave | Hoje | O que faz |
 | --- | --- | --- |
 | `clinic` | `false` | Consultório. Ligado, aparecem a opção "No consultório" no agendamento, a linha em Serviços, endereço e mapa em Contato, endereço e horário no rodapé. Desligado, nenhuma menção ao consultório (nem no JavaScript). Antes de ligar, preencha `address`, `mapsUrl` e `clinicHours` em `config/site.ts` e a foto `contato-mapa`. |
-| `privacyPolicy` | `false` | Link da Política de Privacidade (rodapé e consentimento do agendamento). Ligue depois de criar a página `app/(site)/privacidade/page.tsx` e incluí-la em `app/sitemap.ts`. **Necessária antes de publicar** (LGPD: o formulário coleta dados de saúde). |
+| `privacyPolicy` | `true` | Página `/privacidade` (texto em `content/privacy.ts`), com link no rodapé e no consentimento do agendamento. Desligado, o link some e a página sai do sitemap. |
 
 ### Rotas e menu — `config/navigation.ts`
 
@@ -90,19 +91,20 @@ Caminhos das páginas, itens do menu e os links que pré-selecionam o tipo no ag
 
 ## Agendamento
 
-Hoje funciona com dados simulados (`BOOKING_PROVIDER=mock`, padrão): a agenda de teste é de
-outubro de 2026, com "hoje" fixo em 18/10/2026. Nada é enviado de verdade.
+| O quê | Onde |
+| --- | --- |
+| Dias, horários, duração de cada tipo, folga de deslocamento, antecedência mínima | `config/schedule.ts` |
+| Bairros e CEPs atendidos em casa | `config/service-area.ts` |
 
-- **CEP atendido (teste):** 59000-000 ou 59200-000 (ou bairros Centro, Tirol, Petrópolis, Lagoa Nova).
-- **Fora da área (teste):** 01310-100.
-- Bairros e CEPs simulados: `features/booking/services/mock/data.ts`.
+Dois modos, escolhidos pela variável `BOOKING_PROVIDER`:
 
-Integração futura com Google Agenda e Meet (o código já tem o lugar pronto):
-
-1. Definir `BOOKING_PROVIDER=google`, `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY` e `GOOGLE_CALENDAR_ID` (modelo em `.env.example`).
-2. Compartilhar a agenda do médico com a conta de serviço do Google.
-3. Implementar `lib/google/calendar.ts` (horários livres e criação do evento) e `lib/google/meet.ts` (link do Meet).
-4. Trocar a verificação de CEP simulada (`features/booking/services/google.ts`) por uma lista real de CEPs/bairros.
+- **`mock`** (padrão): dados de exemplo, nada é enviado. A agenda de teste é de outubro de 2026, com
+  "hoje" fixo em 18/10/2026. CEP atendido: 59000-000 ou 59200-000 (ou bairros Centro, Tirol,
+  Petrópolis, Lagoa Nova); fora da área: 01310-100.
+- **`google`**: agenda real do Dr. Caio. Os horários livres vêm do Google Agenda dele, a consulta vira
+  um evento (vídeo com link do Google Meet; visita em casa como pedido "[A confirmar]"). Configuração
+  passo a passo em **[docs/google-agenda.md](docs/google-agenda.md)** (`yarn google:auth` e
+  `yarn google:check` ajudam).
 
 ## Estrutura
 
@@ -114,6 +116,8 @@ components/sections/ blocos das páginas (grade de seção, tabelas, linha do te
 features/booking/    fluxo de agendamento (telas, estado, validação, serviços)
 config/              dados do site, flags e rotas
 content/             textos de cada página
-lib/                 utilitários (máscaras, datas, link do WhatsApp…)
+lib/                 utilitários (máscaras, datas, link do WhatsApp…) e lib/google (Agenda e Meet)
+docs/                guias (configuração do Google)
+scripts/             google:auth, google:check
 public/images/       fotos
 ```
