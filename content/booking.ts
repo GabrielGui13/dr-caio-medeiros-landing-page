@@ -202,7 +202,10 @@ export const bookingContent = {
     },
     confirmed: {
       title: "Consulta agendada!",
-      descriptionVideo: "Enviamos o link do Google Meet para o seu WhatsApp e e-mail. No dia, é só tocar no link.",
+      /** Com o link criado na hora (Google Meet) */
+      descriptionVideo: "Guarde o link do Google Meet abaixo. No dia, é só tocar nele na hora marcada.",
+      /** Se o Google não conseguiu criar a sala: o médico envia o link manualmente */
+      descriptionVideoNoLink: "O Dr. Caio envia o link do Google Meet pelo WhatsApp antes da consulta.",
       descriptionClinic: clinicEnabled ? `Esperamos você no consultório, no endereço ${site.address.street}.` : "",
     },
     rows: {
@@ -224,7 +227,10 @@ export const bookingContent = {
       type: { home: "Na sua casa", video: "Por vídeo (Google Meet)", clinic: clinicEnabled ? "No consultório" : "" } satisfies Record<BookingType, string>,
       /** "09:00 (chegada entre 09:00 e 09:15)" */
       homeTime: (start: string, end: string) => `${start} (chegada entre ${start} e ${end})`,
-      link: "Enviado por WhatsApp e e-mail",
+      /** Sem link na hora: o médico envia */
+      link: "Enviado pelo WhatsApp antes da consulta",
+      /** Rótulo acessível do link da chamada (abre em nova aba) */
+      linkOpens: "(abre em nova aba)",
       patientBy: (patient: string, requester: string, relationship: string) =>
         `${patient} (agendado por ${requester}, ${relationship.toLowerCase()})`,
       price: {
