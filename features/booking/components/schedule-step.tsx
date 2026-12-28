@@ -6,10 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { bookingContent as c } from "@/content/booking";
 import { addMonths, formatFullDate } from "@/lib/date";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { useAvailability } from "../hooks/useAvailability";
 import { useBooking } from "../hooks/useBooking";
 import { useBookingStep } from "../hooks/useBookingStep";
+import { bookingPrice } from "../pricing";
+import type { BookingType } from "../types";
 import { BookingFrame, StepActions, StepProgress } from "./booking-frame";
 import { BookingCalendar } from "./booking-calendar";
 import { TimeSlotGroup } from "./time-slot";
@@ -51,6 +54,11 @@ export function ScheduleStep() {
       firstFree.current?.focus({ preventScroll: true });
     }
   }, [av.slots, state.date]);
+
+  // Horário escolhido antes e que deixou de estar livre (alguém marcou): desmarca para não seguir com ele
+  React.useEffect(() => {
+    if (av.slots && state.time && !av.slots.some((s) => s.time === state.time && s.available)) setTime("");
+  }, [av.slots, state.time, setTime]);
 
   const month = av.month;
   const slots = av.slots ?? [];
@@ -174,6 +182,8 @@ export function ScheduleStep() {
         ) : null}
       </section>
 
+      {state.type === "home" ? <PriceMeter type={state.type} date={state.date} time={state.time} /> : null}
+
       <StepActions>
         <Button type="button" variant="secondary" icon={<Icon name="arrow-left" />} onClick={goBack}>
           {c.actions.back}
@@ -188,5 +198,44 @@ export function ScheduleStep() {
         </Button>
       </StepActions>
     </BookingFrame>
+  );
+}
+
+/*
+ * Valor da visita em casa, atualizado a cada escolha de dia e horário (dia útil, fim de semana,
+ * feriado, noite). O leitor de tela ouve o novo valor quando ele muda.
+ */
+function PriceMeter({ type, date, time }: { type: BookingType; date?: string | null; time?: string | null }) {
+  const p = c.schedule.price;
+  const price = date ? bookingPrice(type, date, time ?? undefined) : null;
+  const detail = !price
+    ? p.start(site.services.home.from)
+    : time
+      ? p.slot(price.reason)
+      : p.day(price.text, price.reason);
+  return (
+    <section
+      aria-labelledby="price-meter"
+      className="flex flex-col gap-2 rounded bg-surface-container-low p-4 md:flex-row md:items-center md:justify-between md:gap-6 md:p-6"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 id="price-meter" className="text-label-lg text-on-surface">
+          {p.label}
+        </h2>
+        <p aria-live="polite" className="text-body-md text-on-surface">
+          {price && time ? <strong className="mr-2 text-headline-md-mobile text-primary md:text-headline-md">{price.text}</strong> : null}
+          {detail}
+        </p>
+      </div>
+      <a
+        href={site.services.home.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-14 items-center self-start text-body-md text-primary underline underline-offset-4 md:self-center"
+      >
+        {p.table}
+        <span className="sr-only"> (abre em nova aba)</span>
+      </a>
+    </section>
   );
 }

@@ -19,6 +19,7 @@ import { schedule } from "@/config/schedule";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { buildIcs } from "../ics";
+import { bookingPrice } from "../pricing";
 import { useBooking } from "../hooks/useBooking";
 import { useBookingStep } from "../hooks/useBookingStep";
 import type { BookingResult } from "../types";
@@ -74,9 +75,10 @@ function rowsFor(result: BookingResult): Row[] {
           }
         : s.patientName,
   });
-  rows.push({ icon: "card", term: r.price, value: v.price[s.type], only: "desktop" });
+  const price = bookingPrice(s.type, s.date, s.time).text;
+  rows.push({ icon: "card", term: r.price, value: v.price[s.type](price), only: "desktop" });
   rows.push({ icon: "card", term: r.payment, value: v.payment[s.type], only: "desktop" });
-  rows.push({ icon: "card", term: r.pricePayment, value: v.pricePayment[s.type], only: "mobile" });
+  rows.push({ icon: "card", term: r.pricePayment, value: v.pricePayment[s.type](price), only: "mobile" });
   return rows;
 }
 

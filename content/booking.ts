@@ -64,7 +64,8 @@ export const bookingContent = {
           desktop: "O médico vai até o seu endereço.",
           mobile: "O médico vai até você.",
         },
-        price: site.services.home.price,
+        /** O valor muda com o dia e a hora: o exato aparece na etapa 2 */
+        price: site.services.home.from,
       },
       video: {
         title: "Por vídeo",
@@ -123,12 +124,30 @@ export const bookingContent = {
     retry: "Tentar de novo",
     announce: (date: string) => `Horários para ${date}`,
     needTime: "Escolha um dia e um horário para continuar.",
+    /** Mostrador do valor da visita em casa (muda com o dia e a hora) */
+    price: {
+      label: "Valor da visita",
+      start: (from: string) => `${from}. O valor muda com o dia e o horário.`,
+      day: (value: string, reason: string) => `${value} neste dia (${reason.toLowerCase()}). Escolha o horário.`,
+      slot: (reason: string) => `${reason} · deslocamento incluso`,
+      table: "Ver a tabela de valores",
+    },
   },
 
   /* ---------- Etapa 3 ---------- */
   details: {
     title: "Seus dados",
     summaryLabel: "Resumo da sua escolha",
+    /** Horário ocupado: trocar sem sair da etapa */
+    alternatives: {
+      title: "Escolha outro horário",
+      checking: "Conferindo se o horário continua livre…",
+      gone: "Esse horário não está mais livre. Escolha outro logo abaixo: os seus dados continuam preenchidos.",
+      none: "Não há outro horário livre nos próximos dias. Fale pelo WhatsApp que o Dr. Caio encaixa você.",
+      pick: (date: string, time: string, price: string) => `${date} às ${time} · ${price}`,
+      more: "Ver o calendário completo",
+      changed: (date: string, time: string) => `Horário trocado para ${date} às ${time}. Confira e envie de novo.`,
+    },
     who: {
       legend: "Quem vai ser atendido?",
       self: "Eu mesmo(a)",
@@ -145,6 +164,9 @@ export const bookingContent = {
       birthDate: { label: "Data de nascimento", placeholder: "dd/mm/aaaa", hint: "Digite só os números." },
       phone: { label: "Celular com WhatsApp", placeholder: "(00) 00000-0000", hint: "Enviaremos a confirmação para este número." },
       email: { label: "E-mail", placeholder: "nome@exemplo.com" },
+      /** Por vídeo o e-mail é obrigatório: o convite do Google Agenda chega nele */
+      emailVideo: { label: "E-mail", hint: "O convite com o link da chamada chega neste e-mail." },
+      requesterEmail: { label: "Seu e-mail", placeholder: "nome@exemplo.com" },
       address: { label: "Endereço completo", placeholder: "Rua, número e complemento" },
       reason: {
         label: "Motivo da consulta",
@@ -233,17 +255,18 @@ export const bookingContent = {
       linkOpens: "(abre em nova aba)",
       patientBy: (patient: string, requester: string, relationship: string) =>
         `${patient} (agendado por ${requester}, ${relationship.toLowerCase()})`,
+      /** Valor calculado pelo dia e horário (features/booking/pricing.ts) */
       price: {
-        home: `${site.services.home.price}, deslocamento incluso`,
-        video: site.services.video.price,
-        clinic: site.services.clinic.price,
-      } satisfies Record<BookingType, string>,
+        home: (price: string) => `${price}, deslocamento incluso`,
+        video: (price: string) => price,
+        clinic: (price: string) => price,
+      } satisfies Record<BookingType, (price: string) => string>,
       /** Versão do celular: valor e pagamento juntos */
       pricePayment: {
-        home: `${site.services.home.price} · Pix, cartão ou dinheiro no dia`,
-        video: `${site.services.video.price} · Pix ou cartão pelo link enviado`,
-        clinic: `${site.services.clinic.price} · Pix, cartão ou dinheiro`,
-      } satisfies Record<BookingType, string>,
+        home: (price: string) => `${price} · Pix, cartão ou dinheiro no dia`,
+        video: (price: string) => `${price} · Pix ou cartão pelo link enviado`,
+        clinic: (price: string) => `${price} · Pix, cartão ou dinheiro`,
+      } satisfies Record<BookingType, (price: string) => string>,
       payment: {
         home: "No dia: Pix, cartão ou dinheiro",
         video: "Pix ou cartão, pelo link enviado no WhatsApp",
