@@ -68,19 +68,19 @@ export const contactContent = {
       {
         label: { desktop: "Atendimento em casa", mobile: "Em casa" },
         hours: {
-          desktop: "Segunda a sexta, em horário comercial, pelo site",
-          mobile: "Seg. a sex., horário comercial",
+          desktop: "Segunda a sexta, à tarde, pelo site. Fins de semana pelo WhatsApp",
+          mobile: "Seg. a sex., à tarde. Fins de semana pelo WhatsApp",
         },
       },
       {
         label: { desktop: "Consulta por vídeo", mobile: "Por vídeo" },
         hours: {
-          desktop: "Segunda a sexta, em horário comercial",
-          mobile: "Seg. a sex., horário comercial",
+          desktop: "Segunda a sexta, à tarde",
+          mobile: "Seg. a sex., à tarde",
         },
       },
       {
-        label: { desktop: "Noites, fins de semana e feriados", mobile: "Noites e feriados" },
+        label: { desktop: "Noites e feriados", mobile: "Noites e feriados" },
         hours: {
           desktop: "Visita em casa combinada pelo WhatsApp (valores em Serviços)",
           mobile: "Em casa, pelo WhatsApp",

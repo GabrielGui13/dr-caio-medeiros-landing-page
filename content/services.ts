@@ -1,3 +1,4 @@
+import { serviceAreaNames } from "@/config/service-area";
 import { site } from "@/config/site";
 import { byClinic } from "@/lib/features";
 
@@ -55,8 +56,8 @@ export const servicesContent = {
       },
       note: {
         desktop:
-          "Atende em Natal, Parnamirim, São Gonçalo do Amarante, Macaíba e Extremoz. Confira o seu CEP na primeira etapa do agendamento.",
-        mobile: "Natal, Parnamirim, São Gonçalo do Amarante, Macaíba e Extremoz.",
+          `Atende em ${serviceAreaNames}, também aos fins de semana. Confira o seu CEP na primeira etapa do agendamento.`,
+        mobile: `${serviceAreaNames}, também aos fins de semana.`,
       },
       cta: "Agendar visita em casa",
     },
@@ -120,7 +121,7 @@ export const servicesContent = {
   },
   pricing: {
     title: "Valores e pagamento",
-    text: "Tudo à vista antes de agendar, para você e sua família decidirem com calma. Pelo site, a agenda mostra os horários comerciais; noites, fins de semana e feriados são combinados pelo WhatsApp.",
+    text: "Tudo à vista antes de agendar, para você e sua família decidirem com calma. Pelo site, a agenda mostra as tardes de segunda a sexta. A visita em casa também acontece aos fins de semana, à noite e em feriados, combinada pelo WhatsApp.",
     /** Tabela da visita em casa por horário (valores em config/site.ts) */
     homeRates: {
       title: "Visita em casa, por horário",
@@ -179,7 +180,7 @@ export const servicesContent = {
         id: "bairros",
         question: "Quais bairros o atendimento em casa cobre?",
         answer:
-          "Toda a cidade de Natal e também Parnamirim, São Gonçalo do Amarante, Macaíba e Extremoz. Na primeira etapa do agendamento você digita o CEP e confere na hora.",
+          `Nesta primeira fase, ${serviceAreaNames}, inclusive aos fins de semana. Na primeira etapa do agendamento você digita o CEP e confere na hora.`,
       },
       {
         id: "plano",

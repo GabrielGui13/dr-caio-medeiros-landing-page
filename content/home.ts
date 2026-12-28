@@ -1,3 +1,4 @@
+import { serviceAreaNames } from "@/config/service-area";
 import { site } from "@/config/site";
 
 /* Resolvido no build: com a flag desligada o minificador apaga o texto do consultório */
@@ -11,12 +12,12 @@ export const homeContent = {
   hero: {
     title: "O médico vai até você.",
     subtitle:
-      "Consulta sem pressa na sala da sua casa, em toda a Grande Natal, ou por vídeo. Com tempo para ouvir, examinar e explicar.",
+      "Consulta sem pressa na sala da sua casa ou por vídeo, também aos fins de semana. Com tempo para ouvir, examinar e explicar.",
     book: "Agendar consulta",
     whatsapp: "Falar no WhatsApp",
     crm: site.crm,
     specialty: "Médico generalista · todas as idades",
-    area: "Em casa na Grande Natal",
+    area: `Em casa: ${serviceAreaNames}`,
     tag: { name: site.name, role: site.role },
   },
   /** Faixa com as duas ferramentas: área atendida e próximos horários */
@@ -24,9 +25,9 @@ export const homeContent = {
     label: "Encontre um horário",
     coverage: {
       title: "Atende no seu bairro?",
-      text: "Digite o CEP e saiba na hora se a visita em casa chega até você.",
-      field: "CEP ou bairro",
-      placeholder: "Ex.: 59064-000 ou Ponta Negra",
+      text: `Por enquanto, a visita em casa vai a ${serviceAreaNames}. Digite o CEP e confira.`,
+      field: "CEP",
+      placeholder: "Ex.: 59090-000",
       submit: "Verificar",
       checking: "Verificando…",
       covered: (area: string) => `Sim, o Dr. Caio atende em ${area}.`,
@@ -57,8 +58,9 @@ export const homeContent = {
         icon: "home",
         title: "Na sua casa",
         text: "Sem trânsito, sem sala de espera, sem tirar ninguém da cama. O Dr. Caio chega com a maleta e examina você onde fica mais à vontade.",
+        area: `Em ${serviceAreaNames}, também aos fins de semana.`,
         price: site.services.home.from,
-        rates: "Noite, fim de semana e feriado: R$ 300 a R$ 400",
+        rates: "Noite, fim de semana ou feriado: R$ 300 a R$ 400",
         cta: "Agendar visita em casa",
       },
       {
@@ -67,6 +69,7 @@ export const homeContent = {
         icon: "video",
         title: "Por vídeo",
         text: "Para mostrar exames, ajustar remédios e tirar dúvidas. Quem mora em outra cidade entra na mesma chamada.",
+        area: "De qualquer lugar, à tarde em dias úteis.",
         price: `${site.services.video.price} por consulta`,
         rates: "Receita e atestado com assinatura digital",
         cta: "Agendar consulta por vídeo",
@@ -77,9 +80,9 @@ export const homeContent = {
     title: "Preparado para o imprevisto.",
     text: "Dois anos de estágio no pronto atendimento, a certificação internacional em suporte avançado de vida e o serviço como oficial médico do Exército. Uma formação feita para manter a calma quando mais importa.",
     facts: [
-      { icon: "activity", text: "Urgência e emergência no Hospital Café Filho, 2024–2025" },
-      { icon: "heart", text: "ACLS, suporte avançado de vida em cardiologia, 2025" },
-      { icon: "award", text: "Oficial médico do Exército Brasileiro desde 2026" },
+      { icon: "activity", text: "Estágio em urgência e emergência no Hospital Café Filho" },
+      { icon: "heart", text: "ACLS: suporte avançado de vida em cardiologia" },
+      { icon: "award", text: "Oficial médico do Exército Brasileiro" },
     ],
     image: "inicio-exercito",
     gallery: ["inicio-ambulancia", "inicio-campo"],

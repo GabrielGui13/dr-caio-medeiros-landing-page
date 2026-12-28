@@ -17,10 +17,10 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.exemplo.com.br",
   locale: "pt-BR",
   specialty: "Clínica geral",
-  /** Região do atendimento em casa (os CEPs de cada cidade ficam em config/service-area.ts) */
+  /** Região do atendimento em casa (os CEPs de cada bairro ficam em config/service-area.ts) */
   serviceArea: {
-    label: "Grande Natal",
-    cities: ["Natal", "Parnamirim", "São Gonçalo do Amarante", "Macaíba", "Extremoz"],
+    label: "Ponta Negra, Capim Macio e Nova Parnamirim",
+    cities: ["Natal", "Parnamirim"],
   },
   /** Dados para JSON-LD (schema.org/Physician); provisório */
   schema: {
@@ -30,7 +30,7 @@ export const site = {
     sameAs: ["https://www.instagram.com/medcaio_/"] as readonly string[],
   },
   description:
-    "Médico generalista. Consulta sem pressa na sua casa, em toda a Grande Natal, ou por vídeo.",
+    "Médico generalista. Consulta sem pressa por vídeo ou na sua casa, em Ponta Negra, Capim Macio e Nova Parnamirim.",
   /** Só WhatsApp: não há telefone para ligação */
   whatsapp: "(84) 99601-9504",
   /** Só dígitos, com DDI e DDD: usado por whatsappLink() em lib/whatsapp.ts */
@@ -54,12 +54,13 @@ export const site = {
       ]
     : [],
   hours: [
-    { kind: "home", text: "Em casa e por vídeo: seg. a sex., horário comercial" },
-    { kind: "clock", text: "Noites, fins de semana e feriados: pelo WhatsApp" },
+    { kind: "home", text: "Em casa e por vídeo: seg. a sex., à tarde" },
+    { kind: "home", text: "Fins de semana: visita em casa, pelo WhatsApp" },
+    { kind: "clock", text: "Noites e feriados: pelo WhatsApp" },
   ],
   /**
-   * Valores. `price` é o da consulta agendada pelo site (a agenda online só tem horário comercial);
-   * os demais horários da visita em casa são combinados pelo WhatsApp (tabela em `homeRates`).
+   * Valores. `price` é o da consulta agendada pelo site (a agenda online só tem as tardes de dias úteis);
+   * fins de semana, noites e feriados são combinados pelo WhatsApp (tabela em `homeRates`).
    */
   services: {
     home: { price: "R$ 250", from: "A partir de R$ 250", href: "/servicos#em-casa" },
@@ -69,7 +70,7 @@ export const site = {
   },
   /** Tabela da visita em casa, por horário */
   homeRates: [
-    { label: "Horário comercial", price: "R$ 250" },
+    { label: "Dias úteis, à tarde", price: "R$ 250" },
     { label: "Noturna", price: "R$ 300" },
     { label: "Fins de semana", price: "R$ 350" },
     { label: "Feriados ou madrugada", price: "R$ 400" },

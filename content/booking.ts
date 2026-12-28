@@ -86,8 +86,8 @@ export const bookingContent = {
     },
     coverage: {
       title: "Confira se atendemos o seu endereço",
-      label: "CEP ou bairro",
-      placeholder: "Ex.: 59064-000 ou Ponta Negra",
+      label: "CEP",
+      placeholder: "Ex.: 59090-000",
       verify: "Verificar",
       verifying: "Verificando",
       covered: (area: string) => ({

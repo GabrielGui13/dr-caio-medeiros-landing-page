@@ -10,6 +10,6 @@ export const seoContent = {
   home: {
     title: "Início",
     description:
-      "Dr. Caio Medeiros, médico generalista (CRM/RN 14.643). Consulta sem pressa na sua casa, em toda a Grande Natal, ou por vídeo, para todas as idades.",
+      "Dr. Caio Medeiros, médico generalista (CRM/RN 14.643). Consulta sem pressa por vídeo ou na sua casa, em Ponta Negra, Capim Macio e Nova Parnamirim, inclusive aos fins de semana.",
   },
 } as const;
