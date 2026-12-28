@@ -1,4 +1,5 @@
 import { routes } from "@/config/navigation";
+import { formatPrice, pricing } from "@/config/pricing";
 
 /* Consultório resolvido no build (ver next.config.ts); local para o minificador apagar o ramo desligado */
 const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
@@ -26,7 +27,7 @@ export const site = {
   schema: {
     type: "Physician",
     medicalSpecialty: "GeneralPractice",
-    priceRange: "R$ 100 a R$ 400",
+    priceRange: `${formatPrice(pricing.video)} a ${formatPrice(pricing.home.feriadoOuMadrugada)}`,
     sameAs: ["https://www.instagram.com/medcaio_/"] as readonly string[],
   },
   description:
@@ -55,25 +56,29 @@ export const site = {
     : [],
   hours: [
     { kind: "home", text: "Em casa e por vídeo: seg. a sex., à tarde" },
-    { kind: "home", text: "Fins de semana: visita em casa, pelo WhatsApp" },
-    { kind: "clock", text: "Noites e feriados: pelo WhatsApp" },
+    { kind: "home", text: "Fins de semana: visita em casa, à tarde" },
+    { kind: "clock", text: "Noites: pelo WhatsApp" },
   ],
   /**
-   * Valores. `price` é o da consulta agendada pelo site (a agenda online só tem as tardes de dias úteis);
-   * fins de semana, noites e feriados são combinados pelo WhatsApp (tabela em `homeRates`).
+   * Valores (vêm de config/pricing.ts). Na visita em casa, `price` é o menor (dia útil à tarde);
+   * fim de semana, feriado, noite e madrugada custam mais (tabela em `homeRates`).
    */
   services: {
-    home: { price: "R$ 250", from: "A partir de R$ 250", href: "/servicos#em-casa" },
-    video: { price: "R$ 100", href: "/servicos#video" },
+    home: {
+      price: formatPrice(pricing.home.diasUteis),
+      from: `A partir de ${formatPrice(pricing.home.diasUteis)}`,
+      href: "/servicos#em-casa",
+    },
+    video: { price: formatPrice(pricing.video), href: "/servicos#video" },
     /** Só aparece com features.clinic ligado */
     clinic: { price: "R$ 000", href: clinicEnabled ? "/servicos#consultorio" : "" },
   },
-  /** Tabela da visita em casa, por horário */
+  /** Tabela da visita em casa, por horário (valores em config/pricing.ts) */
   homeRates: [
-    { label: "Dias úteis, à tarde", price: "R$ 250" },
-    { label: "Noturna", price: "R$ 300" },
-    { label: "Fins de semana", price: "R$ 350" },
-    { label: "Feriados ou madrugada", price: "R$ 400" },
+    { label: "Dias úteis, à tarde", price: formatPrice(pricing.home.diasUteis) },
+    { label: "Noturna", price: formatPrice(pricing.home.noturna) },
+    { label: "Fins de semana", price: formatPrice(pricing.home.fimDeSemana) },
+    { label: "Feriados ou madrugada", price: formatPrice(pricing.home.feriadoOuMadrugada) },
   ],
   year: 2026,
   privacyHref: routes.privacy,

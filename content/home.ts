@@ -1,3 +1,4 @@
+import { formatPrice, pricing } from "@/config/pricing";
 import { serviceAreaNames } from "@/config/service-area";
 import { site } from "@/config/site";
 
@@ -60,7 +61,7 @@ export const homeContent = {
         text: "Sem trânsito, sem sala de espera, sem tirar ninguém da cama. O Dr. Caio chega com a maleta e examina você onde fica mais à vontade.",
         area: `Em ${serviceAreaNames}, também aos fins de semana.`,
         price: site.services.home.from,
-        rates: "Noite, fim de semana ou feriado: R$ 300 a R$ 400",
+        rates: `Noite, fim de semana ou feriado: ${formatPrice(pricing.home.noturna)} a ${formatPrice(pricing.home.feriadoOuMadrugada)}`,
         cta: "Agendar visita em casa",
       },
       {
