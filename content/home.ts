@@ -11,7 +11,7 @@ const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
  */
 export const homeContent = {
   hero: {
-    title: "O médico vai até você.",
+    title: "Medicina humanizada baseada em evidências",
     subtitle:
       "Consulta sem pressa na sala da sua casa ou por vídeo, também aos fins de semana. Com tempo para ouvir, examinar e explicar.",
     book: "Agendar consulta",

@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section className="mx-auto grid max-w-[1440px] lg:grid-cols-[minmax(0,1fr)_minmax(0,47%)] lg:items-stretch">
       <div className="flex flex-col items-start gap-6 px-6 pt-8 pb-10 md:px-8 lg:justify-center lg:gap-8 lg:py-20 lg:pr-16 lg:pl-24">
-        <h1 className="text-hero-mobile text-primary lg:text-hero">{c.title}</h1>
+        <h1 className="text-display-mobile text-primary lg:text-section min-[1440px]:text-display">{c.title}</h1>
         <p className="max-w-[36rem] text-body-md text-on-surface lg:text-[1.375rem] lg:leading-normal">
           {c.subtitle}
         </p>
