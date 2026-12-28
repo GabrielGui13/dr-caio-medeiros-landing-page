@@ -7,7 +7,8 @@ Com `BOOKING_PROVIDER=google`, o site passa a usar a agenda real do Dr. Caio:
   horário. Para bloquear um dia, basta criar um evento de dia inteiro.
 - **Ao agendar**, a consulta vira um evento na agenda:
   - **Por vídeo:** evento confirmado, com sala do Google Meet criada na hora. O link aparece na tela de
-    confirmação para o paciente (e no e-mail dele, se `GOOGLE_SEND_INVITES=true`).
+    confirmação e chega por e-mail: quem agendou (o paciente ou o familiar) entra como convidado.
+    Todos os dados do paciente, o motivo (se autorizado) e o valor ficam na descrição do evento.
   - **Em casa:** evento **amarelo, "[A confirmar]"**, marcado como provisório. O horário já fica
     reservado. O médico confirma com o paciente pelo WhatsApp e então edita o evento (tira o
     "[A confirmar]" do título e muda a cor, se quiser). Para recusar, é só apagar o evento.
@@ -88,7 +89,9 @@ médico, o que exige Google Workspace com delegação em todo o domínio.
 | Dias da semana, horários de manhã e tarde, duração de cada tipo, folga de deslocamento, antecedência mínima e quantos meses à frente | `config/schedule.ts` |
 | Bairros e CEPs atendidos em casa | `config/service-area.ts` |
 | Qual agenda usar (outra que não a principal) | `GOOGLE_CALENDAR_ID` (*Configurações da agenda → Integrar agenda → ID da agenda*) |
-| Paciente receber convite por e-mail | `GOOGLE_SEND_INVITES=true` |
+| Não enviar convite por e-mail para quem agendou | `GOOGLE_SEND_INVITES=false` (padrão: envia) |
+| Valores das consultas e feriados locais | `config/pricing.ts` |
+| Dias e horários oferecidos | `config/schedule.ts` |
 
 Se usar uma agenda separada só para as consultas, lembre que **só ela** bloqueia horários: compromissos
 da agenda pessoal deixam de contar.

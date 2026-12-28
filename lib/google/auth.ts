@@ -39,7 +39,7 @@ const serviceAccountEnv = z.object({
 
 const calendarEnv = z.object({
   GOOGLE_CALENDAR_ID: filled,
-  /** "true": convida o paciente por e-mail (o Google envia o convite com o link) */
+  /** "false" desliga o convite por e-mail para quem agendou (padrão: ligado) */
   GOOGLE_SEND_INVITES: z.enum(["true", "false"]).optional(),
 });
 
@@ -105,6 +105,7 @@ export function getCalendarSettings() {
   if (!parsed.success) throw new GoogleConfigError("defina GOOGLE_CALENDAR_ID.");
   return {
     calendarId: parsed.data.GOOGLE_CALENDAR_ID,
-    sendInvites: parsed.data.GOOGLE_SEND_INVITES === "true",
+    // Ligado por padrão: quem agendou entra como convidado e recebe o convite (com o Meet)
+    sendInvites: parsed.data.GOOGLE_SEND_INVITES !== "false",
   };
 }

@@ -19,6 +19,7 @@ import {
   todayIn,
   zonedTime,
 } from "./slots";
+import { bookingPrice } from "../pricing";
 import type { BookingInput, BookingType, DetailsInput } from "../types";
 
 /*
@@ -60,7 +61,7 @@ export const googleAvailability: AvailabilityProvider = {
     const base = { month, today: today(), hasPrevious: month > first, hasNext: month < last };
     // Fora da janela: nada a consultar
     if (month < first || month > last) {
-      return { ...base, days: buildMonthDays(month, { ...context(type, []), rule: { ...schedule.rules[type], weekdays: [] } }) };
+      return { ...base, days: buildMonthDays(month, { ...context(type, []), rule: { ...schedule.rules[type], blocks: [] } }) };
     }
     const busy = await busyBetween(monthRange(month, timeZone));
     return { ...base, days: buildMonthDays(month, context(type, busy)) };
@@ -96,14 +97,17 @@ function describe(input: BookingInput) {
   const other = d.who === "other";
   const home = input.type === "home";
   const notify = { requester: "quem agendou", patient: "o paciente", both: "os dois" }[d.notifyTo];
+  const price = bookingPrice(input.type, input.date, input.time);
   const blocks = [
     [`${typeLabel[input.type]} agendada pelo site.`, home ? "PEDIDO A CONFIRMAR: responda ao paciente pelo WhatsApp." : ""],
+    [`Valor: ${price.text} (${price.reason.toLowerCase()})`],
     [
       `Paciente: ${d.patientName}`,
       `Nascimento: ${d.birthDate}`,
       d.patientPhone ? `Celular do paciente: ${d.patientPhone}` : "",
-      d.email ? `E-mail: ${d.email}` : "",
+      !other && d.email ? `E-mail: ${d.email}` : "",
       other ? `Agendado por: ${d.requesterName} (${d.relationship}), celular ${d.requesterPhone}` : "",
+      other && d.email ? `E-mail de quem agendou: ${d.email}` : "",
       other ? `Mensagens para: ${notify}` : "",
     ],
     home ? [`Endereço: ${d.address}`, `CEP/bairro verificado: ${input.cep || input.neighborhood}`] : [],
@@ -137,7 +141,9 @@ function toEvent(input: BookingInput): CalendarEventInput {
     timeZone,
   });
   const pending = input.type === "home";
-  const email = input.details.who === "self" ? input.details.email : "";
+  // Quem marcou (o paciente ou o familiar) entra como convidado: recebe o convite com o link do Meet
+  const email = input.details.email.trim();
+  const guestName = input.details.who === "other" ? input.details.requesterName : input.details.patientName;
   return {
     summary: `${pending ? "[A confirmar] " : ""}${typeLabel[input.type]}: ${input.details.patientName}`,
     description: describe(input),
@@ -146,7 +152,7 @@ function toEvent(input: BookingInput): CalendarEventInput {
     end: local(end),
     status: pending ? "tentative" : "confirmed",
     colorId: pending ? "5" : undefined,
-    attendees: email ? [{ email, displayName: input.details.patientName }] : undefined,
+    attendees: email ? [{ email, displayName: guestName }] : undefined,
     extendedProperties: { private: { origem: "site", tipo: input.type } },
   };
 }
