@@ -7,9 +7,7 @@ import { addMonths, buildMonthDays, buildSlots, dayRange, todayIn, zonedTime, ty
 const TZ = "America/Sao_Paulo";
 
 const rule: ScheduleRule = {
-  weekdays: [1, 2, 3, 4, 5],
-  morning: ["08:00", "09:00", "10:00", "11:00"],
-  afternoon: ["14:00", "15:00"],
+  blocks: [{ weekdays: [1, 2, 3, 4, 5], times: ["08:00", "09:00", "10:00", "11:00", "14:00", "15:00"] }],
   durationMinutes: 60,
   bufferMinutes: 30,
 };

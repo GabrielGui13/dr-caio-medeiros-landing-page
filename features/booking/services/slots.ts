@@ -74,22 +74,27 @@ export type SlotContext = {
   minNoticeHours: number;
 };
 
+/** Horários de início da grade para o dia (todos os blocos daquele dia da semana, em ordem) */
+export function gridTimes(date: string, rule: ScheduleRule): string[] {
+  const weekday = weekdayOf(date);
+  const times = rule.blocks.filter((b) => b.weekdays.includes(weekday)).flatMap((b) => b.times);
+  return [...new Set(times)].sort();
+}
+
 /** Horários do dia segundo a grade; `available` = fora de períodos ocupados e com antecedência mínima */
 export function buildSlots(date: string, ctx: SlotContext): Slot[] {
   const { rule, busy, now, timeZone, minNoticeHours } = ctx;
-  if (!rule.weekdays.includes(weekdayOf(date))) return [];
   const earliest = now.getTime() + minNoticeHours * 3_600_000;
-  const make = (times: readonly string[], period: Slot["period"]): Slot[] =>
-    times.map((time) => {
-      const start = zonedTime(date, time, timeZone);
-      const blocked: Interval = {
-        start: new Date(start.getTime() - rule.bufferMinutes * 60_000),
-        end: new Date(start.getTime() + (rule.durationMinutes + rule.bufferMinutes) * 60_000),
-      };
-      const available = start.getTime() >= earliest && !busy.some((b) => overlaps(blocked, b));
-      return { time, period, available };
-    });
-  return [...make(rule.morning, "morning"), ...make(rule.afternoon, "afternoon")];
+  return gridTimes(date, rule).map((time) => {
+    const start = zonedTime(date, time, timeZone);
+    const blocked: Interval = {
+      start: new Date(start.getTime() - rule.bufferMinutes * 60_000),
+      end: new Date(start.getTime() + (rule.durationMinutes + rule.bufferMinutes) * 60_000),
+    };
+    const available = start.getTime() >= earliest && !busy.some((b) => overlaps(blocked, b));
+    const period: Slot["period"] = time < "12:00" ? "morning" : "afternoon";
+    return { time, period, available };
+  });
 }
 
 /** Estado de cada dia do mês: passado, sem horário livre ou disponível */

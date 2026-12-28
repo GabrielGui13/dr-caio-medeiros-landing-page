@@ -68,8 +68,8 @@ export const contactContent = {
       {
         label: { desktop: "Atendimento em casa", mobile: "Em casa" },
         hours: {
-          desktop: "Segunda a sexta, à tarde, pelo site. Fins de semana pelo WhatsApp",
-          mobile: "Seg. a sex., à tarde. Fins de semana pelo WhatsApp",
+          desktop: "Todos os dias, à tarde, pelo site. Noites pelo WhatsApp",
+          mobile: "Todos os dias, à tarde. Noites pelo WhatsApp",
         },
       },
       {
@@ -80,7 +80,7 @@ export const contactContent = {
         },
       },
       {
-        label: { desktop: "Noites e feriados", mobile: "Noites e feriados" },
+        label: { desktop: "Noites e madrugadas", mobile: "Noites" },
         hours: {
           desktop: "Visita em casa combinada pelo WhatsApp (valores em Serviços)",
           mobile: "Em casa, pelo WhatsApp",

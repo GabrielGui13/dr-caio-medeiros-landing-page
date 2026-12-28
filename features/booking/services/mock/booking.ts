@@ -1,6 +1,8 @@
 import type { BookingProvider } from "../booking";
 import type { BookingResult } from "../../types";
-import { MOCK_LATENCY, wait } from "./data";
+import { schedule } from "@/config/schedule";
+import { zonedTime } from "../slots";
+import { MOCK_LATENCY, mockBooked, wait } from "./data";
 
 export const mockBooking: BookingProvider = {
   async createBooking(input) {
@@ -8,6 +10,9 @@ export const mockBooking: BookingProvider = {
     const { details } = input;
     const other = details.who === "other";
     const id = `mock-${input.date}-${input.time.replace(":", "")}`;
+    // Ocupa o horário, como um evento novo na agenda
+    const start = zonedTime(input.date, input.time, schedule.timeZone);
+    mockBooked.push({ start, end: new Date(start.getTime() + schedule.rules[input.type].durationMinutes * 60_000) });
     const result: BookingResult = {
       id,
       status: input.type === "home" ? "pending_confirmation" : "confirmed",
