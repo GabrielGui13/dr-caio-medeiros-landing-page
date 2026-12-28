@@ -37,13 +37,20 @@ export const site = {
   /** Só dígitos, com DDI e DDD: usado por whatsappLink() em lib/whatsapp.ts */
   whatsappNumber: "5584996019504",
   email: "medcaiomedeiros@gmail.com",
-  instagram: { handle: "@medcaio_", href: "https://www.instagram.com/medcaio_/" },
+  instagram: {
+    handle: "@medcaio_",
+    href: "https://www.instagram.com/medcaio_/",
+  },
   /*
    * Consultório: endereço, mapa e horário só aparecem com features.clinic ligado.
    * Os valores ficam atrás de clinicEnabled para não irem no JavaScript do navegador.
    */
   address: clinicEnabled
-    ? { street: "Rua Exemplo, 123, Centro", city: "Cidade/UF", zip: "CEP 00000-000" }
+    ? {
+        street: "Rua Exemplo, 123, Centro",
+        city: "Cidade/UF",
+        zip: "CEP 00000-000",
+      }
     : { street: "", city: "", zip: "" },
   mapsUrl: clinicEnabled
     ? "https://www.google.com/maps/search/?api=1&query=Rua+Exemplo+123+Centro"
@@ -70,21 +77,34 @@ export const site = {
     },
     video: { price: formatPrice(pricing.video), href: "/servicos#video" },
     /** Só aparece com features.clinic ligado */
-    clinic: { price: "R$ 000", href: clinicEnabled ? "/servicos#consultorio" : "" },
+    clinic: {
+      price: "R$ 000",
+      href: clinicEnabled ? "/servicos#consultorio" : "",
+    },
   },
   /** Tabela da visita em casa, por horário (valores em config/pricing.ts) */
   homeRates: [
-    { label: "Dias úteis, à tarde (13h às 17h)", price: formatPrice(pricing.home.diasUteis) },
-    { label: "Dias úteis, à noite (18h às 23h)", price: formatPrice(pricing.home.noturna) },
+    {
+      label: "Dias úteis, à tarde (13h às 17h)",
+      price: formatPrice(pricing.home.diasUteis),
+    },
+    {
+      label: "Dias úteis, à noite (18h às 23h)",
+      price: formatPrice(pricing.home.noturna),
+    },
     { label: "Fins de semana", price: formatPrice(pricing.home.fimDeSemana) },
-    { label: "Feriados ou madrugada (0h às 5h)", price: formatPrice(pricing.home.feriadoOuMadrugada) },
+    {
+      label: "Feriados ou madrugada (0h às 5h)",
+      price: formatPrice(pricing.home.feriadoOuMadrugada),
+    },
   ],
   year: 2026,
   /** Crédito do rodapé: quem desenvolveu o site (link para o WhatsApp dele) */
   credits: {
     name: "Gabriel Viana",
     whatsappNumber: "5584999110101",
-    message: "Olá, Gabriel! Vi o site do Dr. Caio Medeiros e queria conversar sobre um site.",
+    message:
+      "Olá, Gabriel! Vi o site do Dr. Caio Medeiros e queria conversar sobre um projeto.",
   },
   privacyHref: routes.privacy,
   bookingHref: routes.booking,
