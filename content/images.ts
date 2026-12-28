@@ -107,14 +107,15 @@ const slots = [
   {
     id: "sobre-retrato",
     page: "sobre",
-    src: "/images/sobre/sobre-retrato.jpg",
-    position: "50% 20%",
-    alt: "Dr. Caio de jaleco e braços cruzados, em um corredor de hospital",
+    // Nome novo a cada troca de foto: o cache do Next e do navegador guardam pelo endereço
+    src: "/images/sobre/sobre-retrato-jaleco.jpg",
+    position: "50% 15%",
+    alt: "Dr. Caio de jaleco branco e estetoscópio no pescoço, em fundo claro",
     aspectRatio: "460 / 560",
     aspectRatioMobile: "342 / 300",
     sizes: sizesFull(460),
     priority: false,
-    description: "Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar",
+    description: "Foto: Dr. Caio de jaleco, meio corpo, fundo branco",
   },
   {
     id: "sobre-formatura",
