@@ -36,6 +36,9 @@ export type SlotsResult = {
   slots: Slot[];
 };
 
+/** Próximo horário livre de um tipo (Início: "Próximos horários livres") */
+export type NextSlot = { type: BookingType; date: string; time: string };
+
 export type CoverageResult =
   | { covered: true; area: string }
   | { covered: false };

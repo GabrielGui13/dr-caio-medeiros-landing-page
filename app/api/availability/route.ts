@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 
+import { bookingTypes } from "@/content/booking";
 import { getServices } from "@/features/booking/services";
 
 /** "current" = mês de hoje segundo o serviço */
@@ -11,11 +12,19 @@ const typeSchema = z.enum(["home", "video", "clinic"]);
 /*
  * GET /api/availability?month=2026-10&type=home  -> dias do mês (month=current: o mês de hoje)
  * GET /api/availability?date=2026-10-21&type=home -> horários do dia
+ * GET /api/availability?next=3                   -> próximos horários livres (Início), dos tipos oferecidos
  */
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const { availability } = getServices();
   try {
+    const next = params.get("next");
+    if (next !== null) {
+      const n = z.coerce.number().int().min(1).max(6).safeParse(next);
+      if (!n.success) return Response.json({ error: "Parâmetros inválidos." }, { status: 400 });
+      const slots = await availability.getNextSlots(bookingTypes, n.data);
+      return Response.json({ slots }, { headers: { "Cache-Control": "no-store" } });
+    }
     const date = params.get("date");
     if (date !== null) {
       const d = dateSchema.safeParse(date);

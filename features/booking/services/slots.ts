@@ -4,7 +4,7 @@
  * Datas: "2026-10-21"; meses: "2026-10"; horas: "09:00", sempre no fuso da agenda.
  */
 import type { ScheduleRule } from "@/config/schedule";
-import type { DayAvailability, Slot } from "../types";
+import type { BookingType, DayAvailability, NextSlot, Slot } from "../types";
 
 export type Interval = { start: Date; end: Date };
 
@@ -112,4 +112,45 @@ export function dayRange(date: string, timeZone: string): Interval {
 
 export function monthRange(month: string, timeZone: string): Interval {
   return { start: zonedTime(`${month}-01`, "00:00", timeZone), end: zonedTime(`${addMonths(month, 1)}-01`, "00:00", timeZone) };
+}
+
+/** Soma dias a uma data ("2026-10-31" + 1 = "2026-11-01") */
+export function addDays(date: string, delta: number) {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + delta);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Próximos horários livres de vários tipos, a partir de `from`, olhando até `days` dias.
+ * Garante o primeiro de cada tipo (se houver) e completa com os mais cedo; volta em ordem
+ * cronológica. Ex.: [home 09:00, video 14:00, home amanhã 10:00].
+ */
+export function pickNextSlots(
+  from: string,
+  days: number,
+  types: readonly BookingType[],
+  slotsFor: (date: string, type: BookingType) => Slot[],
+  limit: number,
+): NextSlot[] {
+  const all: NextSlot[] = [];
+  for (let i = 0; i < days; i++) {
+    const date = addDays(from, i);
+    for (const type of types) {
+      for (const s of slotsFor(date, type)) if (s.available) all.push({ type, date, time: s.time });
+    }
+  }
+  const key = (s: NextSlot) => `${s.date} ${s.time}`;
+  all.sort((a, b) => key(a).localeCompare(key(b)) || types.indexOf(a.type) - types.indexOf(b.type));
+  const picked: NextSlot[] = [];
+  for (const type of types) {
+    const first = all.find((s) => s.type === type);
+    if (first && picked.length < limit) picked.push(first);
+  }
+  for (const s of all) {
+    if (picked.length >= limit) break;
+    // O mesmo horário em dois tipos aparece uma vez só
+    if (!picked.some((p) => key(p) === key(s))) picked.push(s);
+  }
+  return picked.sort((a, b) => key(a).localeCompare(key(b)));
 }

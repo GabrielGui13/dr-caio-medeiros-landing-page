@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { ScheduleRule } from "@/config/schedule";
-import { addMonths, buildMonthDays, buildSlots, dayRange, todayIn, zonedTime, type SlotContext } from "./slots.ts";
+import { addMonths, buildMonthDays, buildSlots, dayRange, todayIn, zonedTime, type SlotContext, addDays, pickNextSlots } from "./slots.ts";
 
 const TZ = "America/Sao_Paulo";
 
@@ -99,4 +99,35 @@ describe("buildMonthDays", () => {
     assert.equal(status(22), "full"); // dia inteiro ocupado na agenda
     assert.equal(status(24), "full"); // sábado
   });
+});
+
+it("addDays vira o mês e o ano", () => {
+  assert.equal(addDays("2026-10-31", 1), "2026-11-01");
+  assert.equal(addDays("2026-12-31", 1), "2027-01-01");
+});
+
+it("pickNextSlots garante um de cada tipo e devolve em ordem", () => {
+  const free = (times: string[]) => times.map((time) => ({ time, period: "morning" as const, available: true }));
+  const grid: Record<string, Record<string, string[]>> = {
+    "2026-10-19": { home: ["08:00", "09:00", "10:00"], video: [] },
+    "2026-10-20": { home: ["08:00"], video: ["11:00"] },
+  };
+  const got = pickNextSlots("2026-10-19", 3, ["home", "video"], (d, t) => free(grid[d]?.[t] ?? []), 3);
+  assert.deepEqual(got, [
+    { type: "home", date: "2026-10-19", time: "08:00" },
+    { type: "home", date: "2026-10-19", time: "09:00" },
+    { type: "video", date: "2026-10-20", time: "11:00" },
+  ]);
+});
+
+it("pickNextSlots ignora ocupados e não repete o mesmo horário", () => {
+  const slots = [
+    { time: "08:00", period: "morning" as const, available: false },
+    { time: "09:00", period: "morning" as const, available: true },
+  ];
+  const got = pickNextSlots("2026-10-19", 1, ["home", "video"], () => slots, 3);
+  assert.deepEqual(got, [
+    { type: "home", date: "2026-10-19", time: "09:00" },
+    { type: "video", date: "2026-10-19", time: "09:00" },
+  ]);
 });

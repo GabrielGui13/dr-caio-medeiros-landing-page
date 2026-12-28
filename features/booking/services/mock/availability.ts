@@ -1,5 +1,6 @@
 import { daysInMonth, monthOf, toISODate, weekdayOf, parseISODate } from "@/lib/date";
 import type { AvailabilityProvider } from "../availability";
+import { pickNextSlots } from "../slots";
 import type { DayAvailability, Slot } from "../../types";
 import {
   AFTERNOON_TIMES,
@@ -17,6 +18,13 @@ function isFull(date: string) {
   const { month, day } = parseISODate(date);
   if (monthOf(date) === monthOf(MOCK_TODAY)) return (OCTOBER_FULL_DAYS as readonly number[]).includes(day);
   return weekdayOf(date) === 0 || weekdayOf(date) === 6 || day === 15 || month === 12;
+}
+
+function slotsOf(date: string): Slot[] {
+  if (date < MOCK_TODAY || isFull(date)) return [];
+  const make = (times: readonly string[], period: Slot["period"]): Slot[] =>
+    times.map((time) => ({ time, period, available: !BUSY_TIMES.includes(time) }));
+  return [...make(MORNING_TIMES, "morning"), ...make(AFTERNOON_TIMES, "afternoon")];
 }
 
 export const mockAvailability: AvailabilityProvider = {
@@ -44,10 +52,13 @@ export const mockAvailability: AvailabilityProvider = {
 
   async getSlots(date) {
     await wait(MOCK_LATENCY.slots);
-    if (date < MOCK_TODAY || isFull(date)) return { date, slots: [] };
-    const make = (times: readonly string[], period: Slot["period"]): Slot[] =>
-      times.map((time) => ({ time, period, available: !BUSY_TIMES.includes(time) }));
-    return { date, slots: [...make(MORNING_TIMES, "morning"), ...make(AFTERNOON_TIMES, "afternoon")] };
+    return { date, slots: slotsOf(date) };
+  },
+
+  async getNextSlots(types, limit) {
+    await wait(MOCK_LATENCY.slots);
+    // No teste todos os tipos têm a mesma grade
+    return pickNextSlots(MOCK_TODAY, 14, types, slotsOf, limit);
   },
 };
 
