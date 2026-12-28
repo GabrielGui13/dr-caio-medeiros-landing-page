@@ -94,7 +94,7 @@ Caminhos das páginas, itens do menu e os links que pré-selecionam o tipo no ag
 | O quê | Onde |
 | --- | --- |
 | Dias, horários, duração de cada tipo, folga de deslocamento, antecedência mínima | `config/schedule.ts` |
-| Bairros e CEPs atendidos em casa | `config/service-area.ts` |
+| Bairros e CEPs atendidos em casa (prefixo "590", CEP exato "59022-120" ou faixa "59010-000 a 59025-999"; vale no teste e no Google) | `config/service-area.ts` |
 
 Dois modos, escolhidos pela variável `BOOKING_PROVIDER`:
 
