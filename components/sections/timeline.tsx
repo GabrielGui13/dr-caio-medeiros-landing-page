@@ -22,9 +22,9 @@ export function Timeline({ items, className }: TimelineProps) {
       {items.map((item, i) => (
         <li
           key={item.title}
-          className="grid grid-cols-[16px_minmax(0,1fr)] gap-x-4 lg:grid-cols-[96px_16px_minmax(0,1fr)] lg:gap-x-8"
+          className="grid grid-cols-[16px_minmax(0,1fr)] gap-x-4 lg:grid-cols-[120px_16px_minmax(0,1fr)] lg:gap-x-8"
         >
-          <p className="col-start-2 row-start-1 text-label-md text-secondary lg:col-start-1 lg:pt-0.5 lg:text-label-lg">
+          <p className="col-start-2 row-start-1 text-label-md whitespace-nowrap text-secondary lg:col-start-1 lg:pt-0.5 lg:text-label-lg">
             {item.period}
           </p>
           <span
