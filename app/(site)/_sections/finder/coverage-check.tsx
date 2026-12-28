@@ -11,7 +11,7 @@ import { homeContent } from "@/content/home";
 import { checkCoverageAction } from "@/features/booking/actions/checkCoverage";
 import { coverageSchema } from "@/features/booking/schemas/coverage";
 import type { CoverageResult } from "@/features/booking/types";
-import { maskCepOrNeighborhood, onlyDigits } from "@/lib/masks";
+import { maskCep, onlyDigits } from "@/lib/masks";
 
 const c = homeContent.finder.coverage;
 
@@ -52,12 +52,13 @@ export function CoverageCheck() {
           placeholder={c.placeholder}
           value={query}
           onChange={(e) => {
-            setQuery(maskCepOrNeighborhood(e.target.value));
+            setQuery(maskCep(e.target.value));
             setResult(undefined);
             setError(undefined);
           }}
           error={error}
           autoComplete="postal-code"
+          inputMode="numeric"
           enterKeyHint="search"
           name="cep"
         />

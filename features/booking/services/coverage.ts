@@ -46,8 +46,8 @@ export function checkCoverage(query: string, areas: readonly ServiceArea[]): Cov
     return match ? { covered: true, area: match.area } : { covered: false };
   }
   const wanted = normalize(query);
-  const area = areas.find((a) => a.bairros.some((b) => normalize(b) === wanted));
+  const area = areas.find((a) => (a.bairros ?? []).some((b) => normalize(b) === wanted));
   if (!area) return { covered: false };
   // Mostra o bairro como está escrito na config
-  return { covered: true, area: area.bairros.find((b) => normalize(b) === wanted) ?? area.name };
+  return { covered: true, area: area.bairros?.find((b) => normalize(b) === wanted) ?? area.name };
 }

@@ -9,7 +9,7 @@ import { TextField } from "@/components/ui/text-field";
 import { useRouter } from "next/navigation";
 
 import { bookingParams, bookingTypeFromSlug, bookingTypeParam, routes } from "@/config/navigation";
-import { maskCepOrNeighborhood } from "@/lib/masks";
+import { maskCep } from "@/lib/masks";
 import { checkCoverageAction } from "../actions/checkCoverage";
 import { bookingContent as c, bookingTypeIcons, bookingTypes } from "@/content/booking";
 import { useAddressCoverage } from "../hooks/useAddressCoverage";
@@ -50,7 +50,7 @@ export function TypeStep() {
     }
     const cep = params.get(bookingParams.cep);
     if (type === "home" && cep) {
-      const query = maskCepOrNeighborhood(cep);
+      const query = maskCep(cep);
       setAddressQuery(query);
       checkCoverageAction(query).then((r) => {
         if (r.ok) setCoverage(r.result.covered ? { status: "covered", query: r.query, area: r.result.area } : { status: "outside", query: r.query });
@@ -110,6 +110,7 @@ export function TypeStep() {
               onChange={(e) => cover.change(e.target.value)}
               error={cover.error}
               autoComplete="postal-code"
+          inputMode="numeric"
               enterKeyHint="search"
               name="coverage"
             />

@@ -1,66 +1,53 @@
 /*
  * ONDE O DR. CAIO ATENDE EM CASA. Edite só esta lista.
- * Vale para o site inteiro: a verificação "Atende no seu bairro?" da Início e a etapa 1 do agendamento.
+ * Vale para o site inteiro: "Atende no seu bairro?" da Início e a etapa 1 do agendamento.
+ * O paciente digita só o CEP; o nome da região aparece na resposta ("Sim, o Dr. Caio atende em Ponta Negra").
  *
- * Cada região tem um nome (mostrado ao paciente: "Sim, atendemos em Tirol") e duas formas de
- * reconhecer o endereço. Basta uma bater:
+ * Regras de CEP, em qualquer combinação:
+ *   "59090"                     → todo CEP que começa com 59090
+ *   "59080-005"                 → só esse CEP
+ *   "59010-000 a 59025-999"     → uma faixa de CEPs (do primeiro ao último, inclusive)
+ * Se o mesmo CEP cair em mais de uma região, vale a regra mais específica.
  *
- *   ceps: lista de regras de CEP, em qualquer combinação:
- *     "590"                       → todo CEP que começa com 590 (a região inteira)
- *     "59020"                     → todo CEP que começa com 59020 (mais preciso)
- *     "59022-120"                 → só esse CEP
- *     "59010-000 a 59025-999"     → uma faixa de CEPs (do primeiro ao último, inclusive)
- *
- *   bairros: nomes digitados pelo paciente (acento e maiúsculas não importam).
- *
- * Se o mesmo CEP cair em mais de uma região, vale a regra mais específica (a mais longa).
- * Dica: a faixa de CEP de um bairro aparece em https://buscacepinter.correios.com.br
- *
- * Hoje: a Grande Natal, por município (faixas de CEP dos Correios, conferidas em ceps.io/RN/faixas-de-cep).
- * Para atender outra cidade da região metropolitana, tire o "//" da linha dela no fim da lista.
+ * Fase inicial: Ponta Negra, Capim Macio e Nova Parnamirim.
+ * Os CEPs saíram da lista de ruas de cada bairro (cepsbrasil.com.br, dez. 2026):
+ *   - Ponta Negra: todas as ruas começam com 59090, 59091, 59092 ou 59094.
+ *   - Capim Macio: 59078 e 59082 são só dele; o 59080 é dividido com Neópolis,
+ *     então entram só os CEPs de Capim Macio, um por um.
+ *   - Nova Parnamirim: todas as ruas começam com 59150 a 59153.
+ * Para conferir um CEP: https://buscacepinter.correios.com.br
  */
 
 export type ServiceArea = {
   /** Nome mostrado ao paciente */
   name: string;
   ceps: readonly string[];
-  bairros: readonly string[];
+  /** Nomes de bairro aceitos na busca (hoje a busca é só por CEP) */
+  bairros?: readonly string[];
 };
+
+/** Texto pronto com os bairros atendidos, para usar nos textos do site */
+export const serviceAreaNames = "Ponta Negra, Capim Macio e Nova Parnamirim";
 
 export const serviceAreas: readonly ServiceArea[] = [
   {
-    name: "Natal",
-    ceps: ["59000-000 a 59139-999"],
-    bairros: [
-      "Natal",
-      // Zona Norte
-      "Igapó", "Lagoa Azul", "Nossa Senhora da Apresentação", "Pajuçara", "Potengi", "Redinha", "Salinas",
-      // Zona Sul
-      "Candelária", "Capim Macio", "Lagoa Nova", "Neópolis", "Nova Descoberta", "Pitimbu", "Ponta Negra",
-      // Zona Leste
-      "Alecrim", "Areia Preta", "Barro Vermelho", "Cidade Alta", "Lagoa Seca", "Mãe Luíza", "Petrópolis",
-      "Praia do Meio", "Ribeira", "Rocas", "Santos Reis", "Tirol",
-      // Zona Oeste
-      "Bom Pastor", "Cidade da Esperança", "Cidade Nova", "Dix-Sept Rosado", "Felipe Camarão", "Guarapes",
-      "Nazaré", "Nordeste", "Planalto", "Quintas",
+    name: "Ponta Negra",
+    ceps: ["59090", "59091", "59092", "59094"],
+  },
+  {
+    name: "Capim Macio",
+    ceps: [
+      "59078",
+      "59082",
+      // Ruas de Capim Macio no 59080 (o restante do 59080 é Neópolis)
+      "59080-000", "59080-005", "59080-010", "59080-015", "59080-020", "59080-030", "59080-040",
+      "59080-050", "59080-055", "59080-060", "59080-062", "59080-070", "59080-072", "59080-075",
+      "59080-085", "59080-090", "59080-095", "59080-097", "59080-098", "59080-100", "59080-101",
+      "59080-105", "59080-900", "59080-971",
     ],
   },
   {
-    name: "Parnamirim",
-    ceps: ["59140-000 a 59161-999"],
-    bairros: ["Parnamirim", "Nova Parnamirim", "Emaús", "Cohabinal", "Passagem de Areia", "Pium", "Cotovelo"],
+    name: "Nova Parnamirim",
+    ceps: ["59150", "59151", "59152", "59153"],
   },
-  { name: "São Gonçalo do Amarante", ceps: ["59290-000 a 59299-999"], bairros: ["São Gonçalo do Amarante"] },
-  { name: "Macaíba", ceps: ["59280-000 a 59289-999"], bairros: ["Macaíba"] },
-  { name: "Extremoz", ceps: ["59575-000 a 59577-999"], bairros: ["Extremoz", "Genipabu", "Pitangui"] },
-  // { name: "Ceará-Mirim", ceps: ["59570-000 a 59574-999"], bairros: ["Ceará-Mirim"] },
-  // { name: "São José de Mipibu", ceps: ["59162-000 a 59163-999"], bairros: ["São José de Mipibu"] },
-  // { name: "Nísia Floresta", ceps: ["59164-000 a 59167-999"], bairros: ["Nísia Floresta"] },
-  // { name: "Monte Alegre", ceps: ["59182-000 a 59183-999"], bairros: ["Monte Alegre"] },
-  // { name: "Vera Cruz", ceps: ["59184-000 a 59184-999"], bairros: ["Vera Cruz"] },
-  // { name: "Maxaranguape", ceps: ["59580-000 a 59581-999"], bairros: ["Maxaranguape"] },
-  // { name: "Ielmo Marinho", ceps: ["59490-000 a 59499-999"], bairros: ["Ielmo Marinho"] },
-  // { name: "Arez", ceps: ["59170-000 a 59172-999"], bairros: ["Arez"] },
-  // { name: "Goianinha", ceps: ["59173-000 a 59177-999"], bairros: ["Goianinha"] },
-  // { name: "Bom Jesus", ceps: ["59270-000 a 59274-999"], bairros: ["Bom Jesus"] },
 ];

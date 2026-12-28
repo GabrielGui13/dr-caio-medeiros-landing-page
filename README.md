@@ -94,13 +94,13 @@ Caminhos das páginas, itens do menu e os links que pré-selecionam o tipo no ag
 | O quê | Onde |
 | --- | --- |
 | Dias, horários, duração de cada tipo, folga de deslocamento, antecedência mínima | `config/schedule.ts` |
-| Bairros e CEPs atendidos em casa (prefixo "590", CEP exato "59022-120" ou faixa "59010-000 a 59025-999"; vale no teste e no Google) | `config/service-area.ts` |
+| CEPs atendidos em casa (prefixo "59090", CEP exato "59080-005" ou faixa "59010-000 a 59025-999"; vale no teste e no Google) | `config/service-area.ts` |
 
 Dois modos, escolhidos pela variável `BOOKING_PROVIDER`:
 
 - **`mock`** (padrão): dados de exemplo, nada é enviado. A agenda de teste é de outubro de 2026, com
-  "hoje" fixo em 18/10/2026. CEP atendido: qualquer um da Grande Natal, ex. 59064-000 ou 59140-000 (ou bairros como Ponta Negra, Tirol,
-  Petrópolis, Lagoa Nova); fora da área: 01310-100.
+  "hoje" fixo em 18/10/2026. CEP atendido: 59090-000 (Ponta Negra), 59078-000 (Capim Macio) ou 59150-000 (Nova Parnamirim);
+  fora da área: 01310-100.
 - **`google`**: agenda real do Dr. Caio. Os horários livres vêm do Google Agenda dele, a consulta vira
   um evento (vídeo com link do Google Meet; visita em casa como pedido "[A confirmar]"). Configuração
   passo a passo em **[docs/google-agenda.md](docs/google-agenda.md)** (`yarn google:auth` e
