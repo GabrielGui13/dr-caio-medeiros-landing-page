@@ -17,7 +17,15 @@ type HeaderProps = {
   static?: boolean;
 };
 
-function Wordmark() {
+function Wordmark({ compact }: { compact?: boolean }) {
+  // No celular só o nome, menor: a especialidade e o CRM aparecem no hero e no rodapé
+  if (compact) {
+    return (
+      <Link href="/" className="rounded text-headline-md-mobile text-primary">
+        {site.name}
+      </Link>
+    );
+  }
   return (
     // O CRM é um link próprio (CREMERN), então fica fora do link do nome
     <div className="flex flex-col gap-1">
@@ -61,9 +69,9 @@ export function Header({
         <HeaderNav currentPath={currentPath} booking={booking} className="flex" />
       </div>
       <div
-        className={cn("h-[93px] items-center justify-between px-4", showMobile)}
+        className={cn("h-[72px] items-center justify-between gap-3 px-4", showMobile)}
       >
-        <Wordmark />
+        <Wordmark compact />
         <MobileMenu currentPath={currentPath} booking={booking} />
       </div>
     </header>

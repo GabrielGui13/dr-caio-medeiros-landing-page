@@ -33,7 +33,7 @@ export function MobileMenu({ currentPath, booking: forceBooking }: MobileMenuPro
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="secondary" icon={<Icon name="menu" />}>
+        <Button variant="secondary" icon={<Icon name="menu" />} className="min-h-12 gap-2 px-4">
           {c.menu}
         </Button>
       </SheetTrigger>
