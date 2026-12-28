@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CrmLink } from "@/components/ui/crm-link";
 import { Icon } from "@/components/ui/icon";
 import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
@@ -35,11 +36,15 @@ export function Hero() {
         <ul role="list" className="flex flex-wrap gap-x-6 gap-y-2 text-label-md text-on-surface-variant">
           <li className="flex items-center gap-2">
             <Icon name="award" aria-hidden className="size-6" />
-            {c.crm}
+            <CrmLink />
           </li>
           <li className="flex items-center gap-2">
             <Icon name="stethoscope" aria-hidden className="size-6" />
             {c.specialty}
+          </li>
+          <li className="flex items-center gap-2">
+            <Icon name="map-pin" aria-hidden className="size-6" />
+            {c.area}
           </li>
         </ul>
       </div>

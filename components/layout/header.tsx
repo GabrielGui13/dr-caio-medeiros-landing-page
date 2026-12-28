@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CrmLink } from "@/components/ui/crm-link";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { HeaderNav } from "./header-nav";
@@ -18,12 +19,15 @@ type HeaderProps = {
 
 function Wordmark() {
   return (
-    <Link href="/" className="flex flex-col gap-1 rounded">
-      <span className="text-headline-md text-primary">{site.name}</span>
+    // O CRM é um link próprio (CREMERN), então fica fora do link do nome
+    <div className="flex flex-col gap-1">
+      <Link href="/" className="rounded text-headline-md text-primary">
+        {site.name}
+      </Link>
       <span className="text-body-sm text-on-surface-variant">
-        {site.role} · {site.crm}
+        {site.role} · <CrmLink />
       </span>
-    </Link>
+    </div>
   );
 }
 
