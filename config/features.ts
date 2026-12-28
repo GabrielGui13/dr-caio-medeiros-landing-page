@@ -7,9 +7,14 @@
  * Textos que mudam com a flag usam byClinic() de "@/lib/features" (ou, nos arquivos
  * que vão para o navegador, a constante local descrita lá). Basta mudar aqui:
  * next.config.ts repassa o valor para o build.
+ *
+ * privacyPolicy: página /privacidade. Desligado (false) enquanto o texto da política
+ * não existe: some o link do rodapé e o consentimento do agendamento fica sem link.
+ * Ao criar app/(site)/privacidade/page.tsx, ligue aqui (e inclua a rota no sitemap).
  */
 export const features = {
   clinic: false,
+  privacyPolicy: false,
 } as const;
 
 export type Features = typeof features;

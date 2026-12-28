@@ -13,6 +13,7 @@ import { CopyText } from "@/components/ui/responsive-text";
 import { TextArea, TextField } from "@/components/ui/text-field";
 import { FieldMessage } from "@/components/ui/field-message";
 import { bookingContent as c, bookingTypeIcons } from "@/content/booking";
+import { features } from "@/config/features";
 import { routes } from "@/config/navigation";
 import { formatShortDate } from "@/lib/date";
 import { maskBirthDate, maskPhone } from "@/lib/masks";
@@ -319,9 +320,13 @@ function DetailsForm({
           label={
             <>
               {c.details.consents.privacyBefore}
-              <Link href={routes.privacy} target="_blank" rel="noopener noreferrer">
-                {c.details.consents.privacyLink}
-              </Link>
+              {features.privacyPolicy ? (
+                <Link href={routes.privacy} target="_blank" rel="noopener noreferrer">
+                  {c.details.consents.privacyLink}
+                </Link>
+              ) : (
+                c.details.consents.privacyLink
+              )}
               {c.details.consents.privacyAfter}
             </>
           }

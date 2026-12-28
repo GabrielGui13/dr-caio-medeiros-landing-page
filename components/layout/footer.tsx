@@ -134,12 +134,14 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           <p>
             © {site.year} {site.name} · {site.role} · {site.crm}
           </p>
-          <Link
-            href={site.privacyHref}
-            className="inline-flex min-h-14 items-center rounded underline"
-          >
-            {c.privacy}
-          </Link>
+          {features.privacyPolicy && (
+            <Link
+              href={site.privacyHref}
+              className="inline-flex min-h-14 items-center rounded underline"
+            >
+              {c.privacy}
+            </Link>
+          )}
         </div>
       </div>
     </footer>
