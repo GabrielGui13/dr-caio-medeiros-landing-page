@@ -25,6 +25,7 @@ export const layoutContent = {
     privacy: "Política de privacidade",
     whatsapp: "WhatsApp",
     instagram: "Instagram",
+    credit: "Site desenvolvido por",
   },
   actionBar: { label: "Ações rápidas", book: "Agendar", whatsapp: "WhatsApp" },
   fab: { label: "Contato rápido", text: "Falar no WhatsApp" },

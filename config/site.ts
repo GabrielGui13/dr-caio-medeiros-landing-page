@@ -80,6 +80,12 @@ export const site = {
     { label: "Feriados ou madrugada (0h às 5h)", price: formatPrice(pricing.home.feriadoOuMadrugada) },
   ],
   year: 2026,
+  /** Crédito do rodapé: quem desenvolveu o site (link para o WhatsApp dele) */
+  credits: {
+    name: "Gabriel Viana",
+    whatsappNumber: "5584999110101",
+    message: "Olá, Gabriel! Vi o site do Dr. Caio Medeiros e queria conversar sobre um site.",
+  },
   privacyHref: routes.privacy,
   bookingHref: routes.booking,
   servicesHref: routes.services,

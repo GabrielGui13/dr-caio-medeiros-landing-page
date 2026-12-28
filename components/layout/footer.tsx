@@ -144,14 +144,28 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           <p>
             © {site.year} {site.name} · {site.role} · <CrmLink />
           </p>
-          {features.privacyPolicy && (
-            <Link
-              href={site.privacyHref}
-              className="inline-flex min-h-14 items-center rounded underline"
-            >
-              {c.privacy}
-            </Link>
-          )}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:gap-8">
+            {features.privacyPolicy && (
+              <Link
+                href={site.privacyHref}
+                className="inline-flex min-h-14 items-center rounded underline"
+              >
+                {c.privacy}
+              </Link>
+            )}
+            <p className="inline-flex min-h-14 flex-wrap items-center gap-x-1">
+              {c.credit}{" "}
+              <a
+                href={`https://wa.me/${site.credits.whatsappNumber}?text=${encodeURIComponent(site.credits.message)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center rounded underline"
+              >
+                {site.credits.name}
+                <span className="sr-only">{c.newTab}</span>
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
