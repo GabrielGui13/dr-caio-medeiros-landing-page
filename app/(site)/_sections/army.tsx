@@ -2,8 +2,10 @@ import Link from "next/link";
 
 import { Icon } from "@/components/ui/icon";
 import { ImageSlot } from "@/components/ui/image-slot";
+import { PhotoZoom } from "@/components/ui/photo-zoom";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
+import { images } from "@/content/images";
 import { homeContent } from "@/content/home";
 
 const c = homeContent.army;
@@ -29,7 +31,9 @@ export function Army() {
           </ul>
           <div className="grid w-full max-w-[520px] grid-cols-2 gap-3 lg:gap-4">
             {c.gallery.map((id) => (
-              <ImageSlot key={id} id={id} className="w-full" />
+              <PhotoZoom key={id} src={images[id].src ?? ""} alt={images[id].alt} className="w-full">
+                <ImageSlot id={id} className="w-full transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none" />
+              </PhotoZoom>
             ))}
           </div>
           <Button asChild variant="light" className="w-full sm:w-auto">

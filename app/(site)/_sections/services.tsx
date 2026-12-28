@@ -36,13 +36,17 @@ export function Services() {
               {item.title}
             </h3>
             <p className="max-w-[32rem] text-body-md text-on-surface lg:text-body-lg">{item.text}</p>
-            <p className="text-headline-md-mobile text-primary lg:text-headline-md">{item.price}</p>
-            <Button asChild className="mt-auto w-full whitespace-normal text-center sm:w-auto">
-              <Link href={bookingWithType(item.type)}>
-                <Icon name="calendar" />
-                {item.cta}
-              </Link>
-            </Button>
+            {/* Valor e botão presos ao pé do bloco: ficam na mesma altura nos dois lado a lado */}
+            <div className="mt-auto flex w-full flex-col items-start gap-1 pt-2">
+              <p className="text-headline-md-mobile text-primary lg:text-headline-md">{item.price}</p>
+              <p className="text-body-sm text-on-surface-variant">{item.rates}</p>
+              <Button asChild className="mt-4 w-full whitespace-normal text-center sm:w-auto">
+                <Link href={bookingWithType(item.type)}>
+                  <Icon name="calendar" />
+                  {item.cta}
+                </Link>
+              </Button>
+            </div>
           </li>
         ))}
       </ul>
