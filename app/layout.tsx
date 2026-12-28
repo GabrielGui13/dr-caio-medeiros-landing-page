@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
 import { Public_Sans } from "next/font/google";
+
+import { site } from "@/config/site";
+import { seoContent } from "@/content/seo";
 import "./globals.css";
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Dr. Caio Medeiros — Médico",
-  description:
-    "Clínica geral com o Dr. Caio Medeiros: consultas por vídeo ou na sua casa, com atendimento humanizado.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: seoContent.titleDefault,
+    template: seoContent.titleTemplate,
+  },
+  description: seoContent.description,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: seoContent.siteName,
+    title: seoContent.titleDefault,
+    description: seoContent.description,
+    url: "/",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

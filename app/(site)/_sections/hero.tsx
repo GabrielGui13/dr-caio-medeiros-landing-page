@@ -1,11 +1,12 @@
 import Link from "next/link";
 
-import { IconCalendar } from "@/components/icons";
-import { ImagePlaceholder } from "@/components/image-placeholder";
+import { Icon } from "@/components/ui/icon";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { homeContent } from "@/lib/content/home";
-import { site } from "@/lib/site";
+import { ResponsiveText } from "@/components/ui/responsive-text";
+import { homeContent } from "@/content/home";
+import { site } from "@/config/site";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const c = homeContent.hero;
 
@@ -17,30 +18,29 @@ export function Hero() {
         <h1 className="text-display-mobile text-primary xl:text-display">
           {c.title}
         </h1>
-        <p className="text-body-md text-on-surface-variant lg:text-body-lg">{c.subtitle}</p>
+        <p className="text-body-md text-on-surface-variant lg:text-body-lg">
+          <ResponsiveText {...c.subtitle} />
+        </p>
         <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
           <Button asChild>
             <Link href={site.bookingHref}>
-              <IconCalendar aria-hidden="true" />
+              <Icon name="calendar" />
               {c.book}
             </Link>
           </Button>
           <Button asChild variant="whatsapp">
-            <a href={site.whatsappHref}>
-              <WhatsAppIcon aria-hidden="true" />
+            <a href={whatsappLink()}>
+              <Icon name="whatsapp" />
               {c.whatsapp}
             </a>
           </Button>
         </div>
       </div>
       <div className="relative">
-        <ImagePlaceholder
-          description={c.photo}
-          className="h-[260px] w-full rounded md:h-[360px] lg:h-[600px]"
-        />
-        <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 bg-primary px-5 py-3.5">
-          <p className="text-label-lg text-on-primary">{c.crm}</p>
-          <p className="text-body-sm text-primary-fixed">{c.crmNote}</p>
+        <ImageSlot id="inicio-retrato" className="w-full md:aspect-[2/1]" />
+        <div className="absolute bottom-0 left-0 flex flex-col gap-0.5 bg-primary px-4 py-3 md:px-5 md:py-3.5">
+          <p className="text-label-md text-on-primary md:text-label-lg">{c.crm}</p>
+          <p className="hidden text-body-sm text-primary-fixed md:block">{c.crmNote}</p>
         </div>
       </div>
     </section>

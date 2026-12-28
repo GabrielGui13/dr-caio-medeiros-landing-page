@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-import { IconUser } from "@/components/icons";
-import { ImagePlaceholder } from "@/components/image-placeholder";
+import { Icon } from "@/components/ui/icon";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { Button } from "@/components/ui/button";
-import { homeContent } from "@/lib/content/home";
-import { site } from "@/lib/site";
+import { homeContent } from "@/content/home";
+import { site } from "@/config/site";
 
 const c = homeContent.about;
 
@@ -22,9 +22,9 @@ export function About() {
         >
           {c.title}
         </h2>
-        <ImagePlaceholder
-          description={c.photo}
-          className="h-[260px] w-full rounded md:h-[360px] lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-[520px]"
+        <ImageSlot
+          id={c.image}
+          className="w-full md:aspect-[2/1] lg:col-start-1 lg:row-span-3 lg:row-start-1"
         />
         <p className="text-body-md text-on-surface-variant lg:text-body-lg lg:col-start-2 lg:row-start-2">
           {c.text}
@@ -35,7 +35,7 @@ export function About() {
           className="w-full border-2 sm:w-fit lg:col-start-2 lg:row-start-3 lg:self-start"
         >
           <Link href={site.aboutHref}>
-            <IconUser aria-hidden="true" />
+            <Icon name="user" />
             {c.cta}
           </Link>
         </Button>
