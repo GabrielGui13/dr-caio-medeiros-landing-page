@@ -1,101 +1,105 @@
 import { site } from "@/config/site";
 
-/* Textos da página inicial (Figma "Desktop / 01 Início"); valores de contato vêm de `site` */
+/* Resolvido no build: com a flag desligada o minificador apaga o texto do consultório */
+const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
+
+/*
+ * Textos da página inicial (Figma "Desktop / 01 Início — Proposta v2", página "✨ Proposta v2 — Início").
+ * Valores de contato e preços vêm de `site`; textos provisórios até a revisão do Dr. Caio.
+ */
 export const homeContent = {
   hero: {
-    support: "Tenente médico do Exército · Clínica geral",
-    title: "Cuidado médico atencioso, no tempo que você precisa.",
-    /* Textos com versão curta para o celular (Figma mobile) */
-    subtitle: {
-      desktop:
-        "Consulta sem pressa, com explicações claras e a família por perto — por vídeo ou na sua casa.",
-      mobile: "Consulta sem pressa, com a família por perto — por vídeo ou na sua casa.",
-    },
+    title: "Clínico geral na sua casa.",
+    subtitle: "Tenente médico do Exército. Consulta sem pressa, em casa ou por vídeo, para toda a família.",
     book: "Agendar consulta",
     whatsapp: "Falar no WhatsApp",
     crm: site.crm,
-    crmNote: "Registro profissional ativo",
+    specialty: "Clínica geral · todas as idades",
+    tag: { name: site.name, role: "Tenente médico do Exército" },
   },
-  credentials: [
-    {
-      icon: "award",
-      title: "Tenente do Exército",
-      text: "Médico militar, com disciplina e protocolo.",
+  /** Faixa com as duas ferramentas: área atendida e próximos horários */
+  finder: {
+    label: "Encontre um horário",
+    coverage: {
+      title: "Atende no seu bairro?",
+      text: "Digite o CEP ou o bairro e saiba na hora se o Dr. Caio vai até você.",
+      field: "CEP ou bairro",
+      placeholder: "Ex.: 59000-000 ou Centro",
+      submit: "Verificar",
+      checking: "Verificando…",
+      covered: (area: string) => `Sim, o Dr. Caio atende na sua região (${area}).`,
+      coveredCta: "Agendar visita em casa",
+      outside: "Ainda não atendemos em casa nesse endereço.",
+      outsideHint: "A consulta por vídeo funciona de qualquer lugar.",
+      outsideCta: "Agendar por vídeo",
     },
-    {
-      icon: "stethoscope",
-      title: "Clínica geral",
-      text: "Atendimento para todas as idades.",
+    slots: {
+      title: "Próximos horários livres",
+      text: "Toque num horário para agendar. Leva cerca de 2 minutos.",
+      loading: "Buscando horários na agenda…",
+      empty: "Sem horários livres nos próximos dias. Veja outras datas na agenda.",
+      error: "Não foi possível ver a agenda agora. Veja os horários na página de agendamento.",
+      all: "Ver todos os horários",
+      today: "Hoje",
+      tomorrow: "Amanhã",
+      type: { home: "Em casa", video: "Por vídeo", clinic: clinicEnabled ? "No consultório" : "" },
     },
-    {
-      icon: "heart",
-      title: "Estágio em Geriatria",
-      text: "Atenção à saúde da pessoa idosa.",
-    },
-  ],
+  },
   services: {
-    title: "Escolha como prefere ser atendido",
-    text: {
-      desktop: "Os dois formatos têm a mesma consulta, sem pressa. Muda só onde ela acontece.",
-      mobile: "A mesma consulta, sem pressa. Muda só onde ela acontece.",
-    },
+    title: "Como prefere ser atendido?",
     all: "Ver todos os serviços",
-    badge: "Ideal para idosos",
     items: [
       {
         id: "em-casa",
+        type: "home",
         icon: "home",
         title: "Na sua casa",
-        text: {
-          desktop:
-            "O médico vai até você. Ideal para idosos e para quem tem dificuldade de locomoção.",
-          mobile: "O médico vai até você. Ideal para quem tem dificuldade de locomoção.",
-        },
+        text: "O Dr. Caio vai até você, com a maleta e tempo para conversar. Para quem tem dificuldade de sair de casa ou prefere o conforto do lar.",
         price: `${site.services.home.price} por consulta`,
-        cta: "Ver atendimento em casa",
-        href: site.services.home.href,
-        image: "inicio-em-casa",
+        cta: "Agendar visita em casa",
       },
       {
         id: "video",
+        type: "video",
         icon: "video",
         title: "Por vídeo",
-        text: {
-          desktop:
-            "Consulta pelo celular ou computador. Filhos em outra cidade podem participar da mesma chamada.",
-          mobile: "Pelo celular. Filhos em outra cidade podem participar.",
-        },
+        text: "Pelo celular ou computador. Filhos e cuidadores em outra cidade podem entrar na mesma chamada.",
         price: `${site.services.video.price} por consulta`,
-        cta: "Ver consulta por vídeo",
-        href: site.services.video.href,
-        image: "inicio-video",
+        cta: "Agendar consulta por vídeo",
       },
     ],
   },
+  army: {
+    title: "Tenente médico do Exército.",
+    text: "Formado em Medicina e oficial médico do Exército Brasileiro. Da rotina do quartel às atividades de campo, aprendeu a agir com calma, método e respeito, e é assim que atende você.",
+    facts: [
+      { icon: "award", text: "Disciplina e protocolo em cada consulta" },
+      { icon: "activity", text: "Experiência em urgência e emergência" },
+      { icon: "heart", text: "Estágio de aprofundamento em Geriatria" },
+    ],
+    image: "inicio-exercito",
+    gallery: ["inicio-ambulancia", "inicio-campo"],
+    cta: "Conhecer a trajetória",
+  },
   steps: {
-    title: "Agendar leva cerca de 2 minutos",
+    title: "Agendar leva cerca de 2 minutos.",
+    text: "Também dá para agendar para o seu pai ou a sua mãe.",
     items: [
-      { title: "Escolha o tipo", text: "Em casa ou por vídeo — com o preço à vista." },
-      {
-        title: "Escolha dia e horário",
-        text: "Os horários livres aparecem em botões grandes.",
-      },
-      { title: "Receba a confirmação", text: "Pelo WhatsApp e por e-mail." },
+      { title: "Escolha em casa ou por vídeo", text: "O preço aparece antes, sem surpresa." },
+      { title: "Toque no dia e no horário", text: "Só aparecem horários realmente livres." },
+      { title: "Receba a confirmação", text: "Pelo WhatsApp, no número que você informar." },
     ],
     cta: "Começar agendamento",
   },
   about: {
-    title: "Clínica médica com rigor e atenção a cada pessoa.",
-    text: "Tenente médico do Exército, o Dr. Caio atende como clínico geral: escuta com calma, explica com clareza e acompanha a saúde de toda a família, em casa ou por vídeo.",
+    title: "Uma consulta para toda a família.",
+    text: "Clínico geral, o Dr. Caio atende adultos e idosos: escuta com calma, explica com clareza e acompanha a saúde de cada um, em casa ou por vídeo.",
     cta: "Conhecer o Dr. Caio",
     image: "inicio-conheca",
   },
   contact: {
     title: "Prefere conversar antes de agendar?",
-    text: {
-      desktop: `Tire suas dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
-      mobile: `Tire dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
-    },
+    text: `Tire suas dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
     whatsapp: "Falar no WhatsApp",
     call: "Ligar agora",
   },

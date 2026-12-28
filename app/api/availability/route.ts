@@ -22,8 +22,8 @@ export async function GET(request: NextRequest) {
     if (next !== null) {
       const n = z.coerce.number().int().min(1).max(6).safeParse(next);
       if (!n.success) return Response.json({ error: "Parâmetros inválidos." }, { status: 400 });
-      const slots = await availability.getNextSlots(bookingTypes, n.data);
-      return Response.json({ slots }, { headers: { "Cache-Control": "no-store" } });
+      const [today, slots] = await Promise.all([availability.getToday(), availability.getNextSlots(bookingTypes, n.data)]);
+      return Response.json({ today, slots }, { headers: { "Cache-Control": "no-store" } });
     }
     const date = params.get("date");
     if (date !== null) {

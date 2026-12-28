@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 
 import { seoContent } from "@/content/seo";
 import { About } from "./_sections/about";
+import { Army } from "./_sections/army";
 import { ContactBand } from "./_sections/contact-band";
-import { Credentials } from "./_sections/credentials";
+import { Finder } from "./_sections/finder";
 import { Hero } from "./_sections/hero";
 import { Services } from "./_sections/services";
 import { Steps } from "./_sections/steps";
@@ -23,8 +24,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Credentials />
+      <Finder />
       <Services />
+      <Army />
       <Steps />
       <About />
       <ContactBand />
