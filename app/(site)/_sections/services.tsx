@@ -36,6 +36,10 @@ export function Services() {
               {item.title}
             </h3>
             <p className="max-w-[32rem] text-body-md text-on-surface lg:text-body-lg">{item.text}</p>
+            <p className="flex items-start gap-2 text-label-lg text-on-surface">
+              <Icon name="map-pin" aria-hidden className="mt-px shrink-0 text-secondary" />
+              {item.area}
+            </p>
             {/* Valor e botão presos ao pé do bloco: ficam na mesma altura nos dois lado a lado */}
             <div className="mt-auto flex w-full flex-col items-start gap-1 pt-2">
               <p className="text-headline-md-mobile text-primary lg:text-headline-md">{item.price}</p>
