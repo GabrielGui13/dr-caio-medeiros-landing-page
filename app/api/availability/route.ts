@@ -22,7 +22,12 @@ export async function GET(request: NextRequest) {
     if (next !== null) {
       const n = z.coerce.number().int().min(1).max(6).safeParse(next);
       if (!n.success) return Response.json({ error: "Parâmetros inválidos." }, { status: 400 });
-      const [today, slots] = await Promise.all([availability.getToday(), availability.getNextSlots(bookingTypes, n.data)]);
+      // &type=home: só daquele tipo (alternativas na etapa 3); sem tipo: todos os oferecidos (Início)
+      const only = bookingTypes.find((t) => t === params.get("type"));
+      const [today, slots] = await Promise.all([
+        availability.getToday(),
+        availability.getNextSlots(only ? [only] : bookingTypes, n.data),
+      ]);
       return Response.json({ today, slots }, { headers: { "Cache-Control": "no-store" } });
     }
     const date = params.get("date");
@@ -30,14 +35,14 @@ export async function GET(request: NextRequest) {
       const d = dateSchema.safeParse(date);
       const t = typeSchema.safeParse(params.get("type") ?? "home");
       if (!d.success || !t.success) return Response.json({ error: "Parâmetros inválidos." }, { status: 400 });
-      return Response.json(await availability.getSlots(d.data, t.data));
+      return Response.json(await availability.getSlots(d.data, t.data), { headers: { "Cache-Control": "no-store" } });
     }
     const month = monthSchema.safeParse(params.get("month"));
     if (!month.success) return Response.json({ error: "Parâmetros inválidos." }, { status: 400 });
     const type = typeSchema.safeParse(params.get("type") ?? "home");
     if (!type.success) return Response.json({ error: "Parâmetros inválidos." }, { status: 400 });
     const target = month.data === "current" ? (await availability.getToday()).slice(0, 7) : month.data;
-    return Response.json(await availability.getAvailableDays(target, type.data));
+    return Response.json(await availability.getAvailableDays(target, type.data), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("GET /api/availability", error);
     return Response.json({ error: "Agenda indisponível no momento." }, { status: 502 });

@@ -109,6 +109,12 @@ export type FieldErrors = Partial<Record<keyof DetailsInput, string>>;
 
 export type CreateBookingResponse =
   | { ok: true; result: BookingResult }
-  | { ok: false; error: string; fieldErrors?: FieldErrors };
+  | {
+      ok: false;
+      error: string;
+      fieldErrors?: FieldErrors;
+      /** Horário ocupado: próximos livres do mesmo tipo, para trocar sem sair da etapa */
+      alternatives?: NextSlot[];
+    };
 
 export type BookingStep = 1 | 2 | 3 | 4;

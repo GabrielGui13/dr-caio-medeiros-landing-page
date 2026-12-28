@@ -18,10 +18,10 @@ export const bookingSchema = z
   })
   .superRefine((data, ctx) => {
     if (data.type === "home" && !coverageSchema.safeParse(data.cep).success) {
-      ctx.addIssue({ code: "custom", path: ["cep"], message: "Confira o CEP ou o bairro." });
+      ctx.addIssue({ code: "custom", path: ["cep"], message: "Confira o CEP." });
     }
     // Os dados da etapa 3 seguem o mesmo schema do formulário (endereço só em casa)
-    const details = createDetailsSchema(data.type === "home").safeParse(data.details);
+    const details = createDetailsSchema(data.type === "home", data.type === "video").safeParse(data.details);
     if (!details.success) {
       for (const issue of details.error.issues) {
         ctx.addIssue({ code: "custom", path: ["details", ...issue.path], message: issue.message });
