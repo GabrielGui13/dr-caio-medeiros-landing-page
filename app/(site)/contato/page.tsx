@@ -63,7 +63,7 @@ export default function ContatoPage() {
             text={<ResponsiveText {...c.channels.whatsapp.text} />}
             action={
               <Button asChild variant="whatsapp">
-                <a href={whatsappLink()}>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" />
                   {c.channels.whatsapp.action}
                 </a>

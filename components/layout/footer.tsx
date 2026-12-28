@@ -64,7 +64,7 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           <Col title={c.contact}>
             <ul className="flex flex-col">
               <li>
-                <a href={whatsappLink()} className={linkCls}>
+                <a href={whatsappLink()} className={linkCls} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" className="size-5 shrink-0" />
                   {c.whatsapp} {site.whatsapp}
                 </a>

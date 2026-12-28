@@ -133,7 +133,7 @@ export default function ServicesPage() {
             <a
               href={whatsappLink()}
               className="font-semibold text-primary underline underline-offset-4"
-            >
+             target="_blank" rel="noopener noreferrer">
               {c.faq.whatsappLink}
             </a>
           </>

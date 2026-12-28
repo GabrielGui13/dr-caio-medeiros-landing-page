@@ -29,7 +29,7 @@ export function MobileActionBar({ static: isStatic }: { /** Sem position fixed (
           </Link>
         </Button>
         <Button asChild variant="whatsapp">
-          <a href={whatsappLink()}>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" />
             {c.whatsapp}
           </a>

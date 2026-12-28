@@ -27,7 +27,7 @@ export const layoutContent = {
     instagram: "Instagram",
   },
   actionBar: { label: "Ações rápidas", book: "Agendar", whatsapp: "WhatsApp" },
-  fab: { label: "Contato rápido", text: "WhatsApp" },
+  fab: { label: "Contato rápido", text: "Falar no WhatsApp" },
   notFound: {
     title: "Página não encontrada",
     text: "O endereço que você abriu não existe ou foi trocado. Volte ao início ou fale com a gente.",
