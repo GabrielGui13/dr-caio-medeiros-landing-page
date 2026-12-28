@@ -10,6 +10,6 @@ export const seoContent = {
   home: {
     title: "Início",
     description:
-      "Dr. Caio Medeiros, tenente médico do Exército e clínico geral. Consulta sem pressa para todas as idades, por vídeo ou na sua casa.",
+      "Dr. Caio Medeiros, clínico geral. Consulta sem pressa na sua casa ou por vídeo, para todas as idades, com formação em urgência e emergência.",
   },
 } as const;

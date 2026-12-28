@@ -5,40 +5,41 @@ const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
 
 /*
  * Textos da página inicial (Figma "Desktop / 01 Início — Proposta v2", página "✨ Proposta v2 — Início").
- * Valores de contato e preços vêm de `site`; textos provisórios até a revisão do Dr. Caio.
+ * Valores de contato e preços vêm de `site`. A trajetória completa (datas e lugares) fica em content/about.ts.
  */
 export const homeContent = {
   hero: {
-    title: "Clínico geral na sua casa.",
-    subtitle: "Tenente médico do Exército. Consulta sem pressa, em casa ou por vídeo, para toda a família.",
+    title: "O médico vai até você.",
+    subtitle:
+      "Consulta de clínica geral sem pressa, na sala da sua casa ou por vídeo, com tempo para ouvir, examinar e explicar.",
     book: "Agendar consulta",
     whatsapp: "Falar no WhatsApp",
     crm: site.crm,
     specialty: "Clínica geral · todas as idades",
-    tag: { name: site.name, role: "Tenente médico do Exército" },
+    tag: { name: site.name, role: "Clínico geral" },
   },
   /** Faixa com as duas ferramentas: área atendida e próximos horários */
   finder: {
     label: "Encontre um horário",
     coverage: {
       title: "Atende no seu bairro?",
-      text: "Digite o CEP ou o bairro e saiba na hora se o Dr. Caio vai até você.",
+      text: "Digite o CEP e saiba na hora se a visita em casa chega até você.",
       field: "CEP ou bairro",
       placeholder: "Ex.: 59000-000 ou Centro",
       submit: "Verificar",
       checking: "Verificando…",
       covered: (area: string) => `Sim, o Dr. Caio atende na sua região (${area}).`,
       coveredCta: "Agendar visita em casa",
-      outside: "Ainda não atendemos em casa nesse endereço.",
-      outsideHint: "A consulta por vídeo funciona de qualquer lugar.",
+      outside: "A visita em casa ainda não chega nesse endereço.",
+      outsideHint: "Por vídeo, o Dr. Caio atende você de qualquer lugar.",
       outsideCta: "Agendar por vídeo",
     },
     slots: {
       title: "Próximos horários livres",
-      text: "Toque num horário para agendar. Leva cerca de 2 minutos.",
+      text: "Direto da agenda do Dr. Caio, agora. Toque em um e o agendamento já abre preenchido.",
       loading: "Buscando horários na agenda…",
-      empty: "Sem horários livres nos próximos dias. Veja outras datas na agenda.",
-      error: "Não foi possível ver a agenda agora. Veja os horários na página de agendamento.",
+      empty: "A agenda dos próximos dias está cheia. Veja as datas seguintes.",
+      error: "Não foi possível abrir a agenda agora. Veja os horários na página de agendamento.",
       all: "Ver todos os horários",
       today: "Hoje",
       tomorrow: "Amanhã",
@@ -46,7 +47,7 @@ export const homeContent = {
     },
   },
   services: {
-    title: "Como prefere ser atendido?",
+    title: "Onde fica melhor para você?",
     all: "Ver todos os serviços",
     items: [
       {
@@ -54,7 +55,7 @@ export const homeContent = {
         type: "home",
         icon: "home",
         title: "Na sua casa",
-        text: "O Dr. Caio vai até você, com a maleta e tempo para conversar. Para quem tem dificuldade de sair de casa ou prefere o conforto do lar.",
+        text: "Sem trânsito, sem sala de espera, sem tirar ninguém da cama. O Dr. Caio chega com a maleta e examina você onde fica mais à vontade.",
         price: `${site.services.home.price} por consulta`,
         cta: "Agendar visita em casa",
       },
@@ -63,43 +64,43 @@ export const homeContent = {
         type: "video",
         icon: "video",
         title: "Por vídeo",
-        text: "Pelo celular ou computador. Filhos e cuidadores em outra cidade podem entrar na mesma chamada.",
+        text: "Para mostrar exames, ajustar remédios e tirar dúvidas. Quem mora em outra cidade entra na mesma chamada.",
         price: `${site.services.video.price} por consulta`,
         cta: "Agendar consulta por vídeo",
       },
     ],
   },
   army: {
-    title: "Tenente médico do Exército.",
-    text: "Formado em Medicina e oficial médico do Exército Brasileiro. Da rotina do quartel às atividades de campo, aprendeu a agir com calma, método e respeito, e é assim que atende você.",
+    title: "Preparado para o imprevisto.",
+    text: "Dois anos de estágio no pronto atendimento, a certificação internacional em suporte avançado de vida e o serviço como oficial médico do Exército. Uma formação feita para manter a calma quando mais importa.",
     facts: [
-      { icon: "award", text: "Disciplina e protocolo em cada consulta" },
-      { icon: "activity", text: "Experiência em urgência e emergência" },
-      { icon: "heart", text: "Estágio de aprofundamento em Geriatria" },
+      { icon: "activity", text: "Urgência e emergência no Hospital Café Filho, 2024–2025" },
+      { icon: "heart", text: "ACLS, suporte avançado de vida em cardiologia, 2025" },
+      { icon: "award", text: "Oficial médico do Exército Brasileiro desde 2026" },
     ],
     image: "inicio-exercito",
     gallery: ["inicio-ambulancia", "inicio-campo"],
     cta: "Conhecer a trajetória",
   },
   steps: {
-    title: "Agendar leva cerca de 2 minutos.",
-    text: "Também dá para agendar para o seu pai ou a sua mãe.",
+    title: "Agendar leva uns 2 minutos.",
+    text: "Dá para marcar para você, para o seu pai, a sua mãe ou quem você cuida.",
     items: [
-      { title: "Escolha em casa ou por vídeo", text: "O preço aparece antes, sem surpresa." },
-      { title: "Toque no dia e no horário", text: "Só aparecem horários realmente livres." },
-      { title: "Receba a confirmação", text: "Pelo WhatsApp, no número que você informar." },
+      { title: "Em casa ou por vídeo", text: "O valor aparece antes de qualquer outra coisa." },
+      { title: "O dia e a hora", text: "Só aparece o que está livre de verdade na agenda." },
+      { title: "Confirmação no WhatsApp", text: "No número que você informar, com o resumo da consulta." },
     ],
     cta: "Começar agendamento",
   },
   about: {
-    title: "Uma consulta para toda a família.",
-    text: "Clínico geral, o Dr. Caio atende adultos e idosos: escuta com calma, explica com clareza e acompanha a saúde de cada um, em casa ou por vídeo.",
+    title: "Médico de família, como antigamente.",
+    text: "Aquele que conhece a casa, lembra dos remédios de cada um e explica sem pressa. Clínica geral para a família inteira, com o mesmo cuidado na sua sala ou na tela do celular.",
     cta: "Conhecer o Dr. Caio",
     image: "inicio-conheca",
   },
   contact: {
-    title: "Prefere conversar antes de agendar?",
-    text: `Tire suas dúvidas pelo WhatsApp ou ligue para ${site.phone}.`,
+    title: "Ficou alguma dúvida?",
+    text: `Pergunte antes de marcar, pelo WhatsApp ou no ${site.phone}. Responder também é cuidar.`,
     whatsapp: "Falar no WhatsApp",
     call: "Ligar agora",
   },
