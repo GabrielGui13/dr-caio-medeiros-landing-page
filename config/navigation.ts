@@ -17,6 +17,32 @@ export const routes = {
 
 export type Route = (typeof routes)[keyof typeof routes];
 
+/* Consultório resolvido no build (ver next.config.ts); local para o minificador apagar o ramo desligado */
+const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
+
+/** Parâmetro que pré-seleciona o tipo na etapa 1: /agendar?tipo=em-casa */
+export const bookingTypeParam = "tipo";
+
+/** Valor do ?tipo= para cada tipo de atendimento (chaves = BookingType) */
+export const bookingTypeSlugs = {
+  home: "em-casa",
+  video: "video",
+  clinic: clinicEnabled ? "consultorio" : "",
+} as const;
+
+export type BookingTypeKey = keyof typeof bookingTypeSlugs;
+
+/** Link para o agendamento já com o tipo escolhido (a pessoa ainda pode trocar) */
+export const bookingWithType = (type: BookingTypeKey) =>
+  `${routes.booking}?${bookingTypeParam}=${bookingTypeSlugs[type]}`;
+
+/** Lê o ?tipo= da URL e devolve o tipo, ou undefined se não reconhecer */
+export function bookingTypeFromSlug(slug: string | null): BookingTypeKey | undefined {
+  if (!slug) return undefined;
+  const entry = Object.entries(bookingTypeSlugs).find(([, s]) => s && s === slug);
+  return entry?.[0] as BookingTypeKey | undefined;
+}
+
 /** Itens do menu principal (cabeçalho e menu do celular) */
 export const navLinks = [
   { href: routes.home, label: "Início" },

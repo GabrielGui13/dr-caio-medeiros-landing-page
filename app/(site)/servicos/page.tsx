@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/icon";
 import { CopyText, ResponsiveText, type ResponsiveCopy } from "@/components/ui/responsive-text";
 import { PriceTable, SectionGrid, ServiceList, ServiceRow } from "@/components/sections";
 import { features } from "@/config/features";
-import { routes } from "@/config/navigation";
+import { bookingWithType, routes } from "@/config/navigation";
 import { servicesContent as c } from "@/content/services";
 import { seoContent } from "@/content/seo";
 import { byClinic } from "@/lib/features";
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
 
 /* Formas de atendimento exibidas: o consultório só com a flag ligada */
 const forms = [
-  c.forms.home,
-  c.forms.video,
-  ...(features.clinic ? [c.forms.clinic] : []),
+  { ...c.forms.home, bookingType: "home" as const },
+  { ...c.forms.video, bookingType: "video" as const },
+  ...(features.clinic ? [{ ...c.forms.clinic, bookingType: "clinic" as const }] : []),
 ];
 
 const columns = [
@@ -95,7 +95,7 @@ export default function ServicesPage() {
               note={<CopyText>{f.note}</CopyText>}
               actions={
                 <Button asChild className="w-full sm:w-auto">
-                  <Link href={routes.booking}>
+                  <Link href={bookingWithType(f.bookingType)}>
                     <Icon name={f.icon} />
                     {f.cta}
                   </Link>

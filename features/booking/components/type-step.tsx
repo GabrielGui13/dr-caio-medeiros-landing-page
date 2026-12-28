@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { RadioCard, RadioCardGroup } from "@/components/ui/radio-card";
 import { TextField } from "@/components/ui/text-field";
+import { useRouter } from "next/navigation";
+
+import { bookingTypeFromSlug, bookingTypeParam, routes } from "@/config/navigation";
 import { bookingContent as c, bookingTypeIcons, bookingTypes } from "@/content/booking";
 import { useAddressCoverage } from "../hooks/useAddressCoverage";
 import { useBooking } from "../hooks/useBooking";
@@ -20,6 +23,20 @@ export function TypeStep() {
   const { ready, canContinue, goNext, titleRef } = useBookingStep(1);
   const cover = useAddressCoverage();
   const home = state.type === "home";
+  const router = useRouter();
+
+  // Links de Serviços chegam com ?tipo=em-casa|video: marca o tipo uma vez e limpa a URL,
+  // para o "Voltar" da etapa 2 não sobrescrever uma troca feita aqui
+  const preselected = React.useRef(false);
+  React.useEffect(() => {
+    if (!ready || preselected.current) return;
+    preselected.current = true;
+    const param = new URLSearchParams(window.location.search).get(bookingTypeParam);
+    if (param === null) return;
+    const type = bookingTypeFromSlug(param);
+    if (type && bookingTypes.includes(type)) setType(type);
+    router.replace(routes.booking, { scroll: false });
+  }, [ready, setType, router]);
 
   const submitCoverage = (e: React.FormEvent) => {
     e.preventDefault();
