@@ -11,12 +11,13 @@ export const homeContent = {
   hero: {
     title: "O médico vai até você.",
     subtitle:
-      "Consulta de clínica geral sem pressa, na sala da sua casa ou por vídeo, com tempo para ouvir, examinar e explicar.",
+      "Consulta sem pressa na sala da sua casa, em toda a Grande Natal, ou por vídeo. Com tempo para ouvir, examinar e explicar.",
     book: "Agendar consulta",
     whatsapp: "Falar no WhatsApp",
     crm: site.crm,
-    specialty: "Clínica geral · todas as idades",
-    tag: { name: site.name, role: "Clínico geral" },
+    specialty: "Médico generalista · todas as idades",
+    area: "Em casa na Grande Natal",
+    tag: { name: site.name, role: site.role },
   },
   /** Faixa com as duas ferramentas: área atendida e próximos horários */
   finder: {
@@ -25,10 +26,10 @@ export const homeContent = {
       title: "Atende no seu bairro?",
       text: "Digite o CEP e saiba na hora se a visita em casa chega até você.",
       field: "CEP ou bairro",
-      placeholder: "Ex.: 59000-000 ou Centro",
+      placeholder: "Ex.: 59064-000 ou Ponta Negra",
       submit: "Verificar",
       checking: "Verificando…",
-      covered: (area: string) => `Sim, o Dr. Caio atende na sua região (${area}).`,
+      covered: (area: string) => `Sim, o Dr. Caio atende em ${area}.`,
       coveredCta: "Agendar visita em casa",
       outside: "A visita em casa ainda não chega nesse endereço.",
       outsideHint: "Por vídeo, o Dr. Caio atende você de qualquer lugar.",
@@ -56,7 +57,8 @@ export const homeContent = {
         icon: "home",
         title: "Na sua casa",
         text: "Sem trânsito, sem sala de espera, sem tirar ninguém da cama. O Dr. Caio chega com a maleta e examina você onde fica mais à vontade.",
-        price: `${site.services.home.price} por consulta`,
+        price: site.services.home.from,
+        rates: "Noite, fim de semana e feriado: R$ 300 a R$ 400",
         cta: "Agendar visita em casa",
       },
       {
@@ -66,6 +68,7 @@ export const homeContent = {
         title: "Por vídeo",
         text: "Para mostrar exames, ajustar remédios e tirar dúvidas. Quem mora em outra cidade entra na mesma chamada.",
         price: `${site.services.video.price} por consulta`,
+        rates: "Receita e atestado com assinatura digital",
         cta: "Agendar consulta por vídeo",
       },
     ],
@@ -100,8 +103,8 @@ export const homeContent = {
   },
   contact: {
     title: "Ficou alguma dúvida?",
-    text: `Pergunte antes de marcar, pelo WhatsApp ou no ${site.phone}. Responder também é cuidar.`,
+    text: "Pergunte antes de marcar. Responder também é cuidar.",
     whatsapp: "Falar no WhatsApp",
-    call: "Ligar agora",
+    instagram: "Ver o Instagram",
   },
 } as const;

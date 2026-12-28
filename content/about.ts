@@ -38,7 +38,7 @@ export const aboutContent = {
       {
         period: "2020",
         title: "Início da graduação em Medicina",
-        place: "[Instituição]",
+        place: "Universidade Potiguar (UnP)",
         text: "O começo da formação médica.",
       },
       {
@@ -56,7 +56,7 @@ export const aboutContent = {
       {
         period: "2026",
         title: "Oficial médico do Exército Brasileiro",
-        place: "[Organização militar]",
+        place: "16º Batalhão de Infantaria Motorizado (16º BI Mtz)",
         text: "Entrou como aspirante a oficial e, em setembro, foi promovido a segundo-tenente. Rotina de disciplina, protocolo e trabalho em equipe, no quartel e em campo.",
       },
       {
@@ -81,7 +81,7 @@ export const aboutContent = {
   },
   quote: {
     text: "A medicina militar me ensinou a cuidar do corpo; a geriatria me ensinou a cuidar da alma.",
-    cite: `— ${site.name}`,
+    cite: site.name,
   },
   consultation: {
     id: "consulta",
