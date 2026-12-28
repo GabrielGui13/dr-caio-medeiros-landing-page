@@ -42,23 +42,27 @@ export function PhotoZoom({ children, src, alt, className }: PhotoZoomProps) {
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
-        className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85"
+        className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/95"
       >
-        <figure className="flex w-[min(92vw,1200px)] flex-col gap-3">
-          <div className="relative h-[min(78vh,800px)] w-full">
-            <Image src={slot.src} alt={slot.alt} fill sizes="92vw" className="object-contain" />
-          </div>
-          <figcaption className="flex items-start justify-between gap-4 text-body-md text-white">
-            <span>{slot.alt}</span>
-            <button
-              type="button"
-              onClick={() => ref.current?.close()}
-              className="inline-flex min-h-14 shrink-0 items-center gap-2 rounded bg-primary-fixed px-5 text-label-lg text-primary outline-primary-fixed"
-            >
-              <Icon name="close" />
-              Fechar
-            </button>
-          </figcaption>
+        {/* A foto no tamanho dela (sem faixas vazias), com a legenda e o Fechar logo abaixo, centralizados */}
+        <figure className="flex flex-col items-center gap-4">
+          <Image
+            src={slot.src}
+            alt={slot.alt}
+            width={1600}
+            height={1600}
+            sizes="92vw"
+            className="h-auto max-h-[70vh] w-auto max-w-[92vw] rounded object-contain"
+          />
+          <figcaption className="max-w-[min(92vw,640px)] text-center text-body-md text-white">{slot.alt}</figcaption>
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            className="inline-flex min-h-14 items-center gap-2 rounded bg-primary-fixed px-6 text-label-lg text-primary outline-primary-fixed"
+          >
+            <Icon name="close" />
+            Fechar
+          </button>
         </figure>
       </dialog>
     </>
