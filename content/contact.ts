@@ -4,14 +4,14 @@ import { byClinic } from "@/lib/features";
 /*
  * Textos da página Contato (Figma "Desktop / 08 Contato").
  * Tudo que cita consultório tem as duas versões e só aparece com features.clinic ligado.
- * Telefones e e-mail vêm de config/site.ts. "[faixa de horário]" é placeholder.
+ * WhatsApp, e-mail e Instagram vêm de config/site.ts (não há telefone para ligação).
  */
 export const contactContent = {
   seo: {
     title: "Contato",
     description: byClinic(
-      "Fale com o Dr. Caio Medeiros por WhatsApp, telefone ou e-mail. Veja horários de atendimento e como chegar ao consultório.",
-      "Fale com o Dr. Caio Medeiros por WhatsApp, telefone ou e-mail e veja os horários de atendimento.",
+      "Fale com o Dr. Caio Medeiros por WhatsApp, e-mail ou Instagram. Veja horários de atendimento e como chegar ao consultório.",
+      "Fale com o Dr. Caio Medeiros por WhatsApp, e-mail ou Instagram e veja os horários de atendimento.",
     ),
   },
   intro: {
@@ -33,14 +33,14 @@ export const contactContent = {
       },
       action: "Abrir conversa",
     },
-    phone: {
-      label: "Telefone",
-      value: site.phone,
+    instagram: {
+      label: "Instagram",
+      value: site.instagram.handle,
       text: {
-        desktop: "Ligue em horário de atendimento.",
-        mobile: "Em horário de atendimento.",
+        desktop: "Dicas de saúde e novidades do atendimento.",
+        mobile: "Dicas de saúde.",
       },
-      action: "Ligar agora",
+      action: "Abrir Instagram",
     },
     email: {
       label: "E-mail",
@@ -68,20 +68,23 @@ export const contactContent = {
       {
         label: { desktop: "Atendimento em casa", mobile: "Em casa" },
         hours: {
-          desktop: "Segunda a sexta, [faixa de horário] — combinado no agendamento",
-          mobile: "Seg. a sex., [faixa] — combinado",
+          desktop: "Segunda a sexta, em horário comercial, pelo site",
+          mobile: "Seg. a sex., horário comercial",
         },
       },
       {
         label: { desktop: "Consulta por vídeo", mobile: "Por vídeo" },
         hours: {
-          desktop: "Segunda a sexta, [faixa de horário]",
-          mobile: "Seg. a sex., [faixa]",
+          desktop: "Segunda a sexta, em horário comercial",
+          mobile: "Seg. a sex., horário comercial",
         },
       },
       {
-        label: { desktop: "Domingos e feriados", mobile: "Domingos e feriados" },
-        hours: { desktop: "Fechado", mobile: "Fechado" },
+        label: { desktop: "Noites, fins de semana e feriados", mobile: "Noites e feriados" },
+        hours: {
+          desktop: "Visita em casa combinada pelo WhatsApp (valores em Serviços)",
+          mobile: "Em casa, pelo WhatsApp",
+        },
       },
     ],
   },

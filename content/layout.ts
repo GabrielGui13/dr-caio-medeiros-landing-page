@@ -24,7 +24,7 @@ export const layoutContent = {
     newTab: " (abre em nova aba)",
     privacy: "Política de privacidade",
     whatsapp: "WhatsApp",
-    phone: "Telefone",
+    instagram: "Instagram",
   },
   actionBar: { label: "Ações rápidas", book: "Agendar", whatsapp: "WhatsApp" },
   fab: { label: "Contato rápido", text: "WhatsApp" },
@@ -42,7 +42,7 @@ export const layoutContent = {
     whatsapp: "Falar no WhatsApp",
   },
   footerDescription: clinicEnabled
-    ? "Clínica geral com atendimento humanizado — no consultório, por vídeo ou na sua casa."
+    ? "Médico generalista. Consulta sem pressa no consultório, na sua casa ou por vídeo."
     : site.description,
   homeHref: routes.home,
 } as const;

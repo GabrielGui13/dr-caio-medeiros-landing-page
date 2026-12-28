@@ -18,9 +18,10 @@ export function ContactBand() {
         </a>
       </Button>
       <Button asChild variant="secondary">
-        <a href={site.phoneHref}>
-          <Icon name="phone" />
-          {c.call}
+        <a href={site.instagram.href} target="_blank" rel="noopener noreferrer">
+          <Icon name="instagram" />
+          {c.instagram}
+          <span className="sr-only"> (abre em nova aba)</span>
         </a>
       </Button>
     </CallToAction>

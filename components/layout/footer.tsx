@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CrmLink } from "@/components/ui/crm-link";
 import { Icon } from "@/components/ui/icon";
 import { features } from "@/config/features";
 import { site } from "@/config/site";
@@ -55,7 +56,7 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           <div className="flex flex-col gap-3">
             <p className="text-headline-md text-on-primary">{site.name}</p>
             <p className="text-body-sm">
-              {site.role} · {site.crm}
+              {site.role} · <CrmLink />
             </p>
             <p className="max-w-64">{layoutContent.footerDescription}</p>
           </div>
@@ -69,9 +70,10 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href={site.phoneHref} className={linkCls}>
-                  <Icon name="phone" className="shrink-0" />
-                  {c.phone} {site.phone}
+                <a href={site.instagram.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  <Icon name="instagram" className="shrink-0" />
+                  {c.instagram} {site.instagram.handle}
+                  <span className="sr-only">{c.newTab}</span>
                 </a>
               </li>
               <li>
@@ -140,7 +142,7 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
 
         <div className="flex flex-col gap-2 text-body-sm lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {site.year} {site.name} · {site.role} · {site.crm}
+            © {site.year} {site.name} · {site.role} · <CrmLink />
           </p>
           {features.privacyPolicy && (
             <Link
