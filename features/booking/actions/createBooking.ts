@@ -4,6 +4,7 @@ import { serviceAreas } from "@/config/service-area";
 import { bookingSchema } from "../schemas/booking";
 import { getServices } from "../services";
 import { checkCoverage } from "../services/coverage";
+import { minutesApart } from "../services/slots";
 import type { BookingInput, CreateBookingResponse, FieldErrors } from "../types";
 
 /* Valida com o mesmo zod do formulário e cria o pedido/consulta. Nunca confia no navegador. */
@@ -37,7 +38,11 @@ export async function createBookingAction(input: BookingInput): Promise<CreateBo
     if (!slots.some((s) => s.time === parsed.data.time && s.available)) {
       // Primeiro os livres do mesmo dia; completa com os próximos da agenda
       const { type, date } = parsed.data;
-      const sameDay = slots.filter((s) => s.available).map((s) => ({ type, date, time: s.time }));
+      // Mesmo dia, do mais perto para o mais longe do horário escolhido
+      const sameDay = slots
+        .filter((s) => s.available)
+        .sort((a, b) => minutesApart(a.time, parsed.data.time) - minutesApart(b.time, parsed.data.time))
+        .map((s) => ({ type, date, time: s.time }));
       const next = sameDay.length >= 4 ? [] : await availability.getNextSlots([type], 6).catch(() => []);
       const alternatives = [...sameDay, ...next.filter((n) => n.date !== date)].slice(0, 4);
       return {

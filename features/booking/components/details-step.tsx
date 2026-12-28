@@ -25,6 +25,7 @@ import { useBookingForm } from "../hooks/useBookingForm";
 import { useBookingStep } from "../hooks/useBookingStep";
 import { detailsDefaults, type DetailsFormValues } from "../schemas/details";
 import { bookingPrice } from "../pricing";
+import { minutesApart } from "../services/slots";
 import type { BookingInput, BookingType, NextSlot } from "../types";
 import { BookingFrame, StepActions, StepProgress } from "./booking-frame";
 import { ChoiceOption } from "./choice-option";
@@ -151,6 +152,7 @@ function DetailsForm({
       // Mesmo dia primeiro, depois os próximos da agenda
       const sameDay: NextSlot[] = (day.slots as { time: string; available: boolean }[])
         .filter((s) => s.available)
+        .sort((a, b) => minutesApart(a.time, time) - minutesApart(b.time, time))
         .map((s) => ({ type, date, time: s.time }));
       const next = await fetch(`/api/availability?next=6&type=${type}`, opts).then((r) => r.json());
       const later = ((next.slots as NextSlot[] | undefined) ?? []).filter((s) => s.date !== date);
