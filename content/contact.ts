@@ -26,7 +26,8 @@ export const contactContent = {
     title: "Fale com a gente",
     whatsapp: {
       label: "WhatsApp",
-      value: site.whatsapp,
+      // Hífen que não quebra: o número fica inteiro na mesma linha
+      value: site.whatsapp.replace("-", "\u2011"),
       text: {
         desktop: "A forma mais rápida. Mande mensagem ou áudio.",
         mobile: "A forma mais rápida.",
