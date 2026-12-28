@@ -60,7 +60,10 @@ export function useAvailability({
   const [retryDays, setRetryDays] = React.useState(0);
   const [retrySlots, setRetrySlots] = React.useState(0);
 
-  const days = useResource<MonthAvailability>(month ? `/api/availability?month=${month}` : null, retryDays);
+  const days = useResource<MonthAvailability>(
+    month ? `/api/availability?month=${month}${type ? `&type=${type}` : ""}` : null,
+    retryDays,
+  );
   const slots = useResource<SlotsResult>(
     date && type ? `/api/availability?date=${date}&type=${type}` : null,
     retrySlots,
