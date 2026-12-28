@@ -7,7 +7,7 @@ export const site = {
   role: "Médico",
   crm: "CRM/UF 00000",
   description:
-    "Clínica geral com atendimento humanizado — no consultório, por vídeo ou na sua casa.",
+    "Clínica geral com atendimento humanizado — por vídeo ou na sua casa.",
   phone: "(00) 0000-0000",
   whatsapp: "(00) 00000-0000",
   phoneHref: "tel:+550000000000",
@@ -20,14 +20,23 @@ export const site = {
   },
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Rua+Exemplo+123+Centro",
-  hours: [
+  /** Endereço e horário do consultório no rodapé. Desligado: o foco é clínica geral. */
+  showClinicAddress: false,
+  clinicHours: [
     { kind: "clock", text: "Consultório: seg. a sex., 8h às 18h" },
     { kind: "clock", text: "Sábado: 8h às 12h" },
-    { kind: "home", text: "Domicílio e vídeo: horário combinado" },
   ],
+  hours: [{ kind: "home", text: "Domicílio e vídeo: horário combinado" }],
+  /** Formas de atendimento exibidas no site (preços provisórios) */
+  services: {
+    home: { price: "R$ 000", href: "/servicos#em-casa" },
+    video: { price: "R$ 000", href: "/servicos#video" },
+  },
   year: 2026,
   privacyHref: "/privacidade",
   bookingHref: "/agendar",
+  servicesHref: "/servicos",
+  aboutHref: "/sobre",
 } as const;
 
 export const navLinks = [
