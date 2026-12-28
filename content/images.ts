@@ -40,6 +40,10 @@ export type ImageSlotData = {
 const sizesFull = (desktopPx: number) =>
   `(min-width: 1024px) ${desktopPx}px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 48px)`;
 
+/* Galeria do Sobre: 2 colunas a partir de sm, metade da coluna de 792px no desktop */
+const sizesGallery =
+  "(min-width: 1024px) 384px, (min-width: 640px) calc(50vw - 48px), calc(100vw - 48px)";
+
 const slots = [
   {
     id: "inicio-retrato",
@@ -96,6 +100,46 @@ const slots = [
     sizes: sizesFull(460),
     priority: false,
     description: "Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar",
+  },
+  {
+    id: "sobre-formatura",
+    page: "sobre",
+    src: "/images/sobre/sobre-formatura.jpg",
+    alt: "Dr. Caio na formatura em Medicina, de beca, segurando o canudo",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio na formatura em Medicina, de beca, segurando o canudo",
+  },
+  {
+    id: "sobre-cerimonia",
+    page: "sobre",
+    src: "/images/sobre/sobre-cerimonia.jpg",
+    alt: "Dr. Caio de farda e quepe, em formação numa cerimônia do Exército",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio de farda e quepe, em formação numa cerimônia do Exército",
+  },
+  {
+    id: "sobre-ambulancia",
+    page: "sobre",
+    src: "/images/sobre/sobre-ambulancia.jpg",
+    alt: "Dr. Caio de farda camuflada e boina, com a equipe, na porta de uma ambulância do Exército",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio de farda camuflada e boina, com a equipe, na porta de uma ambulância do Exército",
+  },
+  {
+    id: "sobre-campo",
+    page: "sobre",
+    src: "/images/sobre/sobre-campo.jpg",
+    alt: "Dr. Caio com a equipe de saúde em atividade de campo, à noite, com braçadeiras da Cruz Vermelha",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio com a equipe de saúde em atividade de campo, à noite, com braçadeiras da Cruz Vermelha",
   },
   {
     id: "servicos-em-casa",

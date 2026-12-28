@@ -12,6 +12,10 @@ Enquanto a vaga não tem `src`, o site mostra o placeholder cinza com a descriç
 | `inicio-video` | inicio | `public/images/inicio/inicio-video.jpg` | 420:260 (420×260) / celular 342×200 | 840 × 520 px | Foto: consulta por vídeo em um tablet |
 | `inicio-conheca` | inicio | `public/images/inicio/inicio-conheca.jpg` | 460:520 (460×520) / celular 342×240 | 920 × 1040 px | Foto: Dr. Caio conversando com paciente e familiar |
 | `sobre-retrato` | sobre | `public/images/sobre/sobre-retrato.jpg` | 460:560 (460×560) / celular 342×300 | 920 × 1120 px | Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar |
+| `sobre-formatura` | sobre | `public/images/sobre/sobre-formatura.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Formatura em Medicina |
+| `sobre-cerimonia` | sobre | `public/images/sobre/sobre-cerimonia.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Cerimônia militar, de farda |
+| `sobre-ambulancia` | sobre | `public/images/sobre/sobre-ambulancia.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Com a equipe, na ambulância do Exército |
+| `sobre-campo` | sobre | `public/images/sobre/sobre-campo.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Equipe de saúde em atividade de campo |
 | `servicos-em-casa` | servicos | `public/images/servicos/servicos-em-casa.jpg` | 480:400 (480×400) / celular 342×220 | 960 × 800 px | Foto: Dr. Caio com maleta, chegando a uma casa |
 | `servicos-video` | servicos | `public/images/servicos/servicos-video.jpg` | 480:400 (480×400) / celular 342×220 | 960 × 800 px | Foto: paciente idosa em consulta por vídeo no tablet |
 | `servicos-consultorio` | servicos | `public/images/servicos/servicos-consultorio.jpg` | 480:400 (480×400) / celular 342×220 | 960 × 800 px | Foto: recepção do consultório (só com `features.clinic`) |

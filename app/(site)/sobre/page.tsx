@@ -72,6 +72,19 @@ export default function SobrePage() {
         <Timeline items={c.training.items} />
       </SectionGrid>
 
+      <SectionGrid id={c.gallery.id} title={c.gallery.title} intro={c.gallery.intro}>
+        <ul role="list" className="grid gap-6 sm:grid-cols-2">
+          {c.gallery.items.map((item) => (
+            <li key={item.image}>
+              <figure className="flex flex-col gap-3">
+                <ImageSlot id={item.image} className="w-full" />
+                <figcaption className="text-body-md text-on-surface-variant">{item.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </SectionGrid>
+
       <Quote cite={c.quote.cite}>{c.quote.text}</Quote>
 
       <SectionGrid

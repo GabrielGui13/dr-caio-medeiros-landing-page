@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 /* Textos da página inicial (Figma "Desktop / 01 Início"); valores de contato vêm de `site` */
 export const homeContent = {
   hero: {
-    support: "Médico militar · Clínica geral",
+    support: "Tenente médico do Exército · Clínica geral",
     title: "Cuidado médico atencioso, no tempo que você precisa.",
     /* Textos com versão curta para o celular (Figma mobile) */
     subtitle: {
@@ -19,8 +19,13 @@ export const homeContent = {
   credentials: [
     {
       icon: "award",
-      title: "Médico militar",
-      text: "Rotina hospitalar com disciplina e protocolo.",
+      title: "Tenente do Exército",
+      text: "Médico militar, com disciplina e protocolo.",
+    },
+    {
+      icon: "stethoscope",
+      title: "Clínica geral",
+      text: "Atendimento para todas as idades.",
     },
     {
       icon: "heart",
@@ -81,7 +86,7 @@ export const homeContent = {
   },
   about: {
     title: "Clínica médica com rigor e atenção a cada pessoa.",
-    text: "Médico militar, o Dr. Caio atende como clínico geral: escuta com calma, explica com clareza e acompanha a saúde da família, em casa ou por vídeo.",
+    text: "Tenente médico do Exército, o Dr. Caio atende como clínico geral: escuta com calma, explica com clareza e acompanha a saúde de toda a família, em casa ou por vídeo.",
     cta: "Conhecer o Dr. Caio",
     image: "inicio-conheca",
   },

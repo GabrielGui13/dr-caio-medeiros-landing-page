@@ -9,17 +9,17 @@ export const aboutContent = {
   seo: {
     title: "Sobre",
     description:
-      "Conheça o Dr. Caio Medeiros: médico militar e clínico geral, com estágios em Geriatria e atenção especial ao envelhecimento ativo e digno.",
+      "Conheça o Dr. Caio Medeiros: tenente médico do Exército Brasileiro e clínico geral, com estágios em Geriatria e em Urgência e Emergência.",
   },
   intro: {
     title: "Medicina que une rigor e humanidade.",
     paragraphs: [
-      "Como médico militar, aprendi que cada detalhe importa: disciplina, precisão e compromisso com a vida.",
+      "Como tenente médico do Exército, aprendi que cada detalhe importa: disciplina, precisão e compromisso com a vida.",
       {
         desktop:
-          "Nos estágios de aprofundamento em Geriatria e em Urgência e Emergência, entendi que, além do diagnóstico, o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+          "Nos estágios de aprofundamento em Geriatria e em Urgência e Emergência, entendi que, além do diagnóstico, o paciente precisa ser ouvido. Hoje atendo como clínico geral pessoas de todas as idades, com atenção especial ao envelhecimento ativo e digno.",
         mobile:
-          "Nos estágios em Geriatria e em Urgência e Emergência, entendi que o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+          "Nos estágios em Geriatria e em Urgência e Emergência, entendi que o paciente precisa ser ouvido. Hoje atendo como clínico geral pessoas de todas as idades.",
       },
     ],
     image: "sobre-retrato",
@@ -40,9 +40,9 @@ export const aboutContent = {
       },
       {
         period: "[ano]",
-        title: "Medicina militar",
+        title: "Tenente médico do Exército Brasileiro",
         place: "[Organização militar]",
-        text: "Atuação em hospitais militares, com rotina de disciplina, protocolo e trabalho em equipe.",
+        text: "Oficial médico, com rotina de disciplina, protocolo e trabalho em equipe, no quartel e em atividades de campo.",
       },
       {
         period: "[ano]",
@@ -56,6 +56,18 @@ export const aboutContent = {
         place: "[Instituição]",
         text: "Preparo para agir com calma e clareza nos momentos mais críticos.",
       },
+    ],
+  },
+  /** Fotos da trajetória (arquivos em public/images/sobre, vagas em content/images.ts) */
+  gallery: {
+    id: "trajetoria",
+    title: "Trajetória no Exército",
+    intro: "Da formatura em Medicina ao serviço como oficial médico, no quartel e em campo.",
+    items: [
+      { image: "sobre-formatura", caption: "Formatura em Medicina" },
+      { image: "sobre-cerimonia", caption: "Cerimônia militar, como tenente médico" },
+      { image: "sobre-ambulancia", caption: "Com a equipe, na ambulância do Exército" },
+      { image: "sobre-campo", caption: "Equipe de saúde em atividade de campo" },
     ],
   },
   quote: {
