@@ -10,7 +10,7 @@ export type ImagePage = "inicio" | "sobre" | "servicos" | "contato" | "agendar";
 export type ImageSlotData = {
   id: string;
   page: ImagePage;
-  /** Caminho em /public (ex.: "/images/inicio/inicio-retrato.jpg"). Vazio = placeholder */
+  /** Caminho em /public (ex.: "/images/inicio/inicio-hero.jpg"). Vazio = placeholder */
   src?: string;
   /** Texto alternativo da foto real; também é o aria-label do placeholder */
   alt: string;
@@ -48,44 +48,59 @@ const slots = [
   {
     id: "inicio-retrato",
     page: "inicio",
-    src: "/images/inicio/inicio-retrato.jpg",
-    position: "50% 0%",
-    alt: "Retrato do Dr. Caio Medeiros, de jaleco branco e estetoscópio",
-    aspectRatio: "512 / 600",
-    aspectRatioMobile: "342 / 260",
-    sizes: sizesFull(512),
+    src: "/images/inicio/inicio-hero.jpg",
+    position: "50% 15%",
+    alt: "Dr. Caio Medeiros de jaleco e braços cruzados, encostado na parede de um corredor de hospital",
+    aspectRatio: "680 / 760",
+    aspectRatioMobile: "342 / 300",
+    sizes: "(min-width: 1024px) 47vw, calc(100vw - 48px)",
     priority: true,
-    description: "Foto: retrato profissional do Dr. Caio (jaleco, fundo neutro)",
+    description: "Foto: Dr. Caio de jaleco no corredor do hospital",
   },
   {
-    id: "inicio-em-casa",
+    id: "inicio-exercito",
     page: "inicio",
-    alt: "Dr. Caio chegando para uma visita domiciliar, com a maleta",
-    aspectRatio: "420 / 260",
-    aspectRatioMobile: "342 / 200",
-    sizes: sizesFull(420),
+    src: "/images/inicio/inicio-exercito.jpg",
+    position: "35% 20%",
+    alt: "Dr. Caio de farda e quepe, em formação numa cerimônia do Exército",
+    aspectRatio: "1 / 1",
+    aspectRatioMobile: "390 / 300",
+    sizes: "(min-width: 1024px) 50vw, 100vw",
     priority: false,
-    description: "Foto: Dr. Caio chegando para visita domiciliar, com maleta",
+    description: "Foto: cerimônia militar",
   },
   {
-    id: "inicio-video",
+    id: "inicio-ambulancia",
     page: "inicio",
-    alt: "Consulta por vídeo em um tablet",
-    aspectRatio: "420 / 260",
-    aspectRatioMobile: "342 / 200",
-    sizes: sizesFull(420),
+    src: "/images/sobre/sobre-ambulancia.jpg",
+    alt: "Dr. Caio de farda camuflada, com a equipe, na porta de uma ambulância do Exército",
+    aspectRatio: "3 / 2",
+    sizes: "(min-width: 1024px) 252px, 50vw",
     priority: false,
-    description: "Foto: consulta por vídeo em um tablet",
+    description: "Foto: com a equipe na ambulância",
   },
+  {
+    id: "inicio-campo",
+    page: "inicio",
+    src: "/images/sobre/sobre-campo.jpg",
+    alt: "Dr. Caio com a equipe de saúde em atividade de campo, à noite",
+    aspectRatio: "3 / 2",
+    sizes: "(min-width: 1024px) 252px, 50vw",
+    priority: false,
+    description: "Foto: equipe de saúde em atividade de campo",
+  },
+
+
+
   {
     id: "inicio-conheca",
     page: "inicio",
-    src: "/images/inicio/inicio-conheca.jpg",
+    src: "/images/inicio/inicio-familia.jpg",
     position: "50% 20%",
     alt: "Dr. Caio, de jaleco, lendo um livro de medicina",
-    aspectRatio: "460 / 520",
-    aspectRatioMobile: "342 / 240",
-    sizes: sizesFull(460),
+    aspectRatio: "560 / 480",
+    aspectRatioMobile: "342 / 260",
+    sizes: sizesFull(560),
     priority: false,
     description: "Foto: Dr. Caio conversando com paciente e familiar",
   },

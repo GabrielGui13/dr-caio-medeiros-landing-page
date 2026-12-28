@@ -7,10 +7,10 @@ Enquanto a vaga não tem `src`, o site mostra o placeholder cinza com a descriç
 
 | Vaga (id) | Página | Arquivo esperado | Proporção (desktop / celular, medida no Figma) | Tamanho mínimo recomendado (2× o desktop) | Descrição no Figma |
 | --- | --- | --- | --- | --- | --- |
-| `inicio-retrato` | inicio | `public/images/inicio/inicio-retrato.jpg` | 512:600 (512×600) / celular 342×260 | 1024 × 1200 px | Foto: retrato profissional do Dr. Caio (jaleco, fundo neutro) |
-| `inicio-em-casa` | inicio | `public/images/inicio/inicio-em-casa.jpg` | 420:260 (420×260) / celular 342×200 | 840 × 520 px | Foto: Dr. Caio chegando para visita domiciliar, com maleta |
-| `inicio-video` | inicio | `public/images/inicio/inicio-video.jpg` | 420:260 (420×260) / celular 342×200 | 840 × 520 px | Foto: consulta por vídeo em um tablet |
-| `inicio-conheca` | inicio | `public/images/inicio/inicio-conheca.jpg` | 460:520 (460×520) / celular 342×240 | 920 × 1040 px | Foto: Dr. Caio conversando com paciente e familiar |
+| `inicio-retrato` | inicio | `public/images/inicio/inicio-hero.jpg` | 680:760 / celular 342×300 | 1360 × 1520 px | Dr. Caio de jaleco (primeira tela) |
+| `inicio-exercito` | inicio | `public/images/inicio/inicio-exercito.jpg` | 1:1 / celular 390×300 | 1440 × 1440 px | Faixa "Tenente médico do Exército" |
+| `inicio-ambulancia`, `inicio-campo` | inicio | reaproveitam `public/images/sobre/sobre-ambulancia.jpg` e `sobre-campo.jpg` | 3:2 | 504 × 336 px | Fotos menores da faixa do Exército |
+| `inicio-conheca` | inicio | `public/images/inicio/inicio-familia.jpg` | 560:480 / celular 342×260 | 1120 × 960 px | Foto: Dr. Caio conversando com paciente e familiar |
 | `sobre-retrato` | sobre | `public/images/sobre/sobre-retrato.jpg` | 460:560 (460×560) / celular 342×300 | 920 × 1120 px | Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar |
 | `sobre-formatura` | sobre | `public/images/sobre/sobre-formatura.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Formatura em Medicina |
 | `sobre-cerimonia` | sobre | `public/images/sobre/sobre-cerimonia.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Cerimônia militar, de farda |
