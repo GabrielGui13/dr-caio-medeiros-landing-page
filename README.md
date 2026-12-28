@@ -99,7 +99,7 @@ Caminhos das páginas, itens do menu e os links que pré-selecionam o tipo no ag
 Dois modos, escolhidos pela variável `BOOKING_PROVIDER`:
 
 - **`mock`** (padrão): dados de exemplo, nada é enviado. A agenda de teste é de outubro de 2026, com
-  "hoje" fixo em 18/10/2026. CEP atendido: 59000-000 ou 59200-000 (ou bairros Centro, Tirol,
+  "hoje" fixo em 18/10/2026. CEP atendido: qualquer um da Grande Natal, ex. 59064-000 ou 59140-000 (ou bairros como Ponta Negra, Tirol,
   Petrópolis, Lagoa Nova); fora da área: 01310-100.
 - **`google`**: agenda real do Dr. Caio. Os horários livres vêm do Google Agenda dele, a consulta vira
   um evento (vídeo com link do Google Meet; visita em casa como pedido "[A confirmar]"). Configuração
