@@ -3,7 +3,8 @@
 /** "clinic" só existe com features.clinic ligado */
 export type BookingType = "home" | "video" | "clinic";
 
-export type Period = "morning" | "afternoon";
+/** Madrugada (0h–5h), manhã, tarde (12h–17h) e noite (18h–23h) */
+export type Period = "dawn" | "morning" | "afternoon" | "night";
 
 export type DayStatus = "past" | "full" | "available";
 

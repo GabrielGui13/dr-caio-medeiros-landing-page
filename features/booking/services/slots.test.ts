@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { ScheduleRule } from "@/config/schedule";
-import { addMonths, buildMonthDays, buildSlots, dayRange, todayIn, zonedTime, type SlotContext, addDays, pickNextSlots } from "./slots.ts";
+import { addMonths, buildMonthDays, buildSlots, dayRange, todayIn, zonedTime, type SlotContext, addDays, pickNextSlots, minutesApart } from "./slots.ts";
 
 const TZ = "America/Sao_Paulo";
 
@@ -128,4 +128,12 @@ it("pickNextSlots ignora ocupados e não repete o mesmo horário", () => {
     { type: "home", date: "2026-10-19", time: "09:00" },
     { type: "video", date: "2026-10-19", time: "09:00" },
   ]);
+});
+
+describe("alternativas", () => {
+  it("ordena pela proximidade do horário escolhido", () => {
+    const times = ["00:00", "01:00", "13:00", "17:00", "18:00"];
+    const sorted = [...times].sort((a, b) => minutesApart(a, "16:00") - minutesApart(b, "16:00"));
+    assert.deepEqual(sorted.slice(0, 3), ["17:00", "18:00", "13:00"]);
+  });
 });

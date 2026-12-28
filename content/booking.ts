@@ -115,8 +115,14 @@ export const bookingContent = {
     today: "hoje",
     slotsTitle: (date: string) => `Horários para ${date}`,
     slotsTitleMobile: (date: string) => `Horários para ${date}`,
+    dawn: "Madrugada",
+    /** A madrugada do dia 12 é a noite do dia 11 para o 12: o título diz isso */
+    dawnOf: (from: string, to: string) => `Madrugada de ${from} para ${to}`,
     morning: "Manhã",
     afternoon: "Tarde",
+    night: "Noite",
+    /** Visita em casa: o valor do período vai no título ("Noite · R$ 300") */
+    periodPrice: (title: string, price: string) => `${title} · ${price}`,
     busy: "ocupado",
     noSlots: "Esse dia não tem horário livre. Escolha outro dia.",
     pickDay: "Escolha um dia para ver os horários.",

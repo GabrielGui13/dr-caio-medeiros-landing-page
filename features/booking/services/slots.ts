@@ -74,6 +74,12 @@ export type SlotContext = {
   minNoticeHours: number;
 };
 
+/** Minutos entre dois horários "HH:MM" (para ordenar alternativas pela proximidade) */
+export function minutesApart(a: string, b: string) {
+  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  return Math.abs(m(a) - m(b));
+}
+
 /** Horários de início da grade para o dia (todos os blocos daquele dia da semana, em ordem) */
 export function gridTimes(date: string, rule: ScheduleRule): string[] {
   const weekday = weekdayOf(date);
@@ -92,7 +98,8 @@ export function buildSlots(date: string, ctx: SlotContext): Slot[] {
       end: new Date(start.getTime() + (rule.durationMinutes + rule.bufferMinutes) * 60_000),
     };
     const available = start.getTime() >= earliest && !busy.some((b) => overlaps(blocked, b));
-    const period: Slot["period"] = time < "12:00" ? "morning" : "afternoon";
+    const period: Slot["period"] =
+      time < "06:00" ? "dawn" : time < "12:00" ? "morning" : time < "18:00" ? "afternoon" : "night";
     return { time, period, available };
   });
 }

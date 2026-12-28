@@ -14,7 +14,7 @@ import type { BookingType } from "@/features/booking/types";
 export type ScheduleBlock = {
   /** Dias da semana: 0 = domingo, 1 = segunda … 6 = sábado */
   weekdays: readonly number[];
-  /** Horários de início ("HH:MM"); antes das 12:00 aparecem como "Manhã", depois como "Tarde" */
+  /** Horários de início ("HH:MM"). Na tela: 0h–5h "Madrugada", até 11h "Manhã", até 17h "Tarde", depois "Noite" */
   times: readonly string[];
 };
 
@@ -41,11 +41,12 @@ export const schedule = {
   /** Quantos meses à frente o calendário mostra, contando o atual */
   monthsAhead: 3,
   rules: {
+    // Visita em casa: todos os dias, de madrugada, à tarde e à noite (o valor muda: config/pricing.ts)
     home: {
       blocks: [
-        weekdayAfternoons,
-        // Fins de semana (valor de fim de semana). CONFIRMAR os horários com o Dr. Caio.
-        { weekdays: [0, 6], times: ["13:00", "14:00", "15:00", "16:00", "17:00"] },
+        { weekdays: [0, 1, 2, 3, 4, 5, 6], times: ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00"] },
+        { weekdays: [0, 1, 2, 3, 4, 5, 6], times: ["13:00", "14:00", "15:00", "16:00", "17:00"] },
+        { weekdays: [0, 1, 2, 3, 4, 5, 6], times: ["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"] },
       ],
       durationMinutes: 60,
       bufferMinutes: 30,

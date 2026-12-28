@@ -12,10 +12,21 @@ import { useAvailability } from "../hooks/useAvailability";
 import { useBooking } from "../hooks/useBooking";
 import { useBookingStep } from "../hooks/useBookingStep";
 import { bookingPrice } from "../pricing";
-import type { BookingType } from "../types";
+import type { BookingType, Period } from "../types";
 import { BookingFrame, StepActions, StepProgress } from "./booking-frame";
 import { BookingCalendar } from "./booking-calendar";
 import { TimeSlotGroup } from "./time-slot";
+
+const periods: Period[] = ["dawn", "morning", "afternoon", "night"];
+
+/** "2027-01-12" → "Madrugada de segunda para terça" */
+function dawnTitle(date: string) {
+  const weekday = (offset: number) =>
+    new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" })
+      .format(new Date(Date.parse(`${date}T12:00:00Z`) + offset * 86_400_000))
+      .replace("-feira", "");
+  return c.schedule.dawnOf(weekday(-1), weekday(0));
+}
 
 const bar = "rounded bg-surface-container-high motion-safe:animate-pulse";
 
@@ -62,8 +73,6 @@ export function ScheduleStep() {
 
   const month = av.month;
   const slots = av.slots ?? [];
-  const morning = slots.filter((s) => s.period === "morning");
-  const afternoon = slots.filter((s) => s.period === "afternoon");
   const hasFree = slots.some((s) => s.available);
 
   return (
@@ -155,29 +164,30 @@ export function ScheduleStep() {
           <p className="text-body-md text-on-surface-variant">{c.schedule.noSlots}</p>
         ) : state.date ? (
           <div className="flex flex-col gap-6">
-            {/* Hoje a grade só tem tarde (config/schedule.ts); a manhã some quando não há horários */}
-            {morning.length > 0 && (
-              <TimeSlotGroup
-                period="morning"
-                title={c.schedule.morning}
-                name="time-morning"
-                value={state.time}
-                onValueChange={setTime}
-                slots={morning}
-                busyLabel={c.schedule.busy}
-                firstFreeRef={morning.some((s) => s.available) ? firstFree : undefined}
-              />
-            )}
-            <TimeSlotGroup
-              period="afternoon"
-              title={c.schedule.afternoon}
-              name="time-afternoon"
-              value={state.time}
-              onValueChange={setTime}
-              slots={afternoon}
-              busyLabel={c.schedule.busy}
-              firstFreeRef={morning.some((s) => s.available) ? undefined : firstFree}
-            />
+            {/* Um grupo por período que tem horário no dia (madrugada, manhã, tarde, noite), em ordem */}
+            {periods.map((period) => {
+              const group = slots.filter((s) => s.period === period);
+              if (group.length === 0) return null;
+              const title = period === "dawn" && state.date ? dawnTitle(state.date) : c.schedule[period];
+              const firstWithFree = periods.find((p) => slots.some((s) => s.period === p && s.available));
+              return (
+                <TimeSlotGroup
+                  key={period}
+                  period={period}
+                  title={
+                    state.type === "home" && state.date
+                      ? c.schedule.periodPrice(title, bookingPrice("home", state.date, group[0].time).text)
+                      : title
+                  }
+                  name={`time-${period}`}
+                  value={state.time}
+                  onValueChange={setTime}
+                  slots={group}
+                  busyLabel={c.schedule.busy}
+                  firstFreeRef={period === firstWithFree ? firstFree : undefined}
+                />
+              );
+            })}
           </div>
         ) : null}
       </section>
