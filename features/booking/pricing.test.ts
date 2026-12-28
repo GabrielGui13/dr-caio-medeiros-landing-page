@@ -13,7 +13,8 @@ describe("valor da consulta", () => {
   });
   it("noite em dia útil e madrugada", () => {
     assert.equal(bookingPrice("home", "2026-10-20", "19:00").value, 300);
-    assert.equal(bookingPrice("home", "2026-10-20", "23:00").value, 400);
+    assert.equal(bookingPrice("home", "2026-10-20", "23:00").value, 300);
+    assert.equal(bookingPrice("home", "2026-10-20", "00:00").value, 400);
     assert.equal(bookingPrice("home", "2026-10-20", "05:00").value, 400);
   });
   it("feriado vence o dia da semana, e vídeo tem valor fixo", () => {

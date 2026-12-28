@@ -2,10 +2,10 @@
  * VALORES DAS CONSULTAS. Edite só aqui: site, agendamento, agenda do Google e tabela de Serviços leem daqui.
  *
  * Visita em casa (o valor sai do dia e da hora escolhidos):
- *   feriado, ou horário de madrugada  → feriadoOuMadrugada
- *   sábado ou domingo                 → fimDeSemana
- *   dia útil a partir de "noite"      → noturna
- *   dia útil antes disso              → diasUteis
+ *   feriado, ou madrugada (0h às 5h59)  → feriadoOuMadrugada
+ *   sábado ou domingo                   → fimDeSemana
+ *   dia útil a partir de "noite"        → noturna
+ *   dia útil à tarde                    → diasUteis
  */
 export const pricing = {
   video: 100,
@@ -15,10 +15,9 @@ export const pricing = {
     fimDeSemana: 350,
     feriadoOuMadrugada: 400,
   },
-  /** Onde começa cada faixa de horário ("HH:MM"). CONFIRMAR com o Dr. Caio */
+  /** Faixas de horário ("HH:MM"): noite das 18h à meia-noite, madrugada da meia-noite às 6h */
   hours: {
     noite: "18:00",
-    madrugadaComeca: "22:00",
     madrugadaTermina: "06:00",
   },
   /**

@@ -55,9 +55,8 @@ export const site = {
       ]
     : [],
   hours: [
-    { kind: "home", text: "Em casa e por vídeo: seg. a sex., à tarde" },
-    { kind: "home", text: "Fins de semana: visita em casa, à tarde" },
-    { kind: "clock", text: "Noites: pelo WhatsApp" },
+    { kind: "home", text: "Em casa: todos os dias, tarde, noite e madrugada" },
+    { kind: "clock", text: "Por vídeo: seg. a sex., à tarde" },
   ],
   /**
    * Valores (vêm de config/pricing.ts). Na visita em casa, `price` é o menor (dia útil à tarde);
@@ -75,10 +74,10 @@ export const site = {
   },
   /** Tabela da visita em casa, por horário (valores em config/pricing.ts) */
   homeRates: [
-    { label: "Dias úteis, à tarde", price: formatPrice(pricing.home.diasUteis) },
-    { label: "Noturna", price: formatPrice(pricing.home.noturna) },
+    { label: "Dias úteis, à tarde (13h às 17h)", price: formatPrice(pricing.home.diasUteis) },
+    { label: "Dias úteis, à noite (18h às 23h)", price: formatPrice(pricing.home.noturna) },
     { label: "Fins de semana", price: formatPrice(pricing.home.fimDeSemana) },
-    { label: "Feriados ou madrugada", price: formatPrice(pricing.home.feriadoOuMadrugada) },
+    { label: "Feriados ou madrugada (0h às 5h)", price: formatPrice(pricing.home.feriadoOuMadrugada) },
   ],
   year: 2026,
   privacyHref: routes.privacy,

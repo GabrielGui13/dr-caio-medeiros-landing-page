@@ -81,7 +81,7 @@ export function bookingPrice(type: BookingType, date: string, time?: string): Pr
   const { home, hours } = pricing;
   const holiday = holidayName(date);
   if (holiday) return make(home.feriadoOuMadrugada, "feriado", `Feriado: ${holiday}`);
-  if (time && (time >= hours.madrugadaComeca || time < hours.madrugadaTermina)) {
+  if (time && time < hours.madrugadaTermina) {
     return make(home.feriadoOuMadrugada, "madrugada", "Madrugada");
   }
   const weekday = weekdayOf(date);
