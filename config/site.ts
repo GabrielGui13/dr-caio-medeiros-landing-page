@@ -1,5 +1,8 @@
 import { routes } from "@/config/navigation";
 
+/* Consultório resolvido no build (ver next.config.ts); local para o minificador apagar o ramo desligado */
+const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
+
 /*
  * Dados do site em UM só lugar. Tudo aqui é provisório (placeholder):
  * os dados reais do médico substituem este arquivo depois.
@@ -33,25 +36,29 @@ export const site = {
   /** Só dígitos, com DDI e DDD: usado por whatsappLink() em lib/whatsapp.ts */
   whatsappNumber: "550000000000",
   email: "contato@exemplo.com.br",
-  address: {
-    street: "Rua Exemplo, 123 — Centro",
-    city: "Cidade/UF",
-    zip: "CEP 00000-000",
-  },
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Rua+Exemplo+123+Centro",
-  /** Endereço e horário do consultório: só aparecem com features.clinic ligado */
-  clinicHours: [
-    { kind: "clock", text: "Consultório: seg. a sex., 8h às 18h" },
-    { kind: "clock", text: "Sábado: 8h às 12h" },
-  ],
+  /*
+   * Consultório: endereço, mapa e horário só aparecem com features.clinic ligado.
+   * Os valores ficam atrás de clinicEnabled para não irem no JavaScript do navegador.
+   */
+  address: clinicEnabled
+    ? { street: "Rua Exemplo, 123 — Centro", city: "Cidade/UF", zip: "CEP 00000-000" }
+    : { street: "", city: "", zip: "" },
+  mapsUrl: clinicEnabled
+    ? "https://www.google.com/maps/search/?api=1&query=Rua+Exemplo+123+Centro"
+    : "",
+  clinicHours: clinicEnabled
+    ? [
+        { kind: "clock", text: "Consultório: seg. a sex., 8h às 18h" },
+        { kind: "clock", text: "Sábado: 8h às 12h" },
+      ]
+    : [],
   hours: [{ kind: "home", text: "Domicílio e vídeo: horário combinado" }],
   /** Formas de atendimento exibidas no site (preços provisórios) */
   services: {
     home: { price: "R$ 000", href: "/servicos#em-casa" },
     video: { price: "R$ 000", href: "/servicos#video" },
     /** Só aparece com features.clinic ligado */
-    clinic: { price: "R$ 000", href: "/servicos#consultorio" },
+    clinic: { price: "R$ 000", href: clinicEnabled ? "/servicos#consultorio" : "" },
   },
   year: 2026,
   privacyHref: routes.privacy,

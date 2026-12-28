@@ -1,6 +1,9 @@
 import { site } from "@/config/site";
-import { byClinic } from "@/lib/features";
+
 import { routes } from "@/config/navigation";
+
+/* Consultório resolvido no build (ver next.config.ts); local para o minificador apagar o ramo desligado */
+const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
 
 /* Textos do cabeçalho, rodapé, barra de ações, 404 e erro */
 export const layoutContent = {
@@ -38,9 +41,8 @@ export const layoutContent = {
     home: "Voltar ao início",
     whatsapp: "Falar no WhatsApp",
   },
-  footerDescription: byClinic(
-    "Clínica geral com atendimento humanizado — no consultório, por vídeo ou na sua casa.",
-    site.description,
-  ),
+  footerDescription: clinicEnabled
+    ? "Clínica geral com atendimento humanizado — no consultório, por vídeo ou na sua casa."
+    : site.description,
   homeHref: routes.home,
 } as const;

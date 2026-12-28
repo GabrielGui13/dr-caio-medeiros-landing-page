@@ -1,11 +1,15 @@
 import { site } from "@/config/site";
 import { features } from "@/config/features";
-import { byClinic } from "@/lib/features";
+
 import type { BookingType } from "@/features/booking/types";
+
+/* Consultório resolvido no build (ver next.config.ts); local para o minificador apagar o ramo desligado */
+const clinicEnabled = process.env.NEXT_PUBLIC_FEATURE_CLINIC === "true";
 
 /*
  * Textos do fluxo de agendamento (exatos do Figma). Onde o texto muda com o consultório,
- * há as duas versões e `byClinic` escolhe; com a flag desligada nenhuma menção aparece.
+ * há as duas versões e `clinicEnabled` escolhe (direto aqui, para o minificador apagar o texto
+ * do consultório do JavaScript); com a flag desligada nenhuma menção aparece.
  * `{ desktop, mobile }`: o Figma tem uma versão mais curta para o celular.
  */
 
@@ -72,10 +76,10 @@ export const bookingContent = {
       },
       /** Só existe com features.clinic */
       clinic: {
-        title: "No consultório",
+        title: clinicEnabled ? "No consultório" : "",
         description: {
-          desktop: `${site.address.street}. Com estacionamento.`,
-          mobile: `${site.address.street}.`,
+          desktop: clinicEnabled ? `${site.address.street}. Com estacionamento.` : "",
+          mobile: clinicEnabled ? `${site.address.street}.` : "",
         },
         price: site.services.clinic.price,
       },
@@ -90,10 +94,9 @@ export const bookingContent = {
         desktop: `Atendemos ${area === "Centro" ? "o Centro" : `a região ${area}`}. O deslocamento já está incluso no valor.`,
         mobile: `Atendemos ${area === "Centro" ? "o Centro" : `a região ${area}`}. Deslocamento incluso.`,
       }),
-      outside: byClinic(
-        "Ainda não atendemos esse endereço em casa. Você pode agendar uma consulta por vídeo ou no consultório.",
-        "Ainda não atendemos esse endereço em casa. Você pode agendar uma consulta por vídeo.",
-      ),
+      outside: clinicEnabled
+        ? "Ainda não atendemos esse endereço em casa. Você pode agendar uma consulta por vídeo ou no consultório."
+        : "Ainda não atendemos esse endereço em casa. Você pode agendar uma consulta por vídeo.",
       pending: "Verifique o endereço para continuar.",
     },
     payment: {
@@ -200,7 +203,7 @@ export const bookingContent = {
     confirmed: {
       title: "Consulta agendada!",
       descriptionVideo: "Enviamos o link do Google Meet para o seu WhatsApp e e-mail. No dia, é só tocar no link.",
-      descriptionClinic: `Esperamos você no consultório, no endereço ${site.address.street}.`,
+      descriptionClinic: clinicEnabled ? `Esperamos você no consultório, no endereço ${site.address.street}.` : "",
     },
     rows: {
       type: "Atendimento",
@@ -218,7 +221,7 @@ export const bookingContent = {
       payment: "Pagamento",
     },
     values: {
-      type: { home: "Na sua casa", video: "Por vídeo (Google Meet)", clinic: "No consultório" } satisfies Record<BookingType, string>,
+      type: { home: "Na sua casa", video: "Por vídeo (Google Meet)", clinic: clinicEnabled ? "No consultório" : "" } satisfies Record<BookingType, string>,
       /** "09:00 (chegada entre 09:00 e 09:15)" */
       homeTime: (start: string, end: string) => `${start} (chegada entre ${start} e ${end})`,
       link: "Enviado por WhatsApp e e-mail",
