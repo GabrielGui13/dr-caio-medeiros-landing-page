@@ -26,7 +26,7 @@ export const privacyContent = {
   title: "Política de Privacidade",
   intro:
     "Esta política explica quais dados pessoais pedimos quando você agenda uma consulta pelo site, para que eles servem, com quem são compartilhados e como você pode exercer os seus direitos.",
-  updatedAt: "Última atualização: [data]",
+  updatedAt: "Última atualização: 28 de dezembro de 2026",
 
   sections: [
     {
