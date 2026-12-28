@@ -1,14 +1,24 @@
 import "server-only";
 
 import { schedule } from "@/config/schedule";
-import { serviceArea } from "@/config/service-area";
+import { serviceAreas } from "@/config/service-area";
 import { site } from "@/config/site";
 import { queryFreeBusy, insertEvent, type CalendarEventInput } from "@/lib/google/calendar";
 import { meetConferenceRequest, resolveMeetLink } from "@/lib/google/meet";
-import { onlyDigits } from "@/lib/masks";
 import type { AvailabilityProvider } from "./availability";
 import type { BookingProvider, CoverageProvider } from "./booking";
-import { addMonths, buildMonthDays, buildSlots, dayRange, monthRange, todayIn, zonedTime } from "./slots";
+import { checkCoverage } from "./coverage";
+import {
+  addDays,
+  addMonths,
+  buildMonthDays,
+  buildSlots,
+  dayRange,
+  monthRange,
+  pickNextSlots,
+  todayIn,
+  zonedTime,
+} from "./slots";
 import type { BookingInput, BookingType, DetailsInput } from "../types";
 
 /*
@@ -22,6 +32,9 @@ const { timeZone, minNoticeHours, monthsAhead } = schedule;
 const EDGE_MS = 2 * 3_600_000;
 
 const today = () => todayIn(timeZone);
+
+/** "Próximos horários livres" olha até 14 dias à frente */
+const NEXT_SLOTS_DAYS = 14;
 const currentMonth = () => today().slice(0, 7);
 
 async function busyBetween(range: { start: Date; end: Date }) {
@@ -57,6 +70,17 @@ export const googleAvailability: AvailabilityProvider = {
     if (date < today() || date.slice(0, 7) > addMonths(currentMonth(), monthsAhead - 1)) return { date, slots: [] };
     const busy = await busyBetween(dayRange(date, timeZone));
     return { date, slots: buildSlots(date, context(type, busy)) };
+  },
+
+  async getNextSlots(types, limit) {
+    // Uma consulta só à agenda para as próximas duas semanas (dentro da janela de meses)
+    const from = today();
+    const lastDay = addDays(`${addMonths(currentMonth(), monthsAhead)}-01`, -1);
+    const days = Math.max(0, Math.min(NEXT_SLOTS_DAYS, (Date.parse(lastDay) - Date.parse(from)) / 86_400_000 + 1));
+    if (days === 0) return [];
+    const range = { start: dayRange(from, timeZone).start, end: dayRange(addDays(from, days - 1), timeZone).end };
+    const busy = await busyBetween(range);
+    return pickNextSlots(from, days, types, (date, type) => buildSlots(date, context(type, busy)), limit);
   },
 };
 
@@ -164,24 +188,9 @@ export const googleBooking: BookingProvider = {
   },
 };
 
-const normalize = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-
 /** Área atendida em casa, a partir de config/service-area.ts */
 export const googleCoverage: CoverageProvider = {
   async checkCoverage(query) {
-    if (/\d/.test(query)) {
-      const digits = onlyDigits(query);
-      const prefix = Object.keys(serviceArea.cepPrefixes)
-        .sort((a, b) => b.length - a.length)
-        .find((p) => digits.startsWith(p));
-      return prefix ? { covered: true, area: serviceArea.cepPrefixes[prefix] } : { covered: false };
-    }
-    const found = serviceArea.neighborhoods.find((n) => normalize(n) === normalize(query));
-    return found ? { covered: true, area: found } : { covered: false };
+    return checkCoverage(query, serviceAreas);
   },
 };

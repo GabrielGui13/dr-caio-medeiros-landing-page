@@ -21,11 +21,3 @@ export const BUSY_TIMES: readonly string[] = ["10:00", "16:00"];
 /** Último mês navegável no mock */
 export const MOCK_LAST_MONTH = "2027-03";
 
-/** Bairros atendidos em casa (busca por nome, sem acento e sem diferença de maiúsculas) */
-export const COVERED_NEIGHBORHOODS = ["Centro", "Tirol", "Petrópolis", "Lagoa Nova"] as const;
-
-/** CEPs atendidos: prefixos de 3 dígitos -> nome da região */
-export const COVERED_CEP_PREFIXES: Record<string, string> = {
-  "590": "Centro",
-  "592": "Tirol",
-};
