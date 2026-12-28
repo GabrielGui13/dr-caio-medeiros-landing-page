@@ -87,12 +87,12 @@ export const bookingContent = {
     coverage: {
       title: "Confira se atendemos o seu endereço",
       label: "CEP ou bairro",
-      placeholder: "Ex.: 59000-000 ou Centro",
+      placeholder: "Ex.: 59064-000 ou Ponta Negra",
       verify: "Verificar",
       verifying: "Verificando",
       covered: (area: string) => ({
-        desktop: `Atendemos ${area === "Centro" ? "o Centro" : `a região ${area}`}. O deslocamento já está incluso no valor.`,
-        mobile: `Atendemos ${area === "Centro" ? "o Centro" : `a região ${area}`}. Deslocamento incluso.`,
+        desktop: `Sim, o Dr. Caio atende em ${area}. O deslocamento já está incluso no valor.`,
+        mobile: `Sim, atende em ${area}. Deslocamento incluso.`,
       }),
       outside: clinicEnabled
         ? "Ainda não atendemos esse endereço em casa. Você pode agendar uma consulta por vídeo ou no consultório."
@@ -234,7 +234,7 @@ export const bookingContent = {
       patientBy: (patient: string, requester: string, relationship: string) =>
         `${patient} (agendado por ${requester}, ${relationship.toLowerCase()})`,
       price: {
-        home: `${site.services.home.price} — deslocamento incluso`,
+        home: `${site.services.home.price}, deslocamento incluso`,
         video: site.services.video.price,
         clinic: site.services.clinic.price,
       } satisfies Record<BookingType, string>,

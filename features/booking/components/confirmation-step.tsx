@@ -52,7 +52,7 @@ function rowsFor(result: BookingResult): Row[] {
     rows.push({
       icon: "map-pin",
       term: r.address,
-      value: s.neighborhood ? `${s.address} — ${s.neighborhood}` : s.address,
+      value: s.neighborhood ? `${s.address}, ${s.neighborhood}` : s.address,
     });
   }
   if (s.type === "video") {
