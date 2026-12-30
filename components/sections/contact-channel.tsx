@@ -46,7 +46,7 @@ export function ContactChannel({
       <p className="col-span-2 text-body-sm text-on-surface-variant md:text-body-md md:col-span-1 md:col-start-2 md:self-start">
         {text}
       </p>
-      <div className="col-span-2 flex flex-col md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:items-end [&>*]:w-full md:[&>*]:w-auto">
+      <div className="col-span-2 flex flex-col md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:items-end [&>*]:w-full md:[&>*]:w-60">
         {action}
       </div>
     </li>

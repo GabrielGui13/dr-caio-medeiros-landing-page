@@ -1,3 +1,4 @@
+import { serviceAreaNames } from "@/config/service-area";
 import { site } from "@/config/site";
 import { byClinic } from "@/lib/features";
 
@@ -50,13 +51,13 @@ export const servicesContent = {
         },
       ],
       price: {
-        desktop: `${site.services.home.price} por consulta · deslocamento incluso`,
-        mobile: `${site.services.home.price} · deslocamento incluso`,
+        desktop: `${site.services.home.from} · deslocamento incluso`,
+        mobile: `${site.services.home.from} · deslocamento incluso`,
       },
       note: {
         desktop:
-          "Atendemos: [bairros/região]. Confira o seu endereço na primeira etapa do agendamento.",
-        mobile: "Atendemos: [bairros/região].",
+          `Atende em ${serviceAreaNames}, também aos fins de semana. Confira o seu CEP na primeira etapa do agendamento.`,
+        mobile: `${serviceAreaNames}, também aos fins de semana.`,
       },
       cta: "Agendar visita em casa",
     },
@@ -67,7 +68,7 @@ export const servicesContent = {
       title: "Consulta por vídeo",
       text: {
         desktop:
-          "Consulta pelo celular ou computador. Você recebe o link do Google Meet por WhatsApp e e-mail — é só tocar na hora marcada.",
+          "Consulta pelo celular ou computador. Você recebe o link do Google Meet por WhatsApp e e-mail. É só tocar nele na hora marcada.",
         mobile: "O link do Google Meet chega no seu WhatsApp e e-mail.",
       },
       features: [
@@ -120,7 +121,13 @@ export const servicesContent = {
   },
   pricing: {
     title: "Valores e pagamento",
-    text: "Tudo à vista antes de agendar, para você e sua família decidirem com calma.",
+    text: "Tudo à vista antes de agendar, para você e sua família decidirem com calma. Pela agenda do site, a visita em casa pode ser marcada todos os dias, à tarde, à noite ou de madrugada, já com o valor de cada horário. A consulta por vídeo fica nas tardes de segunda a sexta.",
+    /** Tabela da visita em casa por horário (valores em config/site.ts) */
+    homeRates: {
+      title: "Visita em casa, por horário",
+      caption: "Valor da visita em casa conforme o horário",
+      rows: site.homeRates,
+    },
     caption: "Valor, duração, pagamento e plano de saúde por forma de atendimento",
     columns: {
       home: "Em casa",
@@ -131,7 +138,7 @@ export const servicesContent = {
     rows: [
       {
         label: "Valor",
-        home: site.services.home.price,
+        home: site.services.home.from,
         video: site.services.video.price,
         clinic: site.services.clinic.price,
       },
@@ -149,9 +156,9 @@ export const servicesContent = {
       },
       {
         label: "Plano de saúde",
-        home: "[Definir: reembolso com recibo?]",
-        video: "[Definir]",
-        clinic: "[Definir]",
+        home: "Ainda não atende",
+        video: "Ainda não atende",
+        clinic: "Ainda não atende",
       },
     ],
   },
@@ -172,12 +179,13 @@ export const servicesContent = {
       {
         id: "bairros",
         question: "Quais bairros o atendimento em casa cobre?",
-        answer: "[Definir a região atendida.]",
+        answer:
+          `Nesta primeira fase, ${serviceAreaNames}, inclusive aos fins de semana. Na primeira etapa do agendamento você digita o CEP e confere na hora.`,
       },
       {
         id: "plano",
         question: "Vocês atendem plano de saúde?",
-        answer: "[Definir: atende plano X ou emite recibo para reembolso.]",
+        answer: "Ainda não. Por enquanto as consultas são particulares.",
       },
       {
         id: "receita",

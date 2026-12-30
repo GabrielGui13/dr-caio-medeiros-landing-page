@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
+import type { Period } from "../types";
 
 type TimeSlotProps = Omit<React.ComponentProps<"input">, "type" | "value" | "children"> & {
   /** Ex.: "09:00" */
@@ -33,9 +34,11 @@ export function TimeSlot({ value, busy, busyLabel, className, ...props }: TimeSl
   );
 }
 
+const periodIcon = { dawn: "moon", morning: "sun", afternoon: "sunset", night: "moon" } as const;
+
 type TimeSlotGroupProps = {
-  /** Título do período: "Manhã" ou "Tarde" */
-  period: "morning" | "afternoon";
+  /** Período (define o ícone): madrugada, manhã, tarde ou noite */
+  period: Period;
   title: string;
   name: string;
   value?: string;
@@ -63,7 +66,7 @@ export function TimeSlotGroup({
   return (
     <fieldset className={cn("m-0 flex min-w-0 flex-col gap-3 border-0 p-0", className)}>
       <legend className="mb-3 flex items-center gap-2 p-0 text-label-lg text-primary">
-        <Icon name={period === "morning" ? "sun" : "sunset"} className="size-6 text-secondary" />
+        <Icon name={periodIcon[period]} className="size-6 text-secondary" />
         {title}
       </legend>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

@@ -10,18 +10,19 @@ export function WhatsAppFab({ static: isStatic }: { /** Sem position fixed (show
   return (
     <aside
       aria-label={layoutContent.fab.label}
-      className={isStatic ? "relative w-fit" : "fixed right-0.5 bottom-8 z-40 hidden lg:block"}
+      className={isStatic ? "relative w-fit" : "fixed right-6 bottom-8 z-40 hidden lg:block"}
     >
+      {/* Só o ícone; o nome fica para leitores de tela */}
       <a
         href={whatsappLink()}
-        className="group flex flex-col items-center gap-1 rounded focus-visible:shadow-[0_0_0_2px_var(--color-surface-container-lowest)]"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex rounded-full focus-visible:shadow-[0_0_0_2px_var(--color-surface-container-lowest)]"
       >
         <span className="flex size-16 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-ambient transition-colors group-hover:bg-on-secondary-container">
           <Icon name="whatsapp" className="size-8" aria-hidden="true" />
         </span>
-        <span className="rounded border border-white bg-on-secondary-container px-1.5 py-1 text-label-md text-on-secondary shadow-ambient">
-          {layoutContent.fab.text}
-        </span>
+        <span className="sr-only">{layoutContent.fab.text} (abre em nova aba)</span>
       </a>
     </aside>
   );

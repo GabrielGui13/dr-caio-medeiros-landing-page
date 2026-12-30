@@ -10,33 +10,22 @@ const c = homeContent.about;
 
 export function About() {
   return (
-    <section
-      aria-labelledby="sobre-titulo"
-      className="bg-surface-container-low"
-    >
-      <div className="mx-auto grid max-w-[1440px] gap-6 px-6 py-12 md:px-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-center lg:gap-x-12 lg:px-24 lg:py-24 xl:grid-cols-[460px_minmax(0,1fr)] xl:gap-x-24">
-        {/* Mobile: título, foto, texto, botão; desktop: foto à esquerda ocupando as 3 linhas */}
-        <h2
-          id="sobre-titulo"
-          className="text-display-mobile text-primary lg:col-start-2 lg:row-start-1 lg:self-end xl:text-display"
-        >
+    <section aria-labelledby="sobre-titulo">
+      <div className="mx-auto grid max-w-[1440px] gap-6 px-6 py-14 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-center lg:gap-x-24 lg:px-24 lg:py-30">
+        {/* Celular: título, foto, texto, botão; desktop: texto à esquerda e foto à direita */}
+        <h2 id="sobre-titulo" className="text-section-mobile text-primary lg:col-start-1 lg:row-start-1 lg:self-end lg:text-section">
           {c.title}
         </h2>
-        <ImageSlot
-          id={c.image}
-          className="w-full md:aspect-[2/1] lg:col-start-1 lg:row-span-3 lg:row-start-1"
-        />
-        <p className="text-body-md text-on-surface-variant lg:text-body-lg lg:col-start-2 lg:row-start-2">
-          {c.text}
-        </p>
-        <Button
-          asChild
-          variant="secondary"
-          className="w-full border-2 sm:w-fit lg:col-start-2 lg:row-start-3 lg:self-start"
-        >
-          <Link href={site.aboutHref}>
-            <Icon name="user" />
+        {/* Bloco azul deslocado na diagonal, atrás da foto, para dar profundidade */}
+        <div className="relative mr-3 mb-3 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mr-6 lg:mb-6">
+          <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded bg-primary lg:translate-x-6 lg:translate-y-6" />
+          <ImageSlot id={c.image} className="relative w-full md:aspect-[2/1] lg:aspect-(--slot-ratio)" />
+        </div>
+        <p className="max-w-[36rem] text-body-md text-on-surface lg:col-start-1 lg:row-start-2 lg:text-body-lg">{c.text}</p>
+        <Button asChild className="w-full sm:w-fit lg:col-start-1 lg:row-start-3 lg:self-start">
+          <Link href={site.aboutHref} className="group">
             {c.cta}
+            <Icon name="arrow-right" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </Link>
         </Button>
       </div>

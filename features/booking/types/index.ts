@@ -3,7 +3,8 @@
 /** "clinic" só existe com features.clinic ligado */
 export type BookingType = "home" | "video" | "clinic";
 
-export type Period = "morning" | "afternoon";
+/** Madrugada (0h–5h), manhã, tarde (12h–17h) e noite (18h–23h) */
+export type Period = "dawn" | "morning" | "afternoon" | "night";
 
 export type DayStatus = "past" | "full" | "available";
 
@@ -35,6 +36,9 @@ export type SlotsResult = {
   date: string;
   slots: Slot[];
 };
+
+/** Próximo horário livre de um tipo (Início: "Próximos horários livres") */
+export type NextSlot = { type: BookingType; date: string; time: string };
 
 export type CoverageResult =
   | { covered: true; area: string }
@@ -106,6 +110,12 @@ export type FieldErrors = Partial<Record<keyof DetailsInput, string>>;
 
 export type CreateBookingResponse =
   | { ok: true; result: BookingResult }
-  | { ok: false; error: string; fieldErrors?: FieldErrors };
+  | {
+      ok: false;
+      error: string;
+      fieldErrors?: FieldErrors;
+      /** Horário ocupado: próximos livres do mesmo tipo, para trocar sem sair da etapa */
+      alternatives?: NextSlot[];
+    };
 
 export type BookingStep = 1 | 2 | 3 | 4;

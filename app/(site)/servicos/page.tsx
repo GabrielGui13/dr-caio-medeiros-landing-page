@@ -113,6 +113,15 @@ export default function ServicesPage() {
         intro={c.pricing.text}
       >
         <PriceTable caption={c.pricing.caption} columns={columns} rows={priceRows} />
+        <h3 className="mt-12 text-headline-md-mobile text-primary lg:text-headline-md">
+          {c.pricing.homeRates.title}
+        </h3>
+        <PriceTable
+          className="mt-4"
+          caption={c.pricing.homeRates.caption}
+          columns={[c.pricing.columns.home]}
+          rows={c.pricing.homeRates.rows.map((r) => ({ label: r.label, cells: [r.price] }))}
+        />
       </SectionGrid>
 
       <SectionGrid
@@ -124,7 +133,7 @@ export default function ServicesPage() {
             <a
               href={whatsappLink()}
               className="font-semibold text-primary underline underline-offset-4"
-            >
+             target="_blank" rel="noopener noreferrer">
               {c.faq.whatsappLink}
             </a>
           </>

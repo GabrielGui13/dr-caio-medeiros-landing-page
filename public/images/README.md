@@ -7,11 +7,15 @@ Enquanto a vaga não tem `src`, o site mostra o placeholder cinza com a descriç
 
 | Vaga (id) | Página | Arquivo esperado | Proporção (desktop / celular, medida no Figma) | Tamanho mínimo recomendado (2× o desktop) | Descrição no Figma |
 | --- | --- | --- | --- | --- | --- |
-| `inicio-retrato` | inicio | `public/images/inicio/inicio-retrato.jpg` | 512:600 (512×600) / celular 342×260 | 1024 × 1200 px | Foto: retrato profissional do Dr. Caio (jaleco, fundo neutro) |
-| `inicio-em-casa` | inicio | `public/images/inicio/inicio-em-casa.jpg` | 420:260 (420×260) / celular 342×200 | 840 × 520 px | Foto: Dr. Caio chegando para visita domiciliar, com maleta |
-| `inicio-video` | inicio | `public/images/inicio/inicio-video.jpg` | 420:260 (420×260) / celular 342×200 | 840 × 520 px | Foto: consulta por vídeo em um tablet |
-| `inicio-conheca` | inicio | `public/images/inicio/inicio-conheca.jpg` | 460:520 (460×520) / celular 342×240 | 920 × 1040 px | Foto: Dr. Caio conversando com paciente e familiar |
+| `inicio-retrato` | inicio | `public/images/inicio/inicio-hero.jpg` | 680:760 / celular 342×300 | 1360 × 1520 px | Dr. Caio de jaleco (primeira tela) |
+| `inicio-exercito` | inicio | `public/images/inicio/inicio-exercito.jpg` | 1:1 / celular 390×300 | 1440 × 1440 px | Faixa "Tenente médico do Exército" |
+| `inicio-ambulancia`, `inicio-campo` | inicio | reaproveitam `public/images/sobre/sobre-ambulancia.jpg` e `sobre-campo.jpg` | 3:2 | 504 × 336 px | Fotos menores da faixa do Exército |
+| `inicio-conheca` | inicio | `public/images/inicio/inicio-familia.jpg` | 560:480 / celular 342×260 | 1120 × 960 px | Foto: Dr. Caio conversando com paciente e familiar |
 | `sobre-retrato` | sobre | `public/images/sobre/sobre-retrato.jpg` | 460:560 (460×560) / celular 342×300 | 920 × 1120 px | Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar |
+| `sobre-formatura` | sobre | `public/images/sobre/sobre-formatura.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Formatura em Medicina |
+| `sobre-cerimonia` | sobre | `public/images/sobre/sobre-cerimonia.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Cerimônia militar, de farda |
+| `sobre-ambulancia` | sobre | `public/images/sobre/sobre-ambulancia.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Com a equipe, na ambulância do Exército |
+| `sobre-campo` | sobre | `public/images/sobre/sobre-campo.jpg` | 4:3 (galeria "Trajetória no Exército") | 800 × 600 px | Equipe de saúde em atividade de campo |
 | `servicos-em-casa` | servicos | `public/images/servicos/servicos-em-casa.jpg` | 480:400 (480×400) / celular 342×220 | 960 × 800 px | Foto: Dr. Caio com maleta, chegando a uma casa |
 | `servicos-video` | servicos | `public/images/servicos/servicos-video.jpg` | 480:400 (480×400) / celular 342×220 | 960 × 800 px | Foto: paciente idosa em consulta por vídeo no tablet |
 | `servicos-consultorio` | servicos | `public/images/servicos/servicos-consultorio.jpg` | 480:400 (480×400) / celular 342×220 | 960 × 800 px | Foto: recepção do consultório (só com `features.clinic`) |
@@ -37,7 +41,9 @@ A foto é cortada (`object-cover`) para caber em cada proporção, então deixe 
 }
 ```
 
-3. Revise o `alt` da vaga: descreva o que a foto mostra, em uma frase curta (vira o texto para leitores de tela).
+3. Se o rosto for cortado no celular (lá a proporção muda), ajuste `position` na vaga
+   (ex.: `"50% 0%"` mostra o topo da foto; padrão: centro).
+4. Revise o `alt` da vaga: descreva o que a foto mostra, em uma frase curta (vira o texto para leitores de tela).
 
 Não é preciso mexer em nenhuma página: a proporção, o `sizes` e o carregamento prioritário
 (só o retrato do hero da Início) já vêm do registro.

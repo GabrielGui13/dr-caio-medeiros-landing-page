@@ -2,18 +2,15 @@ import { z } from "zod";
 
 import { onlyDigits } from "@/lib/masks";
 
-/** "CEP ou bairro": com número é CEP (8 dígitos); sem número, nome do bairro */
+/** Área atendida: só pelo CEP (8 números); a lista fica em config/service-area.ts */
 export const coverageSchema = z
   .string()
   .trim()
   .superRefine((value, ctx) => {
-    if (value.length === 0) {
-      ctx.addIssue({ code: "custom", message: "Digite o CEP ou o bairro." });
-    } else if (/\d/.test(value)) {
-      if (onlyDigits(value).length < 8) {
-        ctx.addIssue({ code: "custom", message: "Confira o CEP: faltam dígitos." });
-      }
-    } else if (value.length < 3) {
-      ctx.addIssue({ code: "custom", message: "Digite o nome do bairro completo." });
+    const digits = onlyDigits(value);
+    if (digits.length === 0) {
+      ctx.addIssue({ code: "custom", message: "Digite o CEP do endereço." });
+    } else if (digits.length < 8) {
+      ctx.addIssue({ code: "custom", message: "Confira o CEP: são 8 números." });
     }
   });

@@ -9,7 +9,7 @@ export function PhysicianJsonLd() {
     name: site.name,
     url: site.url,
     description: site.description,
-    telephone: site.phone,
+    telephone: `+${site.whatsappNumber}`,
     email: site.email,
     medicalSpecialty: site.schema.medicalSpecialty,
     priceRange: site.schema.priceRange,

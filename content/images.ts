@@ -10,7 +10,7 @@ export type ImagePage = "inicio" | "sobre" | "servicos" | "contato" | "agendar";
 export type ImageSlotData = {
   id: string;
   page: ImagePage;
-  /** Caminho em /public (ex.: "/images/inicio/inicio-retrato.jpg"). Vazio = placeholder */
+  /** Caminho em /public (ex.: "/images/inicio/inicio-hero.jpg"). Vazio = placeholder */
   src?: string;
   /** Texto alternativo da foto real; também é o aria-label do placeholder */
   alt: string;
@@ -22,6 +22,11 @@ export type ImageSlotData = {
   sizes: string;
   /** true só para a imagem acima da dobra (retrato do hero da Início): carrega antes */
   priority: boolean;
+  /**
+   * Ponto da foto que fica visível quando ela é cortada (CSS object-position).
+   * Útil no celular, onde a proporção muda: "50% 20%" mantém o rosto. Padrão: centro.
+   */
+  position?: string;
   /** Texto exato do placeholder no Figma */
   description: string;
   /** Vaga que só existe quando features.clinic está ligado (quem renderiza decide) */
@@ -35,56 +40,122 @@ export type ImageSlotData = {
 const sizesFull = (desktopPx: number) =>
   `(min-width: 1024px) ${desktopPx}px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 48px)`;
 
+/* Galeria do Sobre: 2 colunas a partir de sm, metade da coluna de 792px no desktop */
+const sizesGallery =
+  "(min-width: 1024px) 384px, (min-width: 640px) calc(50vw - 48px), calc(100vw - 48px)";
+
 const slots = [
   {
     id: "inicio-retrato",
     page: "inicio",
-    alt: "Retrato profissional do Dr. Caio, de jaleco, em fundo neutro",
-    aspectRatio: "512 / 600",
-    aspectRatioMobile: "342 / 260",
-    sizes: sizesFull(512),
+    src: "/images/inicio/inicio-hero.jpg",
+    position: "50% 15%",
+    alt: "Dr. Caio Medeiros de jaleco e braços cruzados, encostado na parede de um corredor de hospital",
+    aspectRatio: "680 / 760",
+    aspectRatioMobile: "342 / 300",
+    sizes: "(min-width: 1024px) 47vw, calc(100vw - 48px)",
     priority: true,
-    description: "Foto: retrato profissional do Dr. Caio (jaleco, fundo neutro)",
+    description: "Foto: Dr. Caio de jaleco no corredor do hospital",
   },
   {
-    id: "inicio-em-casa",
+    id: "inicio-exercito",
     page: "inicio",
-    alt: "Dr. Caio chegando para uma visita domiciliar, com a maleta",
-    aspectRatio: "420 / 260",
-    aspectRatioMobile: "342 / 200",
-    sizes: sizesFull(420),
+    src: "/images/inicio/inicio-exercito.jpg",
+    position: "35% 20%",
+    alt: "Dr. Caio de farda e quepe, em formação numa cerimônia do Exército",
+    aspectRatio: "1 / 1",
+    aspectRatioMobile: "390 / 300",
+    sizes: "(min-width: 1024px) 50vw, 100vw",
     priority: false,
-    description: "Foto: Dr. Caio chegando para visita domiciliar, com maleta",
+    description: "Foto: cerimônia militar",
   },
   {
-    id: "inicio-video",
+    id: "inicio-ambulancia",
     page: "inicio",
-    alt: "Consulta por vídeo em um tablet",
-    aspectRatio: "420 / 260",
-    aspectRatioMobile: "342 / 200",
-    sizes: sizesFull(420),
+    src: "/images/sobre/sobre-ambulancia.jpg",
+    alt: "Dr. Caio de farda camuflada, com a equipe, na porta de uma ambulância do Exército",
+    aspectRatio: "3 / 2",
+    sizes: "(min-width: 1024px) 252px, 50vw",
     priority: false,
-    description: "Foto: consulta por vídeo em um tablet",
+    description: "Foto: com a equipe na ambulância",
   },
+  {
+    id: "inicio-campo",
+    page: "inicio",
+    src: "/images/sobre/sobre-campo.jpg",
+    alt: "Dr. Caio com a equipe de saúde em atividade de campo, à noite",
+    aspectRatio: "3 / 2",
+    sizes: "(min-width: 1024px) 252px, 50vw",
+    priority: false,
+    description: "Foto: equipe de saúde em atividade de campo",
+  },
+
+
+
   {
     id: "inicio-conheca",
     page: "inicio",
-    alt: "Dr. Caio conversando com um paciente e um familiar",
-    aspectRatio: "460 / 520",
-    aspectRatioMobile: "342 / 240",
-    sizes: sizesFull(460),
+    src: "/images/inicio/inicio-familia.jpg",
+    position: "50% 20%",
+    alt: "Dr. Caio, de jaleco, lendo um livro de medicina",
+    aspectRatio: "560 / 480",
+    aspectRatioMobile: "342 / 260",
+    sizes: sizesFull(560),
     priority: false,
     description: "Foto: Dr. Caio conversando com paciente e familiar",
   },
   {
     id: "sobre-retrato",
     page: "sobre",
-    alt: "Dr. Caio em pé, meio corpo, em ambiente hospitalar",
+    // Nome novo a cada troca de foto: o cache do Next e do navegador guardam pelo endereço
+    src: "/images/sobre/sobre-retrato-jaleco.jpg",
+    position: "50% 15%",
+    alt: "Dr. Caio de jaleco branco e estetoscópio no pescoço, em fundo claro",
     aspectRatio: "460 / 560",
     aspectRatioMobile: "342 / 300",
     sizes: sizesFull(460),
     priority: false,
-    description: "Foto: Dr. Caio em pé, meio corpo, ambiente hospitalar",
+    description: "Foto: Dr. Caio de jaleco, meio corpo, fundo branco",
+  },
+  {
+    id: "sobre-formatura",
+    page: "sobre",
+    src: "/images/sobre/sobre-formatura.jpg",
+    alt: "Dr. Caio na formatura em Medicina, de beca, segurando o canudo",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio na formatura em Medicina, de beca, segurando o canudo",
+  },
+  {
+    id: "sobre-cerimonia",
+    page: "sobre",
+    src: "/images/sobre/sobre-cerimonia.jpg",
+    alt: "Dr. Caio de farda e quepe, em formação numa cerimônia do Exército",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio de farda e quepe, em formação numa cerimônia do Exército",
+  },
+  {
+    id: "sobre-ambulancia",
+    page: "sobre",
+    src: "/images/sobre/sobre-ambulancia.jpg",
+    alt: "Dr. Caio de farda camuflada e boina, com a equipe, na porta de uma ambulância do Exército",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio de farda camuflada e boina, com a equipe, na porta de uma ambulância do Exército",
+  },
+  {
+    id: "sobre-campo",
+    page: "sobre",
+    src: "/images/sobre/sobre-campo.jpg",
+    alt: "Dr. Caio com a equipe de saúde em atividade de campo, à noite, com braçadeiras da Cruz Vermelha",
+    aspectRatio: "4 / 3",
+    sizes: sizesGallery,
+    priority: false,
+    description: "Dr. Caio com a equipe de saúde em atividade de campo, à noite, com braçadeiras da Cruz Vermelha",
   },
   {
     id: "servicos-em-casa",

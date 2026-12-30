@@ -15,9 +15,11 @@ import {
   formatShortNumeric,
   formatShortNumericWithYear,
 } from "@/lib/date";
+import { schedule } from "@/config/schedule";
 import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { buildIcs } from "../ics";
+import { bookingPrice } from "../pricing";
 import { useBooking } from "../hooks/useBooking";
 import { useBookingStep } from "../hooks/useBookingStep";
 import type { BookingResult } from "../types";
@@ -25,7 +27,7 @@ import { BookingFrame } from "./booking-frame";
 import { WhatsAppHelp } from "./whatsapp-help";
 
 /* `only`: linhas que o Figma mostra só no desktop (separadas) ou só no celular (agrupadas) */
-type Row = { icon: IconName; term: string; value: Copy; only?: "desktop" | "mobile" };
+type Row = { icon: IconName; term: string; value: Copy; href?: string; only?: "desktop" | "mobile" };
 
 function rowsFor(result: BookingResult): Row[] {
   const { summary: s } = result;
@@ -51,10 +53,16 @@ function rowsFor(result: BookingResult): Row[] {
     rows.push({
       icon: "map-pin",
       term: r.address,
-      value: s.neighborhood ? `${s.address} — ${s.neighborhood}` : s.address,
+      value: s.neighborhood ? `${s.address}, ${s.neighborhood}` : s.address,
     });
   }
-  if (s.type === "video") rows.push({ icon: "chat", term: r.link, value: v.link });
+  if (s.type === "video") {
+    rows.push(
+      result.meetLink
+        ? { icon: "video", term: r.link, value: result.meetLink.replace(/^https:\/\//, ""), href: result.meetLink }
+        : { icon: "chat", term: r.link, value: v.link },
+    );
+  }
   if (s.type === "clinic") rows.push({ icon: "map-pin", term: r.place, value: v.place });
   rows.push({
     icon: "user",
@@ -67,9 +75,10 @@ function rowsFor(result: BookingResult): Row[] {
           }
         : s.patientName,
   });
-  rows.push({ icon: "card", term: r.price, value: v.price[s.type], only: "desktop" });
+  const price = bookingPrice(s.type, s.date, s.time).text;
+  rows.push({ icon: "card", term: r.price, value: v.price[s.type](price), only: "desktop" });
   rows.push({ icon: "card", term: r.payment, value: v.payment[s.type], only: "desktop" });
-  rows.push({ icon: "card", term: r.pricePayment, value: v.pricePayment[s.type], only: "mobile" });
+  rows.push({ icon: "card", term: r.pricePayment, value: v.pricePayment[s.type](price), only: "mobile" });
   return rows;
 }
 
@@ -96,7 +105,9 @@ export function ConfirmationStep() {
     ? c.confirmation.pending.description
     : summary.type === "clinic"
       ? c.confirmation.confirmed.descriptionClinic
-      : c.confirmation.confirmed.descriptionVideo;
+      : result.meetLink
+        ? c.confirmation.confirmed.descriptionVideo
+        : c.confirmation.confirmed.descriptionVideoNoLink;
   const tl = c.confirmation.pending.timeline;
 
   const addToCalendar = () => {
@@ -105,7 +116,7 @@ export function ConfirmationStep() {
       title: c.confirmation.calendarTitle,
       date: summary.date,
       time: summary.time,
-      minutes: 30,
+      minutes: schedule.rules[summary.type].durationMinutes,
       description: result.meetLink ? `Link da chamada: ${result.meetLink}` : undefined,
     });
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
@@ -216,7 +227,14 @@ export function ConfirmationStep() {
             />
             <dt className="text-body-sm text-on-surface-variant md:text-body-md">{row.term}</dt>
             <dd className="text-label-lg text-on-surface">
-              <CopyText>{row.value}</CopyText>
+              {row.href ? (
+                <a href={row.href} target="_blank" rel="noopener noreferrer" className="break-all underline">
+                  <CopyText>{row.value}</CopyText>
+                  <span className="sr-only"> {c.confirmation.values.linkOpens}</span>
+                </a>
+              ) : (
+                <CopyText>{row.value}</CopyText>
+              )}
             </dd>
           </div>
         ))}

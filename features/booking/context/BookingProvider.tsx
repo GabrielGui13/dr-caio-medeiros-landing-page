@@ -32,13 +32,29 @@ function readStorage(): BookingState | null {
   }
 }
 
-/* Estado do fluxo de agendamento, guardado no sessionStorage (some ao fechar a aba) */
+/* Ao sair de /agendar o rascunho é apagado; a espera curta ignora a remontagem do modo de desenvolvimento */
+let clearTimer: ReturnType<typeof setTimeout> | undefined;
+
+/*
+ * Estado do fluxo de agendamento, guardado no sessionStorage: volta igual ao recarregar a página
+ * ou ir e voltar entre as etapas, e é apagado quando a pessoa sai do agendamento.
+ */
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = React.useReducer(bookingReducer, initialState);
   const { hydrated } = state;
 
   React.useEffect(() => {
+    clearTimer = clearTimeout(clearTimer) as undefined;
     dispatch({ type: "hydrate", state: readStorage() });
+    return () => {
+      clearTimer = setTimeout(() => {
+        try {
+          window.sessionStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // sem armazenamento: nada a apagar
+        }
+      }, 0);
+    };
   }, []);
 
   React.useEffect(() => {

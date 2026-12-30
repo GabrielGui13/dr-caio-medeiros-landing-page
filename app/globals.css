@@ -57,6 +57,28 @@
    */
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
 
+  /* Título da primeira tela da Início (Proposta v2): bem maior que o display */
+  --text-hero: 5.25rem;
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 700;
+
+  --text-hero-mobile: 2.75rem;
+  --text-hero-mobile--line-height: 1.05;
+  --text-hero-mobile--letter-spacing: -0.03em;
+  --text-hero-mobile--font-weight: 700;
+
+  /* Títulos de seção da Início (Proposta v2) */
+  --text-section: 3rem;
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 700;
+
+  --text-section-mobile: 2rem;
+  --text-section-mobile--line-height: 1.1;
+  --text-section-mobile--letter-spacing: -0.02em;
+  --text-section-mobile--font-weight: 700;
+
   --text-display: 3.75rem;
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.02em; /* Figma: -2% */
@@ -152,12 +174,29 @@
     scroll-behavior: smooth;
   }
 
+  /* Tailwind v4 deixa botões com o cursor padrão: tudo o que é clicável mostra a mãozinha */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  label:has(> input:not(:disabled)),
+  label:has(input[type="radio"]:not(:disabled), input[type="checkbox"]:not(:disabled)) {
+    cursor: pointer;
+  }
+
   body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
     font-family: var(--font-sans);
     font-size: 1.125rem; /* corpo base 18px (nenhum texto abaixo de 16px) */
     line-height: 1.6;
+  }
+
+  /* Títulos sem palavra sozinha na última linha */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   /* Borda padrão de 1px cinza claro em vez de currentColor */

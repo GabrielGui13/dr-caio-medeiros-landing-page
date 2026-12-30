@@ -45,3 +45,6 @@ AGENTS.md
 .claude
 # Exemplo de variáveis de ambiente (sem segredos) pode ser versionado
 !.env.example
+
+# fotos originais enviadas para escolha (as escolhidas vão para public/images)
+/fotos-novas/

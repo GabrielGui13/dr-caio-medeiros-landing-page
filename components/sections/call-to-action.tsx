@@ -39,7 +39,7 @@ export function CallToAction({
             {title}
           </h2>
           {text && (
-            <p className="text-body-md text-primary-fixed lg:text-body-lg">{text}</p>
+            <p className={cn("text-body-md lg:text-body-lg", dark ? "text-primary-fixed" : "text-on-surface-variant")}>{text}</p>
           )}
         </div>
         <div

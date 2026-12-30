@@ -6,15 +6,21 @@ import type { BookingType, MonthAvailability, SlotsResult } from "../types";
 
 type Entry<T> = { key: string; data?: T; error?: true };
 
-/* Busca simples com cache em memória: dias por mês e horários por dia/tipo */
-const cache = new Map<string, unknown>();
+/*
+ * Busca com cache curto em memória: dias por mês e horários por dia/tipo.
+ * A agenda muda (outras pessoas marcam), então um resultado vale só 30 segundos:
+ * voltar a um dia já visto busca de novo e evita escolher um horário que já foi ocupado.
+ */
+const CACHE_MS = 30_000;
+const cache = new Map<string, { at: number; data: unknown }>();
 
 async function load<T>(url: string, signal: AbortSignal): Promise<T> {
-  if (cache.has(url)) return cache.get(url) as T;
-  const response = await fetch(url, { signal });
+  const hit = cache.get(url);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.data as T;
+  const response = await fetch(url, { signal, cache: "no-store" });
   if (!response.ok) throw new Error(String(response.status));
   const data = (await response.json()) as T;
-  cache.set(url, data);
+  cache.set(url, { at: Date.now(), data });
   return data;
 }
 
@@ -60,7 +66,10 @@ export function useAvailability({
   const [retryDays, setRetryDays] = React.useState(0);
   const [retrySlots, setRetrySlots] = React.useState(0);
 
-  const days = useResource<MonthAvailability>(month ? `/api/availability?month=${month}` : null, retryDays);
+  const days = useResource<MonthAvailability>(
+    month ? `/api/availability?month=${month}${type ? `&type=${type}` : ""}` : null,
+    retryDays,
+  );
   const slots = useResource<SlotsResult>(
     date && type ? `/api/availability?date=${date}&type=${type}` : null,
     retrySlots,

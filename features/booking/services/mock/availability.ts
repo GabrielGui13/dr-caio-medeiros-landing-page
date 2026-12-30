@@ -1,53 +1,51 @@
-import { daysInMonth, monthOf, toISODate, weekdayOf, parseISODate } from "@/lib/date";
+import { schedule } from "@/config/schedule";
 import type { AvailabilityProvider } from "../availability";
-import type { DayAvailability, Slot } from "../../types";
-import {
-  AFTERNOON_TIMES,
-  BUSY_TIMES,
-  MOCK_LAST_MONTH,
-  MOCK_LATENCY,
-  MOCK_TODAY,
-  MORNING_TIMES,
-  OCTOBER_FULL_DAYS,
-  wait,
-} from "./data";
+import { addMonths, buildMonthDays, buildSlots, pickNextSlots, todayIn } from "../slots";
+import type { BookingType } from "../../types";
+import { MOCK_LATENCY, mockBooked, wait } from "./data";
 
-/** Sem horário: domingos, os dias do Figma em outubro e, nos outros meses, todo dia 15 e fins de semana */
-function isFull(date: string) {
-  const { month, day } = parseISODate(date);
-  if (monthOf(date) === monthOf(MOCK_TODAY)) return (OCTOBER_FULL_DAYS as readonly number[]).includes(day);
-  return weekdayOf(date) === 0 || weekdayOf(date) === 6 || day === 15 || month === 12;
-}
+const { timeZone, minNoticeHours, monthsAhead } = schedule;
 
+const today = () => todayIn(timeZone);
+const firstMonth = () => today().slice(0, 7);
+const lastMonth = () => addMonths(firstMonth(), monthsAhead - 1);
+
+const context = (type: BookingType) => ({
+  rule: schedule.rules[type],
+  busy: mockBooked,
+  now: new Date(),
+  timeZone,
+  minNoticeHours,
+});
+
+/* Mesma conta da agenda real (grade − ocupados − antecedência), com a agenda vazia */
 export const mockAvailability: AvailabilityProvider = {
   async getToday() {
-    return MOCK_TODAY;
+    return today();
   },
 
-  async getAvailableDays(month) {
+  async getAvailableDays(month, type = "home") {
     await wait(MOCK_LATENCY.availability);
-    const total = daysInMonth(month);
-    const [year, m] = month.split("-").map(Number);
-    const days: DayAvailability[] = Array.from({ length: total }, (_, i) => {
-      const date = toISODate(year, m, i + 1);
-      if (date < MOCK_TODAY) return { date, status: "past" };
-      return { date, status: isFull(date) ? "full" : "available" };
-    });
+    const inWindow = month >= firstMonth() && month <= lastMonth();
+    const ctx = context(type);
     return {
       month,
-      today: MOCK_TODAY,
-      days,
-      hasPrevious: month > monthOf(MOCK_TODAY),
-      hasNext: month < MOCK_LAST_MONTH,
+      today: today(),
+      days: buildMonthDays(month, inWindow ? ctx : { ...ctx, rule: { ...ctx.rule, blocks: [] } }),
+      hasPrevious: month > firstMonth(),
+      hasNext: month < lastMonth(),
     };
   },
 
-  async getSlots(date) {
+  async getSlots(date, type) {
     await wait(MOCK_LATENCY.slots);
-    if (date < MOCK_TODAY || isFull(date)) return { date, slots: [] };
-    const make = (times: readonly string[], period: Slot["period"]): Slot[] =>
-      times.map((time) => ({ time, period, available: !BUSY_TIMES.includes(time) }));
-    return { date, slots: [...make(MORNING_TIMES, "morning"), ...make(AFTERNOON_TIMES, "afternoon")] };
+    if (date < today() || date.slice(0, 7) > lastMonth()) return { date, slots: [] };
+    return { date, slots: buildSlots(date, context(type)) };
+  },
+
+  async getNextSlots(types, limit) {
+    await wait(MOCK_LATENCY.slots);
+    return pickNextSlots(today(), 14, types, (date, type) => buildSlots(date, context(type)), limit);
   },
 };
 

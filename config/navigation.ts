@@ -36,6 +36,18 @@ export type BookingTypeKey = keyof typeof bookingTypeSlugs;
 export const bookingWithType = (type: BookingTypeKey) =>
   `${routes.booking}?${bookingTypeParam}=${bookingTypeSlugs[type]}`;
 
+/** Parâmetros extras do agendamento já preenchido: /agendar?tipo=video&data=2026-12-29&hora=14:00 */
+export const bookingParams = { date: "data", time: "hora", cep: "cep" } as const;
+
+/** Link com tipo, dia, hora e CEP já escolhidos (usado em "Próximos horários livres" e "Atende no seu bairro?") */
+export function bookingPrefilled(opts: { type: BookingTypeKey; date?: string; time?: string; cep?: string }) {
+  const q = new URLSearchParams({ [bookingTypeParam]: bookingTypeSlugs[opts.type] });
+  if (opts.date) q.set(bookingParams.date, opts.date);
+  if (opts.time) q.set(bookingParams.time, opts.time);
+  if (opts.cep) q.set(bookingParams.cep, opts.cep);
+  return `${routes.booking}?${q.toString()}`;
+}
+
 /** Lê o ?tipo= da URL e devolve o tipo, ou undefined se não reconhecer */
 export function bookingTypeFromSlug(slug: string | null): BookingTypeKey | undefined {
   if (!slug) return undefined;

@@ -1,3 +1,4 @@
+import { CrmLink } from "@/components/ui/crm-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -47,7 +48,9 @@ export default function SobrePage() {
         <div className="relative lg:col-start-1 lg:row-span-6 lg:row-start-1">
           <ImageSlot id={c.intro.image} className="w-full md:aspect-[2/1] lg:aspect-(--slot-ratio)" />
           <div className="absolute right-0 bottom-0 hidden flex-col md:flex gap-0.5 bg-primary px-5 py-3.5">
-            <p className="text-label-lg text-on-primary">{c.intro.crm}</p>
+            <p className="text-label-lg text-on-primary [&_:focus-visible]:outline-primary-fixed">
+              <CrmLink />
+            </p>
             <p className="text-body-sm text-primary-fixed">{c.intro.role}</p>
           </div>
         </div>
@@ -70,6 +73,20 @@ export default function SobrePage() {
         tone="lowest"
       >
         <Timeline items={c.training.items} />
+      </SectionGrid>
+
+      <SectionGrid id={c.gallery.id} title={c.gallery.title} intro={c.gallery.intro}>
+        {/* Legenda colada na foto e fotos mais afastadas entre si: cada legenda fica com a sua */}
+        <ul role="list" className="grid gap-10 sm:grid-cols-2 sm:gap-x-6">
+          {c.gallery.items.map((item) => (
+            <li key={item.image}>
+              <figure className="flex flex-col gap-2">
+                <ImageSlot id={item.image} className="w-full" />
+                <figcaption className="text-body-md text-on-surface-variant">{item.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </SectionGrid>
 
       <Quote cite={c.quote.cite}>{c.quote.text}</Quote>

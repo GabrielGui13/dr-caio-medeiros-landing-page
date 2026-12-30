@@ -3,6 +3,7 @@ import type {
   BookingType,
   DetailsInput,
   FieldErrors,
+  NextSlot,
 } from "../types";
 
 export type CoverageState =
@@ -13,10 +14,13 @@ export type CoverageState =
 export type SubmitState =
   | { status: "idle" }
   | { status: "submitting" }
-  | { status: "error"; error: string; fieldErrors?: FieldErrors };
+  | { status: "error"; error: string; fieldErrors?: FieldErrors; alternatives?: NextSlot[] };
 
-/** Rascunho da etapa 3 (sem os consentimentos: a pessoa sempre marca de novo, LGPD) */
-export type DetailsDraft = Omit<DetailsInput, "consentHealth" | "consentPrivacy" | "consentReminder">;
+/**
+ * Rascunho da etapa 3, salvo a cada alteração (autorizações incluídas) enquanto a pessoa
+ * estiver no fluxo; apagado ao sair de /agendar ou depois do envio.
+ */
+export type DetailsDraft = DetailsInput;
 
 export type BookingState = {
   /** false até ler o sessionStorage */
@@ -51,7 +55,10 @@ export type BookingAction =
   | { type: "setTime"; value: string }
   | { type: "saveDetails"; value: DetailsDraft }
   | { type: "submitStart" }
-  | { type: "submitError"; error: string; fieldErrors?: FieldErrors }
+  | { type: "submitError"; error: string; fieldErrors?: FieldErrors; alternatives?: NextSlot[] }
+  | { type: "submitClear" }
+  /** Troca de horário sem sair da etapa 3 (dia e hora juntos) */
+  | { type: "setSlot"; date: string; time: string }
   | { type: "submitSuccess"; result: BookingResult }
   | { type: "reset" };
 
@@ -81,7 +88,14 @@ export function bookingReducer(state: BookingState, action: BookingAction): Book
     case "submitStart":
       return { ...state, submit: { status: "submitting" } };
     case "submitError":
-      return { ...state, submit: { status: "error", error: action.error, fieldErrors: action.fieldErrors } };
+      return {
+        ...state,
+        submit: { status: "error", error: action.error, fieldErrors: action.fieldErrors, alternatives: action.alternatives },
+      };
+    case "submitClear":
+      return { ...state, submit: { status: "idle" } };
+    case "setSlot":
+      return { ...state, date: action.date, month: action.date.slice(0, 7), time: action.time, submit: { status: "idle" } };
     case "submitSuccess":
       // Dados pessoais do rascunho não ficam guardados depois do envio
       return { ...state, details: undefined, submit: { status: "idle" }, result: action.result };

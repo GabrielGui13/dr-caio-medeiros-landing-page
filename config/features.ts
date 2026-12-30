@@ -8,13 +8,13 @@
  * que vão para o navegador, a constante local descrita lá). Basta mudar aqui:
  * next.config.ts repassa o valor para o build.
  *
- * privacyPolicy: página /privacidade. Desligado (false) enquanto o texto da política
- * não existe: some o link do rodapé e o consentimento do agendamento fica sem link.
- * Ao criar app/(site)/privacidade/page.tsx, ligue aqui (e inclua a rota no sitemap).
+ * privacyPolicy: página /privacidade (texto em content/privacy.ts). Ligado, o link aparece
+ * no rodapé e no consentimento do agendamento, e a página entra no sitemap. Desligado,
+ * tudo isso some (a página continua acessível pelo endereço).
  */
 export const features = {
   clinic: false,
-  privacyPolicy: false,
+  privacyPolicy: true,
 } as const;
 
 export type Features = typeof features;

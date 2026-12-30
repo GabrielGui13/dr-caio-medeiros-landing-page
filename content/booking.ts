@@ -64,7 +64,8 @@ export const bookingContent = {
           desktop: "O médico vai até o seu endereço.",
           mobile: "O médico vai até você.",
         },
-        price: site.services.home.price,
+        /** O valor muda com o dia e a hora: o exato aparece na etapa 2 */
+        price: site.services.home.from,
       },
       video: {
         title: "Por vídeo",
@@ -86,13 +87,13 @@ export const bookingContent = {
     },
     coverage: {
       title: "Confira se atendemos o seu endereço",
-      label: "CEP ou bairro",
-      placeholder: "Ex.: 59000-000 ou Centro",
+      label: "CEP",
+      placeholder: "Ex.: 59090-000",
       verify: "Verificar",
       verifying: "Verificando",
       covered: (area: string) => ({
-        desktop: `Atendemos ${area === "Centro" ? "o Centro" : `a região ${area}`}. O deslocamento já está incluso no valor.`,
-        mobile: `Atendemos ${area === "Centro" ? "o Centro" : `a região ${area}`}. Deslocamento incluso.`,
+        desktop: `Sim, o Dr. Caio atende em ${area}. O deslocamento já está incluso no valor.`,
+        mobile: `Sim, atende em ${area}. Deslocamento incluso.`,
       }),
       outside: clinicEnabled
         ? "Ainda não atendemos esse endereço em casa. Você pode agendar uma consulta por vídeo ou no consultório."
@@ -114,8 +115,14 @@ export const bookingContent = {
     today: "hoje",
     slotsTitle: (date: string) => `Horários para ${date}`,
     slotsTitleMobile: (date: string) => `Horários para ${date}`,
+    dawn: "Madrugada",
+    /** A madrugada do dia 12 é a noite do dia 11 para o 12: o título diz isso */
+    dawnOf: (from: string, to: string) => `Madrugada de ${from} para ${to}`,
     morning: "Manhã",
     afternoon: "Tarde",
+    night: "Noite",
+    /** Visita em casa: o valor do período vai no título ("Noite · R$ 300") */
+    periodPrice: (title: string, price: string) => `${title} · ${price}`,
     busy: "ocupado",
     noSlots: "Esse dia não tem horário livre. Escolha outro dia.",
     pickDay: "Escolha um dia para ver os horários.",
@@ -123,12 +130,30 @@ export const bookingContent = {
     retry: "Tentar de novo",
     announce: (date: string) => `Horários para ${date}`,
     needTime: "Escolha um dia e um horário para continuar.",
+    /** Mostrador do valor da visita em casa (muda com o dia e a hora) */
+    price: {
+      label: "Valor da visita",
+      start: (from: string) => `${from}. O valor muda com o dia e o horário.`,
+      day: (value: string, reason: string) => `${value} neste dia (${reason.toLowerCase()}). Escolha o horário.`,
+      slot: (reason: string) => `${reason} · deslocamento incluso`,
+      table: "Ver a tabela de valores",
+    },
   },
 
   /* ---------- Etapa 3 ---------- */
   details: {
     title: "Seus dados",
     summaryLabel: "Resumo da sua escolha",
+    /** Horário ocupado: trocar sem sair da etapa */
+    alternatives: {
+      title: "Escolha outro horário",
+      checking: "Conferindo se o horário continua livre…",
+      gone: "Esse horário não está mais livre. Escolha outro logo abaixo: os seus dados continuam preenchidos.",
+      none: "Não há outro horário livre nos próximos dias. Fale pelo WhatsApp que o Dr. Caio encaixa você.",
+      pick: (date: string, time: string, price: string) => `${date} às ${time} · ${price}`,
+      more: "Ver o calendário completo",
+      changed: (date: string, time: string) => `Horário trocado para ${date} às ${time}. Confira e envie de novo.`,
+    },
     who: {
       legend: "Quem vai ser atendido?",
       self: "Eu mesmo(a)",
@@ -145,6 +170,9 @@ export const bookingContent = {
       birthDate: { label: "Data de nascimento", placeholder: "dd/mm/aaaa", hint: "Digite só os números." },
       phone: { label: "Celular com WhatsApp", placeholder: "(00) 00000-0000", hint: "Enviaremos a confirmação para este número." },
       email: { label: "E-mail", placeholder: "nome@exemplo.com" },
+      /** Por vídeo o e-mail é obrigatório: o convite do Google Agenda chega nele */
+      emailVideo: { label: "E-mail", hint: "O convite com o link da chamada chega neste e-mail." },
+      requesterEmail: { label: "Seu e-mail", placeholder: "nome@exemplo.com" },
       address: { label: "Endereço completo", placeholder: "Rua, número e complemento" },
       reason: {
         label: "Motivo da consulta",
@@ -202,7 +230,10 @@ export const bookingContent = {
     },
     confirmed: {
       title: "Consulta agendada!",
-      descriptionVideo: "Enviamos o link do Google Meet para o seu WhatsApp e e-mail. No dia, é só tocar no link.",
+      /** Com o link criado na hora (Google Meet) */
+      descriptionVideo: "Guarde o link do Google Meet abaixo. No dia, é só tocar nele na hora marcada.",
+      /** Se o Google não conseguiu criar a sala: o médico envia o link manualmente */
+      descriptionVideoNoLink: "O Dr. Caio envia o link do Google Meet pelo WhatsApp antes da consulta.",
       descriptionClinic: clinicEnabled ? `Esperamos você no consultório, no endereço ${site.address.street}.` : "",
     },
     rows: {
@@ -224,20 +255,24 @@ export const bookingContent = {
       type: { home: "Na sua casa", video: "Por vídeo (Google Meet)", clinic: clinicEnabled ? "No consultório" : "" } satisfies Record<BookingType, string>,
       /** "09:00 (chegada entre 09:00 e 09:15)" */
       homeTime: (start: string, end: string) => `${start} (chegada entre ${start} e ${end})`,
-      link: "Enviado por WhatsApp e e-mail",
+      /** Sem link na hora: o médico envia */
+      link: "Enviado pelo WhatsApp antes da consulta",
+      /** Rótulo acessível do link da chamada (abre em nova aba) */
+      linkOpens: "(abre em nova aba)",
       patientBy: (patient: string, requester: string, relationship: string) =>
         `${patient} (agendado por ${requester}, ${relationship.toLowerCase()})`,
+      /** Valor calculado pelo dia e horário (features/booking/pricing.ts) */
       price: {
-        home: `${site.services.home.price} — deslocamento incluso`,
-        video: site.services.video.price,
-        clinic: site.services.clinic.price,
-      } satisfies Record<BookingType, string>,
+        home: (price: string) => `${price}, deslocamento incluso`,
+        video: (price: string) => price,
+        clinic: (price: string) => price,
+      } satisfies Record<BookingType, (price: string) => string>,
       /** Versão do celular: valor e pagamento juntos */
       pricePayment: {
-        home: `${site.services.home.price} · Pix, cartão ou dinheiro no dia`,
-        video: `${site.services.video.price} · Pix ou cartão pelo link enviado`,
-        clinic: `${site.services.clinic.price} · Pix, cartão ou dinheiro`,
-      } satisfies Record<BookingType, string>,
+        home: (price: string) => `${price} · Pix, cartão ou dinheiro no dia`,
+        video: (price: string) => `${price} · Pix ou cartão pelo link enviado`,
+        clinic: (price: string) => `${price} · Pix, cartão ou dinheiro`,
+      } satisfies Record<BookingType, (price: string) => string>,
       payment: {
         home: "No dia: Pix, cartão ou dinheiro",
         video: "Pix ou cartão, pelo link enviado no WhatsApp",

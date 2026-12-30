@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CrmLink } from "@/components/ui/crm-link";
 import { Icon } from "@/components/ui/icon";
 import { features } from "@/config/features";
 import { site } from "@/config/site";
@@ -55,7 +56,7 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           <div className="flex flex-col gap-3">
             <p className="text-headline-md text-on-primary">{site.name}</p>
             <p className="text-body-sm">
-              {site.role} · {site.crm}
+              {site.role} · <CrmLink />
             </p>
             <p className="max-w-64">{layoutContent.footerDescription}</p>
           </div>
@@ -63,15 +64,16 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           <Col title={c.contact}>
             <ul className="flex flex-col">
               <li>
-                <a href={whatsappLink()} className={linkCls}>
+                <a href={whatsappLink()} className={linkCls} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" className="size-5 shrink-0" />
                   {c.whatsapp} {site.whatsapp}
                 </a>
               </li>
               <li>
-                <a href={site.phoneHref} className={linkCls}>
-                  <Icon name="phone" className="shrink-0" />
-                  {c.phone} {site.phone}
+                <a href={site.instagram.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  <Icon name="instagram" className="shrink-0" />
+                  {c.instagram} {site.instagram.handle}
+                  <span className="sr-only">{c.newTab}</span>
                 </a>
               </li>
               <li>
@@ -130,18 +132,40 @@ export function Footer({ className, withActionBar = true }: FooterProps) {
           )}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/15 pt-8 text-body-sm lg:flex-row lg:items-center lg:justify-between">
+        {/* Fecho com o nome em tamanho grande (Proposta v2); repetido, por isso fora da leitura de tela */}
+        <p
+          aria-hidden
+          className="text-[clamp(2.25rem,10vw,9.5rem)] leading-none font-bold tracking-tight whitespace-nowrap text-on-primary"
+        >
+          {site.name}
+        </p>
+
+        <div className="flex flex-col gap-2 text-body-sm lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © {site.year} {site.name} · {site.role} · {site.crm}
+            © {site.year} {site.name} · {site.role} · <CrmLink />
           </p>
-          {features.privacyPolicy && (
-            <Link
-              href={site.privacyHref}
-              className="inline-flex min-h-14 items-center rounded underline"
-            >
-              {c.privacy}
-            </Link>
-          )}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:gap-8">
+            {features.privacyPolicy && (
+              <Link
+                href={site.privacyHref}
+                className="inline-flex min-h-14 items-center rounded underline"
+              >
+                {c.privacy}
+              </Link>
+            )}
+            <p className="inline-flex min-h-14 flex-wrap items-center gap-x-1">
+              {c.credit}{" "}
+              <a
+                href={`https://wa.me/${site.credits.whatsappNumber}?text=${encodeURIComponent(site.credits.message)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center rounded underline"
+              >
+                {site.credits.name}
+                <span className="sr-only">{c.newTab}</span>
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

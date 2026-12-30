@@ -23,8 +23,10 @@ import type { DetailsDraft } from "../context/reducer";
 import { useBooking } from "../hooks/useBooking";
 import { useBookingForm } from "../hooks/useBookingForm";
 import { useBookingStep } from "../hooks/useBookingStep";
-import type { DetailsFormValues } from "../schemas/details";
-import type { BookingInput, BookingType } from "../types";
+import { detailsDefaults, type DetailsFormValues } from "../schemas/details";
+import { bookingPrice } from "../pricing";
+import { minutesApart } from "../services/slots";
+import type { BookingInput, BookingType, NextSlot } from "../types";
 import { BookingFrame, StepActions, StepProgress } from "./booking-frame";
 import { ChoiceOption } from "./choice-option";
 
@@ -70,7 +72,7 @@ function Summary({ type, date, time }: { type: BookingType; date: string; time: 
     >
       <span className="flex items-center gap-3">
         <Icon name={bookingTypeIcons[type]} className="shrink-0 text-primary" />
-        {option.title} · {option.price}
+        {option.title} · {bookingPrice(type, date, time).text}
       </span>
       <span className="flex items-center gap-3 md:flex-1">
         <Icon name="calendar" className="shrink-0 text-primary" />
@@ -98,7 +100,8 @@ function DetailsForm({
   const router = useRouter();
   const { state, saveDetails, submitStart, submitError, submitSuccess } = useBooking();
   const home = type === "home";
-  const form = useBookingForm(home, draft);
+  const video = type === "video";
+  const form = useBookingForm(type, draft);
   const { register, watch, handleSubmit, getValues, setError, formState } = form;
   const { errors, isValid } = formState;
 
@@ -108,26 +111,16 @@ function DetailsForm({
   const submitting = state.submit.status === "submitting";
   const serverError = state.submit.status === "error" ? state.submit.error : undefined;
 
-  // Guarda o rascunho (sem consentimentos) ao sair da etapa
-  React.useEffect(
-    () => () => {
-      const values = getValues();
-      saveDetails({
-        who: values.who,
-        patientName: values.patientName,
-        birthDate: values.birthDate,
-        patientPhone: values.patientPhone,
-        email: values.email,
-        address: values.address,
-        reason: values.reason,
-        requesterName: values.requesterName,
-        relationship: values.relationship,
-        requesterPhone: values.requesterPhone,
-        notifyTo: values.notifyTo,
-      });
-    },
-    [getValues, saveDetails],
-  );
+  // Rascunho salvo a cada alteração (e ao sair da etapa): voltar, trocar o horário ou recarregar
+  // a página não apaga nada. Só some ao sair do agendamento ou depois do envio.
+  React.useEffect(() => {
+    const save = () => saveDetails({ ...detailsDefaults, ...getValues() });
+    const sub = form.watch(save);
+    return () => {
+      sub.unsubscribe();
+      save();
+    };
+  }, [form, getValues, saveDetails]);
 
   // Campo com máscara: aplica antes de entregar o valor ao react-hook-form
   const masked = (name: FieldPath<DetailsFormValues>, mask: (v: string) => string) => {
@@ -142,6 +135,33 @@ function DetailsForm({
   };
 
   const err = (name: FieldPath<DetailsFormValues>) => errors[name]?.message as string | undefined;
+
+  // Ao chegar (ou trocar o horário), confere se o horário continua livre: se alguém pegou antes,
+  // as opções aparecem já aqui, antes de a pessoa preencher e enviar
+  const { date, time } = state;
+  React.useEffect(() => {
+    if (!date || !time) return;
+    const controller = new AbortController();
+    const opts = { signal: controller.signal, cache: "no-store" as const };
+    (async () => {
+      const day = await fetch(`/api/availability?date=${date}&type=${type}`, opts).then((r) => r.json());
+      const free = (day.slots as { time: string; available: boolean }[] | undefined)?.some(
+        (s) => s.time === time && s.available,
+      );
+      if (free !== false) return;
+      // Mesmo dia primeiro, depois os próximos da agenda
+      const sameDay: NextSlot[] = (day.slots as { time: string; available: boolean }[])
+        .filter((s) => s.available)
+        .sort((a, b) => minutesApart(a.time, time) - minutesApart(b.time, time))
+        .map((s) => ({ type, date, time: s.time }));
+      const next = await fetch(`/api/availability?next=6&type=${type}`, opts).then((r) => r.json());
+      const later = ((next.slots as NextSlot[] | undefined) ?? []).filter((s) => s.date !== date);
+      submitError(c.details.alternatives.gone, undefined, [...sameDay, ...later].slice(0, 4));
+    })().catch(() => {
+      // Sem conexão agora: o servidor confere de novo no envio
+    });
+    return () => controller.abort();
+  }, [date, time, type, submitError]);
 
   const onSubmit = handleSubmit(async (values) => {
     if (!state.date || !state.time) return;
@@ -160,7 +180,7 @@ function DetailsForm({
       router.push(routes.bookingConfirmation);
       return;
     }
-    submitError(response.error, response.fieldErrors);
+    submitError(response.error, response.fieldErrors, response.alternatives);
     for (const [field, message] of Object.entries(response.fieldErrors ?? {})) {
       setError(field as FieldPath<DetailsFormValues>, { message });
     }
@@ -210,6 +230,18 @@ function DetailsForm({
             error={err("requesterPhone")}
             {...masked("requesterPhone", maskPhone)}
           />
+          {/* Quem marca para outra pessoa recebe o convite da agenda neste e-mail */}
+          <TextField
+            label={c.details.fields.requesterEmail.label}
+            placeholder={c.details.fields.requesterEmail.placeholder}
+            hint={video ? c.details.fields.emailVideo.hint : undefined}
+            optional={!video}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            error={err("email")}
+            {...register("email")}
+          />
         </section>
       ) : null}
 
@@ -252,9 +284,10 @@ function DetailsForm({
               {...masked("patientPhone", maskPhone)}
             />
             <TextField
-              label={c.details.fields.email.label}
+              label={video ? c.details.fields.emailVideo.label : c.details.fields.email.label}
               placeholder={c.details.fields.email.placeholder}
-              optional
+              hint={video ? c.details.fields.emailVideo.hint : undefined}
+              optional={!video}
               type="email"
               inputMode="email"
               autoComplete="email"
@@ -341,6 +374,9 @@ function DetailsForm({
           {serverError}
         </FieldMessage>
       ) : null}
+      {state.submit.status === "error" && state.submit.alternatives ? (
+        <SlotAlternatives type={type} slots={state.submit.alternatives} />
+      ) : null}
 
       <div className="flex flex-col gap-4">
         <StepActions>
@@ -362,5 +398,49 @@ function DetailsForm({
         </p>
       </div>
     </form>
+  );
+}
+
+/*
+ * Horário ocupado: os próximos livres do mesmo tipo, para trocar ali mesmo.
+ * Os dados do formulário ficam como estão; a pessoa só confere e envia de novo.
+ */
+function SlotAlternatives({ type, slots }: { type: BookingType; slots: NextSlot[] }) {
+  const { setSlot } = useBooking();
+  const [changed, setChanged] = React.useState("");
+  const a = c.details.alternatives;
+  return (
+    <section aria-labelledby="alt-title" className="flex flex-col gap-3 rounded bg-surface-container-low p-4 md:p-6">
+      <h2 id="alt-title" className="text-headline-md-mobile text-primary md:text-headline-md">
+        {a.title}
+      </h2>
+      {slots.length === 0 ? (
+        <p className="text-body-md text-on-surface">{a.none}</p>
+      ) : (
+        <ul role="list" className="grid gap-3 md:grid-cols-2">
+          {slots.map((s) => (
+            <li key={`${s.date}-${s.time}`}>
+              <button
+                type="button"
+                onClick={() => {
+                  setSlot(s.date, s.time);
+                  setChanged(a.changed(formatShortDate(s.date), s.time));
+                }}
+                className="flex min-h-14 w-full items-center justify-between gap-3 rounded border-2 border-primary bg-surface-container-lowest px-4 py-3 text-left text-label-lg text-primary hover:bg-surface-container"
+              >
+                {a.pick(formatShortDate(s.date), s.time, bookingPrice(type, s.date, s.time).text)}
+                <Icon name="arrow-right" className="shrink-0" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href={routes.bookingSchedule} className="inline-flex min-h-14 items-center self-start rounded text-primary underline underline-offset-4">
+        {a.more}
+      </Link>
+      <p role="status" className="sr-only">
+        {changed}
+      </p>
+    </section>
   );
 }

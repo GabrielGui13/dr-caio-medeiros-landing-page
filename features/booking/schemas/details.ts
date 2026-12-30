@@ -8,7 +8,7 @@ const REQUIRED_ADDRESS = "Informe o endereço com rua, número e complemento.";
  * Etapa 3. Um só schema para o formulário (navegador) e para a Server Action.
  * Os consentimentos começam desmarcados (LGPD).
  */
-export const createDetailsSchema = (requireAddress: boolean) =>
+export const createDetailsSchema = (requireAddress: boolean, requireEmail = false) =>
   z
   .object({
     who: z.enum(["self", "other"]),
@@ -43,6 +43,10 @@ export const createDetailsSchema = (requireAddress: boolean) =>
     check("birthDate", birthDateField, data.birthDate);
     // O endereço só é pedido na visita em casa
     if (requireAddress) check("address", z.string().trim().min(1, REQUIRED_ADDRESS), data.address);
+    // Por vídeo, o convite com o link da chamada vai para este e-mail
+    if (requireEmail && data.email.trim() === "") {
+      ctx.addIssue({ code: "custom", path: ["email"], message: "Informe o e-mail: o convite com o link da chamada chega por ele." });
+    }
 
     if (other) {
       check("requesterName", nameField("Informe o seu nome."), data.requesterName);
@@ -75,7 +79,7 @@ export const detailsSchema = createDetailsSchema(true);
 
 export type DetailsFormValues = z.infer<typeof detailsSchema>;
 
-/** Valores iniciais: consentimentos DESMARCADOS */
+/** Valores iniciais (autorizações desmarcadas até a pessoa marcar) */
 export const detailsDefaults: DetailsFormValues = {
   who: "self",
   patientName: "",

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { maskCepOrNeighborhood } from "@/lib/masks";
+import { maskCep } from "@/lib/masks";
 import { checkCoverageAction } from "../actions/checkCoverage";
 import { coverageSchema } from "../schemas/coverage";
 import { useBooking } from "./useBooking";
@@ -15,7 +15,7 @@ export function useAddressCoverage() {
 
   const change = (value: string) => {
     setError(undefined);
-    setAddressQuery(maskCepOrNeighborhood(value));
+    setAddressQuery(maskCep(value));
   };
 
   const verify = () => {

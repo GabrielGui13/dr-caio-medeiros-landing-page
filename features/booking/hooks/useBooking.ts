@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { BookingContext } from "../context/BookingProvider";
 import type { CoverageState, DetailsDraft } from "../context/reducer";
-import type { BookingResult, BookingType, FieldErrors } from "../types";
+import type { BookingResult, BookingType, FieldErrors, NextSlot } from "../types";
 
 /* Estado do fluxo + ações tipadas (nenhuma renderiza nada) */
 export function useBooking() {
@@ -22,8 +22,10 @@ export function useBooking() {
       setTime: (value: string) => dispatch({ type: "setTime", value }),
       saveDetails: (value: DetailsDraft) => dispatch({ type: "saveDetails", value }),
       submitStart: () => dispatch({ type: "submitStart" }),
-      submitError: (error: string, fieldErrors?: FieldErrors) =>
-        dispatch({ type: "submitError", error, fieldErrors }),
+      submitError: (error: string, fieldErrors?: FieldErrors, alternatives?: NextSlot[]) =>
+        dispatch({ type: "submitError", error, fieldErrors, alternatives }),
+      submitClear: () => dispatch({ type: "submitClear" }),
+      setSlot: (date: string, time: string) => dispatch({ type: "setSlot", date, time }),
       submitSuccess: (result: BookingResult) => dispatch({ type: "submitSuccess", result }),
       reset: () => dispatch({ type: "reset" }),
     }),

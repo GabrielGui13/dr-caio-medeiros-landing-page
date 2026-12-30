@@ -63,23 +63,9 @@ export default function ContatoPage() {
             text={<ResponsiveText {...c.channels.whatsapp.text} />}
             action={
               <Button asChild variant="whatsapp">
-                <a href={whatsappLink()}>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                   <Icon name="whatsapp" />
                   {c.channels.whatsapp.action}
-                </a>
-              </Button>
-            }
-          />
-          <ContactChannel
-            icon="phone"
-            label={c.channels.phone.label}
-            value={c.channels.phone.value}
-            text={<ResponsiveText {...c.channels.phone.text} />}
-            action={
-              <Button asChild variant="secondary">
-                <a href={site.phoneHref}>
-                  <Icon name="phone" />
-                  {c.channels.phone.action}
                 </a>
               </Button>
             }
@@ -94,6 +80,21 @@ export default function ContatoPage() {
                 <a href={`mailto:${site.email}`}>
                   <Icon name="mail" />
                   {c.channels.email.action}
+                </a>
+              </Button>
+            }
+          />
+          <ContactChannel
+            icon="instagram"
+            label={c.channels.instagram.label}
+            value={c.channels.instagram.value}
+            text={<ResponsiveText {...c.channels.instagram.text} />}
+            action={
+              <Button asChild variant="secondary">
+                <a href={site.instagram.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name="instagram" />
+                  {c.channels.instagram.action}
+                  <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               </Button>
             }

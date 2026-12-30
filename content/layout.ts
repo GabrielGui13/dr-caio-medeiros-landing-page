@@ -24,10 +24,11 @@ export const layoutContent = {
     newTab: " (abre em nova aba)",
     privacy: "Política de privacidade",
     whatsapp: "WhatsApp",
-    phone: "Telefone",
+    instagram: "Instagram",
+    credit: "Site desenvolvido por",
   },
   actionBar: { label: "Ações rápidas", book: "Agendar", whatsapp: "WhatsApp" },
-  fab: { label: "Contato rápido", text: "WhatsApp" },
+  fab: { label: "Contato rápido", text: "Falar no WhatsApp" },
   notFound: {
     title: "Página não encontrada",
     text: "O endereço que você abriu não existe ou foi trocado. Volte ao início ou fale com a gente.",
@@ -42,7 +43,7 @@ export const layoutContent = {
     whatsapp: "Falar no WhatsApp",
   },
   footerDescription: clinicEnabled
-    ? "Clínica geral com atendimento humanizado — no consultório, por vídeo ou na sua casa."
+    ? "Médico generalista. Consulta sem pressa no consultório, na sua casa ou por vídeo."
     : site.description,
   homeHref: routes.home,
 } as const;

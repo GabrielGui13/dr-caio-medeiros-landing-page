@@ -8,7 +8,9 @@ import { RadioCard, RadioCardGroup } from "@/components/ui/radio-card";
 import { TextField } from "@/components/ui/text-field";
 import { useRouter } from "next/navigation";
 
-import { bookingTypeFromSlug, bookingTypeParam, routes } from "@/config/navigation";
+import { bookingParams, bookingTypeFromSlug, bookingTypeParam, routes } from "@/config/navigation";
+import { maskCep } from "@/lib/masks";
+import { checkCoverageAction } from "../actions/checkCoverage";
 import { bookingContent as c, bookingTypeIcons, bookingTypes } from "@/content/booking";
 import { useAddressCoverage } from "../hooks/useAddressCoverage";
 import { useBooking } from "../hooks/useBooking";
@@ -19,24 +21,42 @@ import { WhatsAppHelp } from "./whatsapp-help";
 
 /* Etapa 1: tipo de atendimento (e, em casa, verificação do endereço) */
 export function TypeStep() {
-  const { state, setType } = useBooking();
+  const { state, setType, setMonth, setDate, setTime, setAddressQuery, setCoverage } = useBooking();
   const { ready, canContinue, goNext, titleRef } = useBookingStep(1);
   const cover = useAddressCoverage();
   const home = state.type === "home";
   const router = useRouter();
 
-  // Links de Serviços chegam com ?tipo=em-casa|video: marca o tipo uma vez e limpa a URL,
-  // para o "Voltar" da etapa 2 não sobrescrever uma troca feita aqui
+  // Links de Serviços e da Início chegam com ?tipo= (e, da Início, &data=&hora=&cep=): preenche
+  // uma vez e limpa a URL, para o "Voltar" da etapa 2 não sobrescrever uma troca feita aqui.
+  // O horário é conferido de novo no servidor ao confirmar.
   const preselected = React.useRef(false);
   React.useEffect(() => {
     if (!ready || preselected.current) return;
     preselected.current = true;
-    const param = new URLSearchParams(window.location.search).get(bookingTypeParam);
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get(bookingTypeParam);
     if (param === null) return;
     const type = bookingTypeFromSlug(param);
-    if (type && bookingTypes.includes(type)) setType(type);
     router.replace(routes.booking, { scroll: false });
-  }, [ready, setType, router]);
+    if (!type || !bookingTypes.includes(type)) return;
+    setType(type);
+    const date = params.get(bookingParams.date);
+    const time = params.get(bookingParams.time);
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      setMonth(date.slice(0, 7));
+      setDate(date);
+      if (time && /^\d{2}:\d{2}$/.test(time)) setTime(time);
+    }
+    const cep = params.get(bookingParams.cep);
+    if (type === "home" && cep) {
+      const query = maskCep(cep);
+      setAddressQuery(query);
+      checkCoverageAction(query).then((r) => {
+        if (r.ok) setCoverage(r.result.covered ? { status: "covered", query: r.query, area: r.result.area } : { status: "outside", query: r.query });
+      });
+    }
+  }, [ready, setType, setMonth, setDate, setTime, setAddressQuery, setCoverage, router]);
 
   const submitCoverage = (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,6 +110,7 @@ export function TypeStep() {
               onChange={(e) => cover.change(e.target.value)}
               error={cover.error}
               autoComplete="postal-code"
+          inputMode="numeric"
               enterKeyHint="search"
               name="coverage"
             />

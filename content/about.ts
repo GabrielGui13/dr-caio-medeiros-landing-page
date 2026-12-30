@@ -3,23 +3,26 @@ import { site } from "@/config/site";
 /*
  * Textos da página Sobre (Figma "Desktop / 02 Sobre").
  * Placeholders entre colchetes ([ano], [Instituição]) aguardam os dados reais do médico.
+ * Trajetória confirmada: Medicina desde 2020; urgência e emergência no Hospital Maternidade
+ * Presidente Café Filho (2024–2025); ACLS na AwakeMed (2025); Exército em 2026 (aspirante a
+ * oficial, segundo-tenente em setembro); atendimento próprio a partir de 2027.
  * No celular o Figma usa versões abreviadas de alguns textos: ficam como { desktop, mobile }.
  */
 export const aboutContent = {
   seo: {
     title: "Sobre",
     description:
-      "Conheça o Dr. Caio Medeiros: médico militar e clínico geral, com estágios em Geriatria e atenção especial ao envelhecimento ativo e digno.",
+      "A trajetória do Dr. Caio Medeiros, clínico geral: Medicina desde 2020, urgência e emergência no Hospital Café Filho, certificação ACLS e oficial médico do Exército.",
   },
   intro: {
-    title: "Medicina que une rigor e humanidade.",
+    title: "Calma de plantão, consulta sem pressa.",
     paragraphs: [
-      "Como médico militar, aprendi que cada detalhe importa: disciplina, precisão e compromisso com a vida.",
+      "No pronto atendimento aprendi a decidir rápido. No Exército, a seguir protocolo e a não deixar nenhum detalhe para depois.",
       {
         desktop:
-          "Nos estágios de aprofundamento em Geriatria e em Urgência e Emergência, entendi que, além do diagnóstico, o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+          "Mas foi ouvindo pacientes, principalmente os mais velhos, que entendi o que faz diferença numa consulta: tempo. Por isso atendo em casa e por vídeo, sem pressa, pessoas de todas as idades.",
         mobile:
-          "Nos estágios em Geriatria e em Urgência e Emergência, entendi que o paciente precisa ser ouvido. Hoje atendo como clínico geral, com atenção especial ao envelhecimento ativo e digno.",
+          "Ouvindo pacientes, entendi o que faz diferença numa consulta: tempo. Por isso atendo em casa e por vídeo, sem pressa.",
       },
     ],
     image: "sobre-retrato",
@@ -29,38 +32,56 @@ export const aboutContent = {
   },
   training: {
     id: "formacao",
-    title: "Formação e experiência",
-    intro: "Uma trajetória em cenários que exigem precisão.",
+    title: "Trajetória",
+    intro: "Do primeiro ano de Medicina à consulta na sua casa.",
     items: [
       {
-        period: "[ano]",
-        title: "Graduação em Medicina",
-        place: "[Instituição]",
-        text: "Formação médica completa.",
+        period: "2020",
+        title: "Início da graduação em Medicina",
+        place: "Universidade Potiguar (UnP)",
+        text: "O começo da formação médica.",
       },
       {
-        period: "[ano]",
-        title: "Medicina militar",
-        place: "[Organização militar]",
-        text: "Atuação em hospitais militares, com rotina de disciplina, protocolo e trabalho em equipe.",
-      },
-      {
-        period: "[ano]",
-        title: "Estágio de aprofundamento em Geriatria",
-        place: "[Instituição]",
-        text: "Prevenção, memória, quedas e uso seguro de medicamentos na pessoa idosa.",
-      },
-      {
-        period: "[ano]",
+        period: "2024–2025",
         title: "Estágio em Urgência e Emergência",
-        place: "[Instituição]",
-        text: "Preparo para agir com calma e clareza nos momentos mais críticos.",
+        place: "Hospital Maternidade Presidente Café Filho",
+        text: "Dois anos no pronto atendimento, onde cada minuto conta e a calma faz parte do tratamento.",
       },
+      {
+        period: "2025",
+        title: "ACLS (Advanced Cardiovascular Life Support)",
+        place: "AwakeMed",
+        text: "Suporte Avançado de Vida em Cardiologia: o protocolo internacional para atender parada cardíaca, infarto e AVC.",
+      },
+      {
+        period: "2026",
+        title: "Oficial médico do Exército Brasileiro",
+        place: "16º Batalhão de Infantaria Motorizado (16º BI Mtz)",
+        text: "Entrou como aspirante a oficial e, em setembro, foi promovido a segundo-tenente. Rotina de disciplina, protocolo e trabalho em equipe, no quartel e em campo.",
+      },
+      {
+        period: "2027",
+        title: "Atendimento em casa e por vídeo",
+        place: site.name,
+        text: "O começo do atendimento próprio: clínica geral sem pressa, onde o paciente estiver.",
+      },
+    ],
+  },
+  /** Fotos da trajetória (arquivos em public/images/sobre, vagas em content/images.ts) */
+  gallery: {
+    id: "trajetoria",
+    title: "No Exército",
+    intro: "Da formatura em Medicina ao trabalho da equipe de saúde, no quartel e em campo.",
+    items: [
+      { image: "sobre-formatura", caption: "Formatura em Medicina" },
+      { image: "sobre-cerimonia", caption: "Cerimônia militar, em 2026" },
+      { image: "sobre-ambulancia", caption: "Com a equipe, na ambulância do Exército" },
+      { image: "sobre-campo", caption: "Equipe de saúde em atividade de campo" },
     ],
   },
   quote: {
     text: "A medicina militar me ensinou a cuidar do corpo; a geriatria me ensinou a cuidar da alma.",
-    cite: `— ${site.name}`,
+    cite: site.name,
   },
   consultation: {
     id: "consulta",
